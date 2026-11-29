@@ -1,0 +1,29 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-11-29T18:57:38.342154+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 770,
+    "stamped": 35,
+    "closing_only": false,
+    "shadow": {
+      "closes": 20
+    },
+    "edge_distribution": {
+      "n": 178,
+      "max": 0.0009,
+      "median": -0.0221,
+      "min": -0.0568,
+      "count_over": {
+        "0.005": 0,
+        "0.010": 0,
+        "0.015": 0,
+        "0.020": 0,
+        "0.030": 0,
+        "0.040": 0
+      }
+    },
+    "odds_quota_remaining": 348
+  }
+}

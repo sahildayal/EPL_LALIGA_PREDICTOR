@@ -1004,3 +1004,23 @@
 {"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","btts","no",null],"ask":0.41,"bid":0.4}
 {"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","btts","yes",null],"ask":0.6,"bid":0.59}
 {"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","btts","no",null],"ask":0.41,"bid":0.4}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","1x2","draw",null],"ask":0.28,"bid":0.26}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","1x2","not_draw",null],"ask":0.74,"bid":0.72}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","1x2","away",null],"ask":0.28,"bid":0.27}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","1x2","not_away",null],"ask":0.73,"bid":0.72}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","1x2","home",null],"ask":0.45,"bid":0.44}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","1x2","not_home",null],"ask":0.56,"bid":0.55}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","over",5.5],"ask":0.08,"bid":0.07}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","under",5.5],"ask":0.93,"bid":0.92}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","over",4.5],"ask":0.17,"bid":0.16}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","under",4.5],"ask":0.84,"bid":0.83}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","over",3.5],"ask":0.34,"bid":0.33}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","under",3.5],"ask":0.67,"bid":0.66}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","over",2.5],"ask":0.57,"bid":0.56}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","under",2.5],"ask":0.44,"bid":0.43}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","over",1.5],"ask":0.8,"bid":0.79}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","under",1.5],"ask":0.21,"bid":0.2}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","over",0.5],"ask":0.95,"bid":0.94}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","totals","under",0.5],"ask":0.06,"bid":0.05}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","btts","yes",null],"ask":0.6,"bid":0.59}
+{"ts":"2026-11-29T18:57:39.038297+00:00","key":["real sociedad","sevilla","btts","no",null],"ask":0.41,"bid":0.4}
