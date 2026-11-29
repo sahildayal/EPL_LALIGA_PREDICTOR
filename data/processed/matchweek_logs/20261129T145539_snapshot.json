@@ -1,0 +1,14 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-11-29T14:55:39.780795+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 858,
+    "stamped": 42,
+    "closing_only": true,
+    "shadow": {
+      "closes": 58
+    }
+  }
+}

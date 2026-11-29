@@ -946,3 +946,61 @@
 {"ts":"2026-11-29T13:45:45.929564+00:00","key":["celta vigo","villarreal","btts","no",null],"ask":0.41,"bid":0.4}
 {"ts":"2026-11-29T13:45:45.929564+00:00","key":["deportivo la coruna","barcelona","btts","yes",null],"ask":0.6,"bid":0.59}
 {"ts":"2026-11-29T13:45:45.929564+00:00","key":["deportivo la coruna","barcelona","btts","no",null],"ask":0.41,"bid":0.4}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","1x2","draw",null],"ask":0.26,"bid":0.25}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","1x2","not_draw",null],"ask":0.75,"bid":0.74}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","1x2","away",null],"ask":0.26,"bid":0.25}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","1x2","not_away",null],"ask":0.75,"bid":0.74}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","1x2","home",null],"ask":0.49,"bid":0.48}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","1x2","not_home",null],"ask":0.52,"bid":0.51}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","over",5.5],"ask":0.08,"bid":0.07}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","under",5.5],"ask":0.93,"bid":0.92}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","over",4.5],"ask":0.18,"bid":0.17}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","under",4.5],"ask":0.83,"bid":0.82}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","over",3.5],"ask":0.35,"bid":0.34}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","under",3.5],"ask":0.66,"bid":0.65}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","over",2.5],"ask":0.57,"bid":0.56}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","under",2.5],"ask":0.44,"bid":0.43}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","over",1.5],"ask":0.8,"bid":0.79}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","under",1.5],"ask":0.21,"bid":0.2}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","over",0.5],"ask":0.95,"bid":0.94}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["arsenal","manchester city","totals","under",0.5],"ask":0.06,"bid":0.05}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","1x2","draw",null],"ask":0.13,"bid":0.12}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","1x2","not_draw",null],"ask":0.88,"bid":0.87}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","1x2","home",null],"ask":0.09,"bid":0.08}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","1x2","not_home",null],"ask":0.92,"bid":0.91}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","1x2","away",null],"ask":0.8,"bid":0.79}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","1x2","not_away",null],"ask":0.21,"bid":0.2}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","1x2","away",null],"ask":0.35,"bid":0.34}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","1x2","not_away",null],"ask":0.66,"bid":0.65}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","1x2","draw",null],"ask":0.28,"bid":0.27}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","1x2","not_draw",null],"ask":0.73,"bid":0.72}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","1x2","home",null],"ask":0.38,"bid":0.37}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","1x2","not_home",null],"ask":0.63,"bid":0.62}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","over",5.5],"ask":0.07,"bid":0.06}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","under",5.5],"ask":0.94,"bid":0.93}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","over",4.5],"ask":0.16,"bid":0.15}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","under",4.5],"ask":0.85,"bid":0.84}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","over",3.5],"ask":0.33,"bid":0.32}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","under",3.5],"ask":0.68,"bid":0.67}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","over",2.5],"ask":0.55,"bid":0.54}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","under",2.5],"ask":0.46,"bid":0.45}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","over",1.5],"ask":0.79,"bid":0.78}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","under",1.5],"ask":0.22,"bid":0.21}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","over",0.5],"ask":0.94,"bid":0.93}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","totals","under",0.5],"ask":0.07,"bid":0.06}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","over",5.5],"ask":0.21,"bid":0.2}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","under",5.5],"ask":0.8,"bid":0.79}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","over",4.5],"ask":0.36,"bid":0.35}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","under",4.5],"ask":0.65,"bid":0.64}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","over",3.5],"ask":0.57,"bid":0.56}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","under",3.5],"ask":0.44,"bid":0.43}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","over",2.5],"ask":0.77,"bid":0.76}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","under",2.5],"ask":0.24,"bid":0.23}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","over",1.5],"ask":0.92,"bid":0.91}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","under",1.5],"ask":0.09,"bid":0.08}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","over",0.5],"ask":0.99,"bid":0.98}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","totals","under",0.5],"ask":0.02,"bid":0.01}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","btts","yes",null],"ask":0.6,"bid":0.59}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["celta vigo","villarreal","btts","no",null],"ask":0.41,"bid":0.4}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","btts","yes",null],"ask":0.6,"bid":0.59}
+{"ts":"2026-11-29T14:55:39.994791+00:00","key":["deportivo la coruna","barcelona","btts","no",null],"ask":0.41,"bid":0.4}
