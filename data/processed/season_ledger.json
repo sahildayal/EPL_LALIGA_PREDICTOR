@@ -1036,7 +1036,7 @@
           "fill_contracts": 295.8649,
           "placed_utc": "2026-12-01T17:59:56.274928+00:00",
           "closing_bid": 0.33,
-          "closing_seen_utc": "2026-12-05T19:00:38.198115+00:00"
+          "closing_seen_utc": "2026-12-05T21:40:12.320481+00:00"
         },
         {
           "market": "1x2",
@@ -1052,13 +1052,13 @@
           "kickoff": "2026-12-06T15:15:00Z",
           "model_prob": 0.5223156755408624,
           "fair_prob": 0.5223156755408624,
-          "closing_price": 0.36,
+          "closing_price": 0.37,
           "result": null,
           "quoted_ask": 0.4,
           "fill_contracts": 265.475,
           "placed_utc": "2026-12-01T17:59:56.274948+00:00",
-          "closing_bid": 0.35,
-          "closing_seen_utc": "2026-12-05T19:00:38.198118+00:00"
+          "closing_bid": 0.36,
+          "closing_seen_utc": "2026-12-05T21:40:12.320489+00:00"
         },
         {
           "market": "totals",
@@ -1102,7 +1102,7 @@
           "fill_contracts": 192.1346,
           "placed_utc": "2026-12-01T17:59:56.274966+00:00",
           "closing_bid": 0.51,
-          "closing_seen_utc": "2026-12-05T19:00:38.198122+00:00"
+          "closing_seen_utc": "2026-12-05T21:40:12.320494+00:00"
         },
         {
           "market": "btts",
@@ -1124,7 +1124,7 @@
           "fill_contracts": 210.6957,
           "placed_utc": "2026-12-01T17:59:56.274973+00:00",
           "closing_bid": 0.45,
-          "closing_seen_utc": "2026-12-05T19:00:38.198125+00:00"
+          "closing_seen_utc": "2026-12-05T21:40:12.320498+00:00"
         },
         {
           "market": "totals",
@@ -1146,7 +1146,7 @@
           "fill_contracts": 219.4737,
           "placed_utc": "2026-12-01T17:59:56.274980+00:00",
           "closing_bid": 0.35,
-          "closing_seen_utc": "2026-12-05T19:00:38.198128+00:00"
+          "closing_seen_utc": "2026-12-05T21:40:12.320501+00:00"
         },
         {
           "market": "btts",
@@ -1168,7 +1168,7 @@
           "fill_contracts": 154.8596,
           "placed_utc": "2026-12-01T17:59:56.274988+00:00",
           "closing_bid": 0.56,
-          "closing_seen_utc": "2026-12-05T19:00:38.198130+00:00"
+          "closing_seen_utc": "2026-12-05T21:40:12.320504+00:00"
         },
         {
           "market": "totals",
@@ -7033,7 +7033,7 @@
           "planned_utc": "2026-12-01T17:59:55.414590+00:00",
           "label": "Atletico Madrid vs Real Betis \u2014 Moneyline: Draw",
           "posted_utc": "2026-12-01T17:59:56.275017+00:00",
-          "closing_price": 0.21,
+          "closing_price": 0.22,
           "closing_bid": 0.2
         },
         {
