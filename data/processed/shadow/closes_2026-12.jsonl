@@ -36,3 +36,139 @@
 {"ts":"2026-12-04T19:40:54.586347+00:00","key":["alaves","espanyol","totals","under",0.5],"ask":0.09,"bid":0.08}
 {"ts":"2026-12-04T19:40:54.586347+00:00","key":["alaves","espanyol","btts","yes",null],"ask":0.5,"bid":0.49}
 {"ts":"2026-12-04T19:40:54.586347+00:00","key":["alaves","espanyol","btts","no",null],"ask":0.51,"bid":0.5}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","1x2","draw",null],"ask":0.19,"bid":0.18}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","1x2","not_draw",null],"ask":0.82,"bid":0.81}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","1x2","away",null],"ask":0.11,"bid":0.1}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","1x2","not_away",null],"ask":0.9,"bid":0.89}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","1x2","home",null],"ask":0.72,"bid":0.71}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","1x2","not_home",null],"ask":0.29,"bid":0.28}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","1x2","draw",null],"ask":0.24,"bid":0.23}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","1x2","not_draw",null],"ask":0.77,"bid":0.76}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","1x2","away",null],"ask":0.19,"bid":0.18}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","1x2","not_away",null],"ask":0.82,"bid":0.81}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","1x2","home",null],"ask":0.58,"bid":0.57}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","1x2","not_home",null],"ask":0.43,"bid":0.42}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","1x2","draw",null],"ask":0.25,"bid":0.24}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","1x2","not_draw",null],"ask":0.76,"bid":0.75}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","1x2","away",null],"ask":0.49,"bid":0.48}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","1x2","not_away",null],"ask":0.52,"bid":0.51}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","1x2","home",null],"ask":0.27,"bid":0.26}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","1x2","not_home",null],"ask":0.74,"bid":0.73}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","1x2","draw",null],"ask":0.2,"bid":0.19}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","1x2","not_draw",null],"ask":0.81,"bid":0.8}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","1x2","home",null],"ask":0.68,"bid":0.67}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","1x2","not_home",null],"ask":0.33,"bid":0.32}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","1x2","away",null],"ask":0.13,"bid":0.12}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","1x2","not_away",null],"ask":0.88,"bid":0.87}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","1x2","draw",null],"ask":0.21,"bid":0.2}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","1x2","not_draw",null],"ask":0.8,"bid":0.79}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","1x2","home",null],"ask":0.63,"bid":0.62}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","1x2","not_home",null],"ask":0.38,"bid":0.37}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","1x2","away",null],"ask":0.18,"bid":0.17}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","1x2","not_away",null],"ask":0.83,"bid":0.82}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","over",5.5],"ask":0.13,"bid":0.12}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","under",5.5],"ask":0.88,"bid":0.87}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","over",4.5],"ask":0.26,"bid":0.24}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","under",4.5],"ask":0.76,"bid":0.74}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","over",3.5],"ask":0.44,"bid":0.43}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","under",3.5],"ask":0.57,"bid":0.56}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","over",2.5],"ask":0.66,"bid":0.65}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","under",2.5],"ask":0.35,"bid":0.34}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","over",1.5],"ask":0.86,"bid":0.85}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","under",1.5],"ask":0.15,"bid":0.14}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","over",0.5],"ask":0.97,"bid":0.96}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","totals","under",0.5],"ask":0.04,"bid":0.03}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","over",5.5],"ask":0.08,"bid":0.07}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","under",5.5],"ask":0.93,"bid":0.92}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","over",4.5],"ask":0.17,"bid":0.16}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","under",4.5],"ask":0.84,"bid":0.83}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","over",3.5],"ask":0.34,"bid":0.33}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","under",3.5],"ask":0.67,"bid":0.66}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","over",2.5],"ask":0.57,"bid":0.56}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","under",2.5],"ask":0.44,"bid":0.43}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","over",1.5],"ask":0.8,"bid":0.79}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","under",1.5],"ask":0.21,"bid":0.2}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","over",0.5],"ask":0.95,"bid":0.94}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","totals","under",0.5],"ask":0.06,"bid":0.05}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","over",5.5],"ask":0.08,"bid":0.07}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","under",5.5],"ask":0.93,"bid":0.92}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","over",4.5],"ask":0.18,"bid":0.17}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","under",4.5],"ask":0.83,"bid":0.82}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","over",3.5],"ask":0.34,"bid":0.33}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","under",3.5],"ask":0.67,"bid":0.66}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","over",2.5],"ask":0.58,"bid":0.57}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","under",2.5],"ask":0.43,"bid":0.42}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","over",1.5],"ask":0.8,"bid":0.79}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","under",1.5],"ask":0.21,"bid":0.2}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","over",0.5],"ask":0.96,"bid":0.94}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["bournemouth","hull","totals","under",0.5],"ask":0.06,"bid":0.04}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","over",5.5],"ask":0.09,"bid":0.08}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","under",5.5],"ask":0.92,"bid":0.91}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","over",4.5],"ask":0.2,"bid":0.19}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","under",4.5],"ask":0.81,"bid":0.8}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","over",3.5],"ask":0.39,"bid":0.38}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","under",3.5],"ask":0.62,"bid":0.61}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","over",2.5],"ask":0.61,"bid":0.6}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","under",2.5],"ask":0.4,"bid":0.39}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","over",1.5],"ask":0.82,"bid":0.81}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","under",1.5],"ask":0.19,"bid":0.18}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","over",0.5],"ask":0.96,"bid":0.95}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","totals","under",0.5],"ask":0.05,"bid":0.04}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","over",5.5],"ask":0.12,"bid":0.11}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","under",5.5],"ask":0.89,"bid":0.88}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","over",4.5],"ask":0.24,"bid":0.23}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","under",4.5],"ask":0.77,"bid":0.76}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","over",3.5],"ask":0.43,"bid":0.42}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","under",3.5],"ask":0.58,"bid":0.57}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","over",2.5],"ask":0.65,"bid":0.64}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","under",2.5],"ask":0.36,"bid":0.35}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","over",1.5],"ask":0.85,"bid":0.84}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","under",1.5],"ask":0.16,"bid":0.15}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","over",0.5],"ask":0.96,"bid":0.95}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","totals","under",0.5],"ask":0.05,"bid":0.04}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","btts","yes",null],"ask":0.63,"bid":0.61}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["manchester united","coventry","btts","no",null],"ask":0.39,"bid":0.37}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","btts","yes",null],"ask":0.5,"bid":0.49}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["leeds","ipswich","btts","no",null],"ask":0.51,"bid":0.5}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","btts","yes",null],"ask":0.59,"bid":0.58}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["aston villa","crystal palace","btts","no",null],"ask":0.42,"bid":0.41}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","btts","yes",null],"ask":0.67,"bid":0.66}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["chelsea","liverpool","btts","no",null],"ask":0.34,"bid":0.33}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","1x2","draw",null],"ask":0.26,"bid":0.25}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","1x2","not_draw",null],"ask":0.75,"bid":0.74}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","1x2","home",null],"ask":0.41,"bid":0.4}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","1x2","not_home",null],"ask":0.6,"bid":0.59}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","1x2","away",null],"ask":0.33,"bid":0.32}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","1x2","not_away",null],"ask":0.68,"bid":0.67}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","1x2","draw",null],"ask":0.25,"bid":0.24}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","1x2","not_draw",null],"ask":0.76,"bid":0.75}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","1x2","home",null],"ask":0.55,"bid":0.54}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","1x2","not_home",null],"ask":0.46,"bid":0.45}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","1x2","away",null],"ask":0.22,"bid":0.21}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","1x2","not_away",null],"ask":0.79,"bid":0.78}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","over",5.5],"ask":0.09,"bid":0.07}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","under",5.5],"ask":0.93,"bid":0.91}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","over",4.5],"ask":0.18,"bid":0.17}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","under",4.5],"ask":0.83,"bid":0.82}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","over",3.5],"ask":0.35,"bid":0.34}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","under",3.5],"ask":0.66,"bid":0.65}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","over",2.5],"ask":0.58,"bid":0.57}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","under",2.5],"ask":0.43,"bid":0.42}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","over",1.5],"ask":0.81,"bid":0.8}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","under",1.5],"ask":0.2,"bid":0.19}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","over",0.5],"ask":0.95,"bid":0.94}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","totals","under",0.5],"ask":0.06,"bid":0.05}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","over",5.5],"ask":0.11,"bid":0.1}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","under",5.5],"ask":0.9,"bid":0.89}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","over",4.5],"ask":0.24,"bid":0.23}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","under",4.5],"ask":0.77,"bid":0.76}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","over",3.5],"ask":0.42,"bid":0.41}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","under",3.5],"ask":0.59,"bid":0.58}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","over",2.5],"ask":0.64,"bid":0.63}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","under",2.5],"ask":0.37,"bid":0.36}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","over",1.5],"ask":0.85,"bid":0.83}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","under",1.5],"ask":0.17,"bid":0.15}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","over",0.5],"ask":0.96,"bid":0.95}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["racing santander","deportivo la coruna","totals","under",0.5],"ask":0.05,"bid":0.04}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","btts","yes",null],"ask":0.59,"bid":0.58}
+{"ts":"2026-12-05T12:10:48.567982+00:00","key":["rayo vallecano","levante","btts","no",null],"ask":0.42,"bid":0.41}
