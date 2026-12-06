@@ -810,3 +810,41 @@
 {"ts":"2026-12-06T16:10:47.767752+00:00","key":["getafe","valencia","totals","under",0.5],"ask":0.14,"bid":0.13}
 {"ts":"2026-12-06T16:10:47.767752+00:00","key":["getafe","valencia","btts","yes",null],"ask":0.44,"bid":0.43}
 {"ts":"2026-12-06T16:10:47.767752+00:00","key":["getafe","valencia","btts","no",null],"ask":0.57,"bid":0.56}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","1x2","away",null],"ask":0.32,"bid":0.31}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","1x2","not_away",null],"ask":0.69,"bid":0.68}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","1x2","draw",null],"ask":0.34,"bid":0.33}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","1x2","not_draw",null],"ask":0.67,"bid":0.66}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","1x2","home",null],"ask":0.36,"bid":0.35}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","1x2","not_home",null],"ask":0.65,"bid":0.64}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","1x2","draw",null],"ask":0.22,"bid":0.2}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","1x2","not_draw",null],"ask":0.8,"bid":0.78}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","1x2","away",null],"ask":0.15,"bid":0.14}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","1x2","not_away",null],"ask":0.86,"bid":0.85}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","1x2","home",null],"ask":0.65,"bid":0.64}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","1x2","not_home",null],"ask":0.36,"bid":0.35}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","over",5.5],"ask":0.1,"bid":0.08}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","under",5.5],"ask":0.92,"bid":0.9}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","over",4.5],"ask":0.2,"bid":0.19}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","under",4.5],"ask":0.81,"bid":0.8}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","over",3.5],"ask":0.37,"bid":0.36}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","under",3.5],"ask":0.64,"bid":0.63}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","over",2.5],"ask":0.61,"bid":0.6}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","under",2.5],"ask":0.4,"bid":0.39}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","over",1.5],"ask":0.83,"bid":0.81}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","under",1.5],"ask":0.19,"bid":0.17}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","over",0.5],"ask":0.96,"bid":0.95}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["atletico madrid","real betis","totals","under",0.5],"ask":0.05,"bid":0.04}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","over",5.5],"ask":0.02,"bid":0.01}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","under",5.5],"ask":0.99,"bid":0.98}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","over",4.5],"ask":0.06,"bid":0.05}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","under",4.5],"ask":0.95,"bid":0.94}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","over",3.5],"ask":0.16,"bid":0.15}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","under",3.5],"ask":0.85,"bid":0.84}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","over",2.5],"ask":0.34,"bid":0.33}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","under",2.5],"ask":0.67,"bid":0.66}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","over",1.5],"ask":0.61,"bid":0.6}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","under",1.5],"ask":0.4,"bid":0.39}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","over",0.5],"ask":0.87,"bid":0.86}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","under",0.5],"ask":0.14,"bid":0.13}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","btts","yes",null],"ask":0.44,"bid":0.43}
+{"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","btts","no",null],"ask":0.57,"bid":0.56}
