@@ -1322,7 +1322,7 @@
           "fill_contracts": 524.7931,
           "placed_utc": "2026-12-06T04:16:01.187913+00:00",
           "closing_bid": 0.28,
-          "closing_seen_utc": "2026-12-06T18:58:59.723348+00:00"
+          "closing_seen_utc": "2026-12-06T21:35:12.807046+00:00"
         },
         {
           "market": "1x2",
@@ -1344,7 +1344,7 @@
           "fill_contracts": 342.7209,
           "placed_utc": "2026-12-06T04:16:01.187926+00:00",
           "closing_bid": 0.44,
-          "closing_seen_utc": "2026-12-06T18:58:59.723351+00:00"
+          "closing_seen_utc": "2026-12-06T21:35:12.807054+00:00"
         },
         {
           "market": "totals",
@@ -1366,7 +1366,7 @@
           "fill_contracts": 249.6829,
           "placed_utc": "2026-12-06T04:16:01.187934+00:00",
           "closing_bid": 0.38,
-          "closing_seen_utc": "2026-12-06T18:58:59.723354+00:00"
+          "closing_seen_utc": "2026-12-06T21:35:12.807060+00:00"
         },
         {
           "market": "1x2",
@@ -1388,7 +1388,7 @@
           "fill_contracts": 422.25,
           "placed_utc": "2026-12-06T04:16:01.187940+00:00",
           "closing_bid": 0.14,
-          "closing_seen_utc": "2026-12-06T18:58:59.723356+00:00"
+          "closing_seen_utc": "2026-12-06T21:35:12.807064+00:00"
         }
       ],
       "history": [
