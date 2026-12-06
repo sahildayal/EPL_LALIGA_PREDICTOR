@@ -848,3 +848,21 @@
 {"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","totals","under",0.5],"ask":0.14,"bid":0.13}
 {"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","btts","yes",null],"ask":0.44,"bid":0.43}
 {"ts":"2026-12-06T17:10:47.754176+00:00","key":["getafe","valencia","btts","no",null],"ask":0.57,"bid":0.56}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","1x2","draw",null],"ask":0.22,"bid":0.21}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","1x2","not_draw",null],"ask":0.79,"bid":0.78}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","1x2","away",null],"ask":0.16,"bid":0.15}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","1x2","not_away",null],"ask":0.85,"bid":0.84}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","1x2","home",null],"ask":0.64,"bid":0.63}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","1x2","not_home",null],"ask":0.37,"bid":0.36}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","over",5.5],"ask":0.09,"bid":0.08}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","under",5.5],"ask":0.92,"bid":0.91}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","over",4.5],"ask":0.19,"bid":0.18}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","under",4.5],"ask":0.82,"bid":0.81}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","over",3.5],"ask":0.36,"bid":0.35}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","under",3.5],"ask":0.65,"bid":0.64}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","over",2.5],"ask":0.6,"bid":0.59}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","under",2.5],"ask":0.41,"bid":0.4}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","over",1.5],"ask":0.83,"bid":0.81}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","under",1.5],"ask":0.19,"bid":0.17}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","over",0.5],"ask":0.96,"bid":0.95}
+{"ts":"2026-12-06T18:58:59.728346+00:00","key":["atletico madrid","real betis","totals","under",0.5],"ask":0.05,"bid":0.04}
