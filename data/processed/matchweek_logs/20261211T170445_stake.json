@@ -1,0 +1,223 @@
+{
+  "job": "stake",
+  "started_utc": "2026-12-11T17:04:45.143916+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets_listed": 512,
+    "markets": 392,
+    "bet_window_days": 7,
+    "skipped_outside_window": 120,
+    "skipped_undated": 0,
+    "fixtures": 20,
+    "fair_fixtures": 40,
+    "score_matrices": 40,
+    "unpriced_fixtures": [],
+    "fixtures_without_score_matrix": [],
+    "implausible_model_fixtures": [],
+    "kickoff_disagreements": [],
+    "dropped_as_started": 0,
+    "planned": {
+      "A_divergence_kelly": 0,
+      "B_divergence_flat": 0,
+      "C_model_kelly": 3,
+      "D_parlay": 0,
+      "E_maker_flat": 12
+    },
+    "fill_adjustments": [
+      {
+        "arm": "C_model_kelly",
+        "bet": "Real Sociedad vs Getafe \u2014 Both Teams To Score: NO",
+        "action": "repriced",
+        "quoted": 0.49,
+        "fill": 0.499878,
+        "contracts": 327.8
+      }
+    ],
+    "edge_distribution": {
+      "n": 160,
+      "max": 0.0035,
+      "median": -0.0206,
+      "min": -0.0635,
+      "count_over": {
+        "0.005": 0,
+        "0.010": 0,
+        "0.015": 0,
+        "0.020": 0,
+        "0.030": 0,
+        "0.040": 0
+      }
+    },
+    "odds_quota_remaining": 452,
+    "dry_run": false,
+    "bets": {
+      "A_divergence_kelly": [],
+      "B_divergence_flat": [],
+      "C_model_kelly": [
+        {
+          "label": "Sunderland vs Nottingham Forest \u2014 Moneyline: NOT Nottingham Forest Win",
+          "stake": 200.52,
+          "ask": 0.55,
+          "quoted_ask": 0.55,
+          "fill_contracts": 364.5818,
+          "fair": 0.6521438948249909,
+          "net_edge": 0.0847,
+          "fair_source": "model"
+        },
+        {
+          "label": "Real Sociedad vs Getafe \u2014 Both Teams To Score: NO",
+          "stake": 163.86,
+          "ask": 0.499878,
+          "quoted_ask": 0.49,
+          "fill_contracts": 327.8,
+          "fair": 0.5590572647063536,
+          "net_edge": 0.0417,
+          "fair_source": "model"
+        },
+        {
+          "label": "Brighton vs Everton \u2014 Both Teams To Score: NO",
+          "stake": 137.93,
+          "ask": 0.45,
+          "quoted_ask": 0.45,
+          "fill_contracts": 306.5111,
+          "fair": 0.515417604509405,
+          "net_edge": 0.048,
+          "fair_source": "model"
+        }
+      ],
+      "D_parlay": [],
+      "E_maker_flat": [
+        {
+          "label": "Arsenal vs Bournemouth \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.48,
+          "quoted_bid": 0.52,
+          "quoted_ask": 0.53,
+          "fair": 0.525189960916866,
+          "net_edge": 0.02979,
+          "order": true
+        },
+        {
+          "label": "Liverpool vs Leeds \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.22,
+          "quoted_bid": 0.25,
+          "quoted_ask": 0.26,
+          "fair": 0.25280791734293895,
+          "net_edge": 0.02971,
+          "order": true
+        },
+        {
+          "label": "Elche vs Sevilla \u2014 Under 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.48,
+          "quoted_bid": 0.49,
+          "quoted_ask": 0.5,
+          "fair": 0.5140664961636828,
+          "net_edge": 0.02967,
+          "order": true
+        },
+        {
+          "label": "Real Sociedad vs Getafe \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.46,
+          "quoted_bid": 0.51,
+          "quoted_ask": 0.52,
+          "fair": 0.5045908160311401,
+          "net_edge": 0.02919,
+          "order": true
+        },
+        {
+          "label": "Sunderland vs Nottingham Forest \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.27,
+          "quoted_bid": 0.29,
+          "quoted_ask": 0.31,
+          "fair": 0.3026002600207302,
+          "net_edge": 0.0291,
+          "order": true
+        },
+        {
+          "label": "Brighton vs Everton \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.2,
+          "quoted_bid": 0.23,
+          "quoted_ask": 0.24,
+          "fair": 0.23151092804774423,
+          "net_edge": 0.02871,
+          "order": true
+        },
+        {
+          "label": "Levante vs Alaves \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.25,
+          "quoted_bid": 0.28,
+          "quoted_ask": 0.29,
+          "fair": 0.28193615899719027,
+          "net_edge": 0.02864,
+          "order": true
+        },
+        {
+          "label": "Atletico Madrid vs Valencia \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.41,
+          "quoted_bid": 0.46,
+          "quoted_ask": 0.47,
+          "fair": 0.4538533133681352,
+          "net_edge": 0.02855,
+          "order": true
+        },
+        {
+          "label": "Coventry vs Aston Villa \u2014 Moneyline: NOT Coventry Win",
+          "stake": 100.0,
+          "limit": 0.73,
+          "quoted_bid": 0.75,
+          "quoted_ask": 0.76,
+          "fair": 0.7618152209888192,
+          "net_edge": 0.02832,
+          "order": true
+        },
+        {
+          "label": "Real Betis vs Racing Santander \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.64,
+          "quoted_bid": 0.67,
+          "quoted_ask": 0.68,
+          "fair": 0.6834087478355085,
+          "net_edge": 0.02831,
+          "order": true
+        },
+        {
+          "label": "Crystal Palace vs Manchester United \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.31,
+          "quoted_bid": 0.34,
+          "quoted_ask": 0.35,
+          "fair": 0.35223940449527524,
+          "net_edge": 0.02744,
+          "order": true
+        },
+        {
+          "label": "Malaga vs Barcelona \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.47,
+          "quoted_bid": 0.53,
+          "quoted_ask": 0.54,
+          "fair": 0.5125178178388016,
+          "net_edge": 0.02712,
+          "order": true
+        }
+      ]
+    },
+    "shadow": {
+      "observations": 192
+    },
+    "placed": {
+      "A_divergence_kelly": 0,
+      "B_divergence_flat": 0,
+      "C_model_kelly": 3,
+      "D_parlay": 0,
+      "E_maker_flat": 12
+    }
+  }
+}
