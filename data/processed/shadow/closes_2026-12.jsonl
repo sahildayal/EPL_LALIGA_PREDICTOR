@@ -1222,3 +1222,23 @@
 {"ts":"2026-12-12T17:10:48.571846+00:00","key":["real betis","racing santander","btts","no",null],"ask":0.32,"bid":0.31}
 {"ts":"2026-12-12T17:10:48.571846+00:00","key":["malaga","barcelona","btts","yes",null],"ask":0.56,"bid":0.55}
 {"ts":"2026-12-12T17:10:48.571846+00:00","key":["malaga","barcelona","btts","no",null],"ask":0.45,"bid":0.44}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","1x2","draw",null],"ask":0.18,"bid":0.17}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","1x2","not_draw",null],"ask":0.83,"bid":0.82}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","1x2","away",null],"ask":0.15,"bid":0.14}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","1x2","not_away",null],"ask":0.86,"bid":0.85}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","1x2","home",null],"ask":0.68,"bid":0.67}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","1x2","not_home",null],"ask":0.33,"bid":0.32}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","over",5.5],"ask":0.22,"bid":0.21}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","under",5.5],"ask":0.79,"bid":0.78}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","over",4.5],"ask":0.37,"bid":0.36}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","under",4.5],"ask":0.64,"bid":0.63}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","over",3.5],"ask":0.58,"bid":0.57}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","under",3.5],"ask":0.43,"bid":0.42}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","over",2.5],"ask":0.77,"bid":0.76}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","under",2.5],"ask":0.24,"bid":0.23}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","over",1.5],"ask":0.92,"bid":0.91}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","under",1.5],"ask":0.09,"bid":0.08}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","over",0.5],"ask":0.99,"bid":0.98}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","totals","under",0.5],"ask":0.02,"bid":0.01}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","btts","yes",null],"ask":0.69,"bid":0.68}
+{"ts":"2026-12-12T19:40:45.707929+00:00","key":["real betis","racing santander","btts","no",null],"ask":0.32,"bid":0.31}
