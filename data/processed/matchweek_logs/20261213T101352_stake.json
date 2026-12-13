@@ -1,0 +1,243 @@
+{
+  "job": "stake",
+  "started_utc": "2026-12-13T10:13:52.707152+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets_listed": 518,
+    "markets": 392,
+    "bet_window_days": 7,
+    "skipped_outside_window": 126,
+    "skipped_undated": 0,
+    "fixtures": 20,
+    "fair_fixtures": 36,
+    "score_matrices": 36,
+    "unpriced_fixtures": [],
+    "fixtures_without_score_matrix": [],
+    "implausible_model_fixtures": [],
+    "kickoff_disagreements": [],
+    "dropped_as_started": 0,
+    "planned": {
+      "A_divergence_kelly": 0,
+      "B_divergence_flat": 0,
+      "C_model_kelly": 5,
+      "D_parlay": 0,
+      "E_maker_flat": 12
+    },
+    "fill_adjustments": [
+      {
+        "arm": "C_model_kelly",
+        "bet": "Crystal Palace vs Manchester United \u2014 Under 2.5 Goals",
+        "action": "repriced",
+        "quoted": 0.36,
+        "fill": 0.366051,
+        "contracts": 293.7568
+      }
+    ],
+    "edge_distribution": {
+      "n": 164,
+      "max": -0.001,
+      "median": -0.0218,
+      "min": -0.0747,
+      "count_over": {
+        "0.005": 0,
+        "0.010": 0,
+        "0.015": 0,
+        "0.020": 0,
+        "0.030": 0,
+        "0.040": 0
+      }
+    },
+    "odds_quota_remaining": 436,
+    "dry_run": false,
+    "bets": {
+      "A_divergence_kelly": [],
+      "B_divergence_flat": [],
+      "C_model_kelly": [
+        {
+          "label": "Manchester City vs Hull \u2014 Moneyline: NOT Manchester City Win",
+          "stake": 185.45,
+          "ask": 0.2,
+          "quoted_ask": 0.2,
+          "fill_contracts": 927.25,
+          "fair": 0.3831387983997734,
+          "net_edge": 0.1719,
+          "fair_source": "model"
+        },
+        {
+          "label": "Manchester City vs Hull \u2014 Under 2.5 Goals",
+          "stake": 179.89,
+          "ask": 0.32,
+          "quoted_ask": 0.32,
+          "fill_contracts": 562.1562,
+          "fair": 0.4862168568410902,
+          "net_edge": 0.1509,
+          "fair_source": "model"
+        },
+        {
+          "label": "Leeds vs Fulham \u2014 Moneyline: NOT Leeds Win",
+          "stake": 174.49,
+          "ask": 0.47,
+          "quoted_ask": 0.47,
+          "fill_contracts": 371.2553,
+          "fair": 0.5767456523780123,
+          "net_edge": 0.0892,
+          "fair_source": "model"
+        },
+        {
+          "label": "Barcelona vs Real Sociedad \u2014 Moneyline: NOT Barcelona Win",
+          "stake": 112.07,
+          "ask": 0.14,
+          "quoted_ask": 0.14,
+          "fill_contracts": 800.5,
+          "fair": 0.2168324720243069,
+          "net_edge": 0.0683,
+          "fair_source": "model"
+        },
+        {
+          "label": "Crystal Palace vs Manchester United \u2014 Under 2.5 Goals",
+          "stake": 107.53,
+          "ask": 0.366051,
+          "quoted_ask": 0.36,
+          "fill_contracts": 293.7568,
+          "fair": 0.42598166226505174,
+          "net_edge": 0.0436,
+          "fair_source": "model"
+        }
+      ],
+      "D_parlay": [],
+      "E_maker_flat": [
+        {
+          "label": "Sevilla vs Racing Santander \u2014 Moneyline: NOT Sevilla Win",
+          "stake": 100.0,
+          "limit": 0.33,
+          "quoted_bid": 0.35,
+          "quoted_ask": 0.36,
+          "fair": 0.36397187804249376,
+          "net_edge": 0.03007,
+          "order": true
+        },
+        {
+          "label": "Real Madrid vs Osasuna \u2014 Moneyline: NOT Real Madrid Win",
+          "stake": 100.0,
+          "limit": 0.09,
+          "quoted_bid": 0.12,
+          "quoted_ask": 0.13,
+          "fair": 0.12107922163248752,
+          "net_edge": 0.02958,
+          "order": true
+        },
+        {
+          "label": "Deportivo La Coruna vs Athletic Bilbao \u2014 Moneyline: NOT Athletic Bilbao Win",
+          "stake": 100.0,
+          "limit": 0.51,
+          "quoted_bid": 0.54,
+          "quoted_ask": 0.55,
+          "fair": 0.5435941977429641,
+          "net_edge": 0.02919,
+          "order": true
+        },
+        {
+          "label": "Osasuna vs Villarreal \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.23,
+          "quoted_bid": 0.25,
+          "quoted_ask": 0.27,
+          "fair": 0.2621737449467255,
+          "net_edge": 0.02907,
+          "order": true
+        },
+        {
+          "label": "Barcelona vs Real Sociedad \u2014 Moneyline: NOT Draw",
+          "stake": 100.0,
+          "limit": 0.89,
+          "quoted_bid": 0.92,
+          "quoted_ask": 0.93,
+          "fair": 0.9206415541611951,
+          "net_edge": 0.02884,
+          "order": true
+        },
+        {
+          "label": "Real Sociedad vs Getafe \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.5,
+          "quoted_bid": 0.52,
+          "quoted_ask": 0.53,
+          "fair": 0.5331632653061223,
+          "net_edge": 0.02876,
+          "order": true
+        },
+        {
+          "label": "Real Madrid vs Osasuna \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.52,
+          "quoted_bid": 0.54,
+          "quoted_ask": 0.55,
+          "fair": 0.5640804826140318,
+          "net_edge": 0.02868,
+          "order": true
+        },
+        {
+          "label": "Brentford vs Newcastle \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.33,
+          "quoted_bid": 0.37,
+          "quoted_ask": 0.38,
+          "fair": 0.37358036569826825,
+          "net_edge": 0.02868,
+          "order": true
+        },
+        {
+          "label": "Leeds vs Fulham \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.45,
+          "quoted_bid": 0.47,
+          "quoted_ask": 0.49,
+          "fair": 0.4830287206266319,
+          "net_edge": 0.02863,
+          "order": true
+        },
+        {
+          "label": "Bournemouth vs Coventry \u2014 Moneyline: Coventry Win",
+          "stake": 100.0,
+          "limit": 0.1,
+          "quoted_bid": 0.13,
+          "quoted_ask": 0.14,
+          "fair": 0.1299490219509233,
+          "net_edge": 0.02835,
+          "order": true
+        },
+        {
+          "label": "Valencia vs Espanyol \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.45,
+          "quoted_bid": 0.51,
+          "quoted_ask": 0.54,
+          "fair": 0.4936632972925944,
+          "net_edge": 0.02826,
+          "order": true
+        },
+        {
+          "label": "Leeds vs Fulham \u2014 Moneyline: Leeds Win",
+          "stake": 100.0,
+          "limit": 0.5,
+          "quoted_bid": 0.53,
+          "quoted_ask": 0.55,
+          "fair": 0.532632044818393,
+          "net_edge": 0.02823,
+          "order": true
+        }
+      ]
+    },
+    "shadow": {
+      "observations": 194
+    },
+    "placed": {
+      "A_divergence_kelly": 0,
+      "B_divergence_flat": 0,
+      "C_model_kelly": 5,
+      "D_parlay": 0,
+      "E_maker_flat": 12
+    }
+  }
+}
