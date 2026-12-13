@@ -816,7 +816,7 @@
           "fill_contracts": 310.4565,
           "placed_utc": "2026-12-08T12:17:57.703903+00:00",
           "closing_bid": 0.47,
-          "closing_seen_utc": "2026-12-13T05:27:46.216542+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552626+00:00"
         },
         {
           "market": "1x2",
@@ -838,7 +838,7 @@
           "fill_contracts": 896.8125,
           "placed_utc": "2026-12-08T12:17:57.703919+00:00",
           "closing_bid": 0.12,
-          "closing_seen_utc": "2026-12-13T05:27:46.216556+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552637+00:00"
         },
         {
           "market": "totals",
@@ -854,13 +854,13 @@
           "kickoff": "2026-12-13T20:00:00Z",
           "model_prob": 0.4185286883153837,
           "fair_prob": 0.4185286883153837,
-          "closing_price": 0.24,
+          "closing_price": 0.25,
           "result": null,
           "quoted_ask": 0.29,
           "fill_contracts": 463.3448,
           "placed_utc": "2026-12-08T12:17:57.703928+00:00",
           "closing_bid": 0.23,
-          "closing_seen_utc": "2026-12-13T05:27:46.216564+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552645+00:00"
         },
         {
           "market": "totals",
@@ -876,13 +876,13 @@
           "kickoff": "2026-12-13T17:30:00Z",
           "model_prob": 0.6012019547867118,
           "fair_prob": 0.6012019547867118,
-          "closing_price": 0.47,
+          "closing_price": 0.49,
           "result": null,
           "quoted_ask": 0.48,
           "fill_contracts": 271.5417,
           "placed_utc": "2026-12-08T12:17:57.703936+00:00",
-          "closing_bid": 0.46,
-          "closing_seen_utc": "2026-12-13T05:27:46.216569+00:00"
+          "closing_bid": 0.48,
+          "closing_seen_utc": "2026-12-13T12:40:49.552652+00:00"
         },
         {
           "market": "1x2",
@@ -904,7 +904,7 @@
           "fill_contracts": 468.2593,
           "placed_utc": "2026-12-08T12:17:57.703942+00:00",
           "closing_bid": 0.28,
-          "closing_seen_utc": "2026-12-13T05:27:46.216573+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552656+00:00"
         },
         {
           "market": "1x2",
@@ -926,7 +926,7 @@
           "fill_contracts": 306.575,
           "placed_utc": "2026-12-08T12:17:57.703949+00:00",
           "closing_bid": 0.37,
-          "closing_seen_utc": "2026-12-13T05:27:46.216577+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552661+00:00"
         },
         {
           "market": "totals",
@@ -942,13 +942,13 @@
           "kickoff": "2026-12-13T14:00:00Z",
           "model_prob": 0.5521576163201372,
           "fair_prob": 0.5521576163201372,
-          "closing_price": 0.46,
+          "closing_price": 0.47,
           "result": null,
           "quoted_ask": 0.45,
           "fill_contracts": 264.3333,
           "placed_utc": "2026-12-08T12:17:57.703955+00:00",
-          "closing_bid": 0.45,
-          "closing_seen_utc": "2026-12-13T05:27:46.216581+00:00"
+          "closing_bid": 0.46,
+          "closing_seen_utc": "2026-12-13T12:40:49.552666+00:00"
         },
         {
           "market": "1x2",
@@ -970,7 +970,7 @@
           "fill_contracts": 213.6852,
           "placed_utc": "2026-12-08T12:17:57.703961+00:00",
           "closing_bid": 0.54,
-          "closing_seen_utc": "2026-12-13T05:27:46.216584+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552670+00:00"
         },
         {
           "market": "btts",
@@ -1014,7 +1014,7 @@
           "fill_contracts": 164.4419,
           "placed_utc": "2026-12-08T12:17:57.703974+00:00",
           "closing_bid": 0.44,
-          "closing_seen_utc": "2026-12-13T05:27:46.216588+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552675+00:00"
         },
         {
           "market": "totals",
@@ -1036,7 +1036,7 @@
           "fill_contracts": 146.449,
           "placed_utc": "2026-12-08T12:17:57.703982+00:00",
           "closing_bid": 0.5,
-          "closing_seen_utc": "2026-12-13T05:27:46.216592+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552680+00:00"
         },
         {
           "market": "1x2",
@@ -1058,7 +1058,7 @@
           "fill_contracts": 364.5818,
           "placed_utc": "2026-12-11T17:05:04.717571+00:00",
           "closing_bid": 0.54,
-          "closing_seen_utc": "2026-12-13T05:27:46.216596+00:00"
+          "closing_seen_utc": "2026-12-13T12:40:49.552684+00:00"
         },
         {
           "market": "btts",
@@ -1074,13 +1074,13 @@
           "kickoff": "2026-12-13T17:30:00Z",
           "model_prob": 0.5590572647063536,
           "fair_prob": 0.5590572647063536,
-          "closing_price": 0.5,
+          "closing_price": 0.51,
           "result": null,
           "quoted_ask": 0.49,
           "fill_contracts": 327.8,
           "placed_utc": "2026-12-11T17:05:04.717584+00:00",
-          "closing_bid": 0.48,
-          "closing_seen_utc": "2026-12-13T05:27:46.216599+00:00"
+          "closing_bid": 0.5,
+          "closing_seen_utc": "2026-12-13T12:40:49.552688+00:00"
         },
         {
           "market": "btts",
@@ -1096,13 +1096,13 @@
           "kickoff": "2026-12-13T14:00:00Z",
           "model_prob": 0.515417604509405,
           "fair_prob": 0.515417604509405,
-          "closing_price": 0.45,
+          "closing_price": 0.46,
           "result": null,
           "quoted_ask": 0.45,
           "fill_contracts": 306.5111,
           "placed_utc": "2026-12-11T17:05:04.717591+00:00",
-          "closing_bid": 0.44,
-          "closing_seen_utc": "2026-12-13T05:27:46.216602+00:00"
+          "closing_bid": 0.45,
+          "closing_seen_utc": "2026-12-13T12:40:49.552691+00:00"
         },
         {
           "market": "1x2",
@@ -1118,11 +1118,13 @@
           "kickoff": "2026-12-19T15:00:00Z",
           "model_prob": 0.3831387983997734,
           "fair_prob": 0.3831387983997734,
-          "closing_price": null,
+          "closing_price": 0.2,
           "result": null,
           "quoted_ask": 0.2,
           "fill_contracts": 927.25,
-          "placed_utc": "2026-12-13T10:14:18.708864+00:00"
+          "placed_utc": "2026-12-13T10:14:18.708864+00:00",
+          "closing_bid": 0.19,
+          "closing_seen_utc": "2026-12-13T12:40:49.552695+00:00"
         },
         {
           "market": "totals",
@@ -1138,11 +1140,13 @@
           "kickoff": "2026-12-19T15:00:00Z",
           "model_prob": 0.4862168568410902,
           "fair_prob": 0.4862168568410902,
-          "closing_price": null,
+          "closing_price": 0.32,
           "result": null,
           "quoted_ask": 0.32,
           "fill_contracts": 562.1562,
-          "placed_utc": "2026-12-13T10:14:18.708881+00:00"
+          "placed_utc": "2026-12-13T10:14:18.708881+00:00",
+          "closing_bid": 0.3,
+          "closing_seen_utc": "2026-12-13T12:40:49.552700+00:00"
         },
         {
           "market": "1x2",
@@ -1158,11 +1162,13 @@
           "kickoff": "2026-12-19T15:00:00Z",
           "model_prob": 0.5767456523780123,
           "fair_prob": 0.5767456523780123,
-          "closing_price": null,
+          "closing_price": 0.47,
           "result": null,
           "quoted_ask": 0.47,
           "fill_contracts": 371.2553,
-          "placed_utc": "2026-12-13T10:14:18.708890+00:00"
+          "placed_utc": "2026-12-13T10:14:18.708890+00:00",
+          "closing_bid": 0.45,
+          "closing_seen_utc": "2026-12-13T12:40:49.552704+00:00"
         },
         {
           "market": "1x2",
@@ -1178,11 +1184,13 @@
           "kickoff": "2026-12-19T20:00:00Z",
           "model_prob": 0.2168324720243069,
           "fair_prob": 0.2168324720243069,
-          "closing_price": null,
+          "closing_price": 0.14,
           "result": null,
           "quoted_ask": 0.14,
           "fill_contracts": 800.5,
-          "placed_utc": "2026-12-13T10:14:18.708897+00:00"
+          "placed_utc": "2026-12-13T10:14:18.708897+00:00",
+          "closing_bid": 0.13,
+          "closing_seen_utc": "2026-12-13T12:40:49.552708+00:00"
         },
         {
           "market": "totals",
@@ -1198,11 +1206,13 @@
           "kickoff": "2026-12-13T19:00:00Z",
           "model_prob": 0.42598166226505174,
           "fair_prob": 0.42598166226505174,
-          "closing_price": null,
+          "closing_price": 0.37,
           "result": null,
           "quoted_ask": 0.36,
           "fill_contracts": 293.7568,
-          "placed_utc": "2026-12-13T10:14:18.708904+00:00"
+          "placed_utc": "2026-12-13T10:14:18.708904+00:00",
+          "closing_bid": 0.35,
+          "closing_seen_utc": "2026-12-13T12:40:49.552712+00:00"
         }
       ],
       "history": [
@@ -8069,8 +8079,8 @@
           "planned_utc": "2026-12-11T17:05:04.383333+00:00",
           "label": "Real Sociedad vs Getafe \u2014 Both Teams To Score: YES",
           "posted_utc": "2026-12-11T17:05:04.717608+00:00",
-          "closing_price": 0.52,
-          "closing_bid": 0.5
+          "closing_price": 0.5,
+          "closing_bid": 0.49
         },
         {
           "market": "1x2",
@@ -8115,8 +8125,8 @@
           "planned_utc": "2026-12-11T17:05:04.383333+00:00",
           "label": "Brighton vs Everton \u2014 Moneyline: Draw",
           "posted_utc": "2026-12-11T17:05:04.717613+00:00",
-          "closing_price": 0.25,
-          "closing_bid": 0.24
+          "closing_price": 0.26,
+          "closing_bid": 0.25
         },
         {
           "market": "1x2",
@@ -8161,8 +8171,8 @@
           "planned_utc": "2026-12-11T17:05:04.383333+00:00",
           "label": "Atletico Madrid vs Valencia \u2014 Both Teams To Score: YES",
           "posted_utc": "2026-12-11T17:05:04.717617+00:00",
-          "closing_price": 0.46,
-          "closing_bid": 0.45
+          "closing_price": 0.45,
+          "closing_bid": 0.44
         },
         {
           "market": "1x2",
@@ -8275,7 +8285,9 @@
           "quoted_ask": 0.36,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Sevilla vs Racing Santander \u2014 Moneyline: NOT Sevilla Win",
-          "posted_utc": "2026-12-13T10:14:18.708910+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708910+00:00",
+          "closing_price": 0.36,
+          "closing_bid": 0.35
         },
         {
           "market": "1x2",
@@ -8296,7 +8308,9 @@
           "quoted_ask": 0.13,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Real Madrid vs Osasuna \u2014 Moneyline: NOT Real Madrid Win",
-          "posted_utc": "2026-12-13T10:14:18.708915+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708915+00:00",
+          "closing_price": 0.13,
+          "closing_bid": 0.12
         },
         {
           "market": "1x2",
@@ -8317,7 +8331,9 @@
           "quoted_ask": 0.55,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Deportivo La Coruna vs Athletic Bilbao \u2014 Moneyline: NOT Athletic Bilbao Win",
-          "posted_utc": "2026-12-13T10:14:18.708919+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708919+00:00",
+          "closing_price": 0.56,
+          "closing_bid": 0.55
         },
         {
           "market": "1x2",
@@ -8338,7 +8354,9 @@
           "quoted_ask": 0.27,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Osasuna vs Villarreal \u2014 Moneyline: Draw",
-          "posted_utc": "2026-12-13T10:14:18.708922+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708922+00:00",
+          "closing_price": 0.27,
+          "closing_bid": 0.25
         },
         {
           "market": "1x2",
@@ -8359,7 +8377,9 @@
           "quoted_ask": 0.93,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Barcelona vs Real Sociedad \u2014 Moneyline: NOT Draw",
-          "posted_utc": "2026-12-13T10:14:18.708925+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708925+00:00",
+          "closing_price": 0.93,
+          "closing_bid": 0.92
         },
         {
           "market": "totals",
@@ -8380,7 +8400,9 @@
           "quoted_ask": 0.53,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Real Sociedad vs Getafe \u2014 Over 2.5 Goals",
-          "posted_utc": "2026-12-13T10:14:18.708927+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708927+00:00",
+          "closing_price": 0.52,
+          "closing_bid": 0.51
         },
         {
           "market": "btts",
@@ -8401,7 +8423,9 @@
           "quoted_ask": 0.55,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Real Madrid vs Osasuna \u2014 Both Teams To Score: NO",
-          "posted_utc": "2026-12-13T10:14:18.708930+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708930+00:00",
+          "closing_price": 0.55,
+          "closing_bid": 0.54
         },
         {
           "market": "btts",
@@ -8422,7 +8446,9 @@
           "quoted_ask": 0.38,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Brentford vs Newcastle \u2014 Both Teams To Score: NO",
-          "posted_utc": "2026-12-13T10:14:18.708933+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708933+00:00",
+          "closing_price": 0.38,
+          "closing_bid": 0.37
         },
         {
           "market": "totals",
@@ -8443,7 +8469,9 @@
           "quoted_ask": 0.49,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Leeds vs Fulham \u2014 Over 2.5 Goals",
-          "posted_utc": "2026-12-13T10:14:18.708935+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708935+00:00",
+          "closing_price": 0.49,
+          "closing_bid": 0.47
         },
         {
           "market": "1x2",
@@ -8464,7 +8492,9 @@
           "quoted_ask": 0.14,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Bournemouth vs Coventry \u2014 Moneyline: Coventry Win",
-          "posted_utc": "2026-12-13T10:14:18.708938+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708938+00:00",
+          "closing_price": 0.14,
+          "closing_bid": 0.13
         },
         {
           "market": "btts",
@@ -8485,7 +8515,9 @@
           "quoted_ask": 0.54,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Valencia vs Espanyol \u2014 Both Teams To Score: YES",
-          "posted_utc": "2026-12-13T10:14:18.708940+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708940+00:00",
+          "closing_price": 0.54,
+          "closing_bid": 0.51
         },
         {
           "market": "1x2",
@@ -8506,7 +8538,9 @@
           "quoted_ask": 0.55,
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Leeds vs Fulham \u2014 Moneyline: Leeds Win",
-          "posted_utc": "2026-12-13T10:14:18.708943+00:00"
+          "posted_utc": "2026-12-13T10:14:18.708943+00:00",
+          "closing_price": 0.55,
+          "closing_bid": 0.53
         }
       ],
       "order_history": [
