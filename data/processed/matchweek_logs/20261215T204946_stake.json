@@ -1,0 +1,319 @@
+{
+  "job": "stake",
+  "started_utc": "2026-12-15T20:49:46.664109+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets_listed": 466,
+    "markets": 388,
+    "bet_window_days": 7,
+    "skipped_outside_window": 78,
+    "skipped_undated": 0,
+    "fixtures": 20,
+    "fair_fixtures": 40,
+    "score_matrices": 40,
+    "unpriced_fixtures": [],
+    "fixtures_without_score_matrix": [],
+    "implausible_model_fixtures": [],
+    "kickoff_disagreements": [],
+    "dropped_as_started": 0,
+    "planned": {
+      "A_divergence_kelly": 0,
+      "B_divergence_flat": 0,
+      "C_model_kelly": 11,
+      "D_parlay": 0,
+      "E_maker_flat": 12
+    },
+    "fill_adjustments": [
+      {
+        "arm": "C_model_kelly",
+        "bet": "Deportivo La Coruna vs Real Madrid \u2014 Under 2.5 Goals",
+        "action": "repriced",
+        "quoted": 0.28,
+        "fill": 0.294977,
+        "contracts": 551.4667
+      },
+      {
+        "arm": "C_model_kelly",
+        "bet": "Rayo Vallecano vs Malaga \u2014 Both Teams To Score: NO",
+        "action": "repriced",
+        "quoted": 0.45,
+        "fill": 0.45256,
+        "contracts": 252.6739
+      },
+      {
+        "arm": "C_model_kelly",
+        "bet": "Getafe vs Levante \u2014 Both Teams To Score: NO",
+        "action": "repriced",
+        "quoted": 0.49,
+        "fill": 0.495998,
+        "contracts": 202.42
+      }
+    ],
+    "edge_distribution": {
+      "n": 162,
+      "max": 0.0005,
+      "median": -0.0207,
+      "min": -0.0675,
+      "count_over": {
+        "0.005": 0,
+        "0.010": 0,
+        "0.015": 0,
+        "0.020": 0,
+        "0.030": 0,
+        "0.040": 0
+      }
+    },
+    "odds_quota_remaining": 420,
+    "dry_run": false,
+    "bets": {
+      "A_divergence_kelly": [],
+      "B_divergence_flat": [],
+      "C_model_kelly": [
+        {
+          "label": "Deportivo La Coruna vs Real Madrid \u2014 Under 2.5 Goals",
+          "stake": 162.67,
+          "ask": 0.294977,
+          "quoted_ask": 0.28,
+          "fill_contracts": 551.4667,
+          "fair": 0.4372543460715713,
+          "net_edge": 0.1277,
+          "fair_source": "model"
+        },
+        {
+          "label": "Deportivo La Coruna vs Real Madrid \u2014 Moneyline: NOT Real Madrid Win",
+          "stake": 157.79,
+          "ask": 0.23,
+          "quoted_ask": 0.23,
+          "fill_contracts": 686.0435,
+          "fair": 0.36920152522230953,
+          "net_edge": 0.1268,
+          "fair_source": "model"
+        },
+        {
+          "label": "Arsenal vs Manchester United \u2014 Under 2.5 Goals",
+          "stake": 153.05,
+          "ask": 0.34,
+          "quoted_ask": 0.34,
+          "fill_contracts": 450.1471,
+          "fair": 0.45406595391258453,
+          "net_edge": 0.0983,
+          "fair_source": "model"
+        },
+        {
+          "label": "Barcelona vs Real Sociedad \u2014 Under 2.5 Goals",
+          "stake": 97.28,
+          "ask": 0.15,
+          "quoted_ask": 0.15,
+          "fill_contracts": 648.5333,
+          "fair": 0.22583922544196822,
+          "net_edge": 0.0668,
+          "fair_source": "model"
+        },
+        {
+          "label": "Celta Vigo vs Atletico Madrid \u2014 Moneyline: Celta Vigo Win",
+          "stake": 100.87,
+          "ask": 0.23,
+          "quoted_ask": 0.23,
+          "fill_contracts": 438.5652,
+          "fair": 0.3064405066203696,
+          "net_edge": 0.064,
+          "fair_source": "model"
+        },
+        {
+          "label": "Arsenal vs Manchester United \u2014 Moneyline: NOT Arsenal Win",
+          "stake": 94.15,
+          "ask": 0.29,
+          "quoted_ask": 0.29,
+          "fill_contracts": 324.6552,
+          "fair": 0.3607877417439225,
+          "net_edge": 0.0563,
+          "fair_source": "model"
+        },
+        {
+          "label": "Rayo Vallecano vs Malaga \u2014 Both Teams To Score: NO",
+          "stake": 114.35,
+          "ask": 0.45256,
+          "quoted_ask": 0.45,
+          "fill_contracts": 252.6739,
+          "fair": 0.521428125805914,
+          "net_edge": 0.0515,
+          "fair_source": "model"
+        },
+        {
+          "label": "Rayo Vallecano vs Malaga \u2014 Under 2.5 Goals",
+          "stake": 95.52,
+          "ask": 0.43,
+          "quoted_ask": 0.43,
+          "fill_contracts": 222.1395,
+          "fair": 0.49514906814019166,
+          "net_edge": 0.0479,
+          "fair_source": "model"
+        },
+        {
+          "label": "Getafe vs Levante \u2014 Both Teams To Score: NO",
+          "stake": 100.4,
+          "ask": 0.495998,
+          "quoted_ask": 0.49,
+          "fill_contracts": 202.42,
+          "fair": 0.5535600087311624,
+          "net_edge": 0.0401,
+          "fair_source": "model"
+        },
+        {
+          "label": "Athletic Bilbao vs Real Betis \u2014 Under 2.5 Goals",
+          "stake": 83.38,
+          "ask": 0.44,
+          "quoted_ask": 0.44,
+          "fill_contracts": 189.5,
+          "fair": 0.5002764051297253,
+          "net_edge": 0.043,
+          "fair_source": "model"
+        },
+        {
+          "label": "Brighton vs Ipswich \u2014 Moneyline: NOT Brighton Win",
+          "stake": 58.93,
+          "ask": 0.26,
+          "quoted_ask": 0.26,
+          "fill_contracts": 226.6538,
+          "fair": 0.31442250279370887,
+          "net_edge": 0.0409,
+          "fair_source": "model"
+        }
+      ],
+      "D_parlay": [],
+      "E_maker_flat": [
+        {
+          "label": "Sunderland vs Crystal Palace \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.44,
+          "quoted_bid": 0.46,
+          "quoted_ask": 0.47,
+          "fair": 0.4743589743589744,
+          "net_edge": 0.02996,
+          "order": true
+        },
+        {
+          "label": "Alaves vs Elche \u2014 Moneyline: Alaves Win",
+          "stake": 100.0,
+          "limit": 0.5,
+          "quoted_bid": 0.53,
+          "quoted_ask": 0.54,
+          "fair": 0.5343497848059162,
+          "net_edge": 0.02995,
+          "order": true
+        },
+        {
+          "label": "Brighton vs Ipswich \u2014 Moneyline: NOT Ipswich Win",
+          "stake": 100.0,
+          "limit": 0.87,
+          "quoted_bid": 0.9,
+          "quoted_ask": 0.91,
+          "fair": 0.9018335993590569,
+          "net_edge": 0.02983,
+          "order": true
+        },
+        {
+          "label": "Celta Vigo vs Atletico Madrid \u2014 Moneyline: NOT Draw",
+          "stake": 100.0,
+          "limit": 0.7,
+          "quoted_bid": 0.73,
+          "quoted_ask": 0.74,
+          "fair": 0.7335057619632528,
+          "net_edge": 0.02981,
+          "order": true
+        },
+        {
+          "label": "Nottingham Forest vs Everton \u2014 Moneyline: NOT Nottingham Forest Win",
+          "stake": 100.0,
+          "limit": 0.51,
+          "quoted_bid": 0.54,
+          "quoted_ask": 0.55,
+          "fair": 0.5441189630718173,
+          "net_edge": 0.02972,
+          "order": true
+        },
+        {
+          "label": "Deportivo La Coruna vs Real Madrid \u2014 Moneyline: NOT Draw",
+          "stake": 100.0,
+          "limit": 0.82,
+          "quoted_bid": 0.85,
+          "quoted_ask": 0.87,
+          "fair": 0.8523102402130469,
+          "net_edge": 0.02971,
+          "order": true
+        },
+        {
+          "label": "Celta Vigo vs Atletico Madrid \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.47,
+          "quoted_bid": 0.52,
+          "quoted_ask": 0.53,
+          "fair": 0.5151071645817215,
+          "net_edge": 0.02971,
+          "order": true
+        },
+        {
+          "label": "Valencia vs Espanyol \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.25,
+          "quoted_bid": 0.28,
+          "quoted_ask": 0.3,
+          "fair": 0.2829513476596707,
+          "net_edge": 0.02965,
+          "order": true
+        },
+        {
+          "label": "Alaves vs Elche \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.47,
+          "quoted_bid": 0.51,
+          "quoted_ask": 0.52,
+          "fair": 0.5038560411311055,
+          "net_edge": 0.02946,
+          "order": true
+        },
+        {
+          "label": "Manchester City vs Hull \u2014 Moneyline: NOT Draw",
+          "stake": 100.0,
+          "limit": 0.84,
+          "quoted_bid": 0.86,
+          "quoted_ask": 0.87,
+          "fair": 0.8718364806163272,
+          "net_edge": 0.02944,
+          "order": true
+        },
+        {
+          "label": "Osasuna vs Villarreal \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.37,
+          "quoted_bid": 0.4,
+          "quoted_ask": 0.41,
+          "fair": 0.41432144168878715,
+          "net_edge": 0.02922,
+          "order": true
+        },
+        {
+          "label": "Barcelona vs Real Sociedad \u2014 Under 4.5 Goals",
+          "stake": 100.0,
+          "limit": 0.46,
+          "quoted_bid": 0.49,
+          "quoted_ask": 0.5,
+          "fair": 0.4935400516795866,
+          "net_edge": 0.02914,
+          "order": true
+        }
+      ]
+    },
+    "shadow": {
+      "observations": 194
+    },
+    "placed": {
+      "A_divergence_kelly": 0,
+      "B_divergence_flat": 0,
+      "C_model_kelly": 11,
+      "D_parlay": 0,
+      "E_maker_flat": 12
+    }
+  }
+}
