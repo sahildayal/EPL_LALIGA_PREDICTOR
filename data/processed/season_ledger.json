@@ -1118,13 +1118,13 @@
           "kickoff": "2026-12-19T15:00:00Z",
           "model_prob": 0.3831387983997734,
           "fair_prob": 0.3831387983997734,
-          "closing_price": 0.2,
+          "closing_price": 0.23,
           "result": null,
           "quoted_ask": 0.2,
           "fill_contracts": 927.25,
           "placed_utc": "2026-12-13T10:14:18.708864+00:00",
-          "closing_bid": 0.19,
-          "closing_seen_utc": "2026-12-14T19:41:01.964044+00:00"
+          "closing_bid": 0.22,
+          "closing_seen_utc": "2026-12-15T14:51:56.051831+00:00"
         },
         {
           "market": "totals",
@@ -1140,13 +1140,13 @@
           "kickoff": "2026-12-19T15:00:00Z",
           "model_prob": 0.4862168568410902,
           "fair_prob": 0.4862168568410902,
-          "closing_price": 0.31,
+          "closing_price": 0.32,
           "result": null,
           "quoted_ask": 0.32,
           "fill_contracts": 562.1562,
           "placed_utc": "2026-12-13T10:14:18.708881+00:00",
-          "closing_bid": 0.3,
-          "closing_seen_utc": "2026-12-14T19:41:01.964049+00:00"
+          "closing_bid": 0.31,
+          "closing_seen_utc": "2026-12-15T14:51:56.051845+00:00"
         },
         {
           "market": "1x2",
@@ -1167,8 +1167,8 @@
           "quoted_ask": 0.47,
           "fill_contracts": 371.2553,
           "placed_utc": "2026-12-13T10:14:18.708890+00:00",
-          "closing_bid": 0.45,
-          "closing_seen_utc": "2026-12-14T19:41:01.964053+00:00"
+          "closing_bid": 0.46,
+          "closing_seen_utc": "2026-12-15T14:51:56.051851+00:00"
         },
         {
           "market": "1x2",
@@ -1190,7 +1190,7 @@
           "fill_contracts": 800.5,
           "placed_utc": "2026-12-13T10:14:18.708897+00:00",
           "closing_bid": 0.12,
-          "closing_seen_utc": "2026-12-14T19:41:01.964056+00:00"
+          "closing_seen_utc": "2026-12-15T14:51:56.051856+00:00"
         },
         {
           "market": "totals",
@@ -8539,7 +8539,7 @@
           "planned_utc": "2026-12-13T10:14:18.256022+00:00",
           "label": "Leeds vs Fulham \u2014 Moneyline: Leeds Win",
           "posted_utc": "2026-12-13T10:14:18.708943+00:00",
-          "closing_price": 0.55,
+          "closing_price": 0.54,
           "closing_bid": 0.53
         }
       ],
