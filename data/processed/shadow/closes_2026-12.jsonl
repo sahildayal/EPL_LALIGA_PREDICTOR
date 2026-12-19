@@ -1690,3 +1690,103 @@
 {"ts":"2026-12-19T12:10:50.526047+00:00","key":["valencia","espanyol","btts","no",null],"ask":0.48,"bid":0.47}
 {"ts":"2026-12-19T12:10:50.526047+00:00","key":["sevilla","racing santander","btts","yes",null],"ask":0.62,"bid":0.61}
 {"ts":"2026-12-19T12:10:50.526047+00:00","key":["sevilla","racing santander","btts","no",null],"ask":0.39,"bid":0.38}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","1x2","draw",null],"ask":0.19,"bid":0.18}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","1x2","not_draw",null],"ask":0.82,"bid":0.81}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","1x2","away",null],"ask":0.12,"bid":0.11}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","1x2","not_away",null],"ask":0.89,"bid":0.88}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","1x2","home",null],"ask":0.7,"bid":0.69}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","1x2","not_home",null],"ask":0.31,"bid":0.3}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","1x2","draw",null],"ask":0.28,"bid":0.27}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","1x2","not_draw",null],"ask":0.73,"bid":0.72}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","1x2","home",null],"ask":0.54,"bid":0.53}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","1x2","not_home",null],"ask":0.47,"bid":0.46}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","1x2","away",null],"ask":0.21,"bid":0.2}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","1x2","not_away",null],"ask":0.8,"bid":0.79}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","1x2","draw",null],"ask":0.13,"bid":0.12}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","1x2","not_draw",null],"ask":0.88,"bid":0.87}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","1x2","home",null],"ask":0.8,"bid":0.79}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","1x2","not_home",null],"ask":0.21,"bid":0.2}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","1x2","away",null],"ask":0.08,"bid":0.07}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","1x2","not_away",null],"ask":0.93,"bid":0.92}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","over",5.5],"ask":0.13,"bid":0.12}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","under",5.5],"ask":0.88,"bid":0.87}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","over",4.5],"ask":0.27,"bid":0.26}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","under",4.5],"ask":0.74,"bid":0.73}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","over",3.5],"ask":0.45,"bid":0.44}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","under",3.5],"ask":0.56,"bid":0.55}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","over",2.5],"ask":0.69,"bid":0.68}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","under",2.5],"ask":0.32,"bid":0.31}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","over",1.5],"ask":0.87,"bid":0.86}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","under",1.5],"ask":0.14,"bid":0.13}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","over",0.5],"ask":0.98,"bid":0.97}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","totals","under",0.5],"ask":0.03,"bid":0.02}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","over",5.5],"ask":0.05,"bid":0.04}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","under",5.5],"ask":0.96,"bid":0.95}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","over",4.5],"ask":0.11,"bid":0.1}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","under",4.5],"ask":0.9,"bid":0.89}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","over",3.5],"ask":0.24,"bid":0.23}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","under",3.5],"ask":0.77,"bid":0.76}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","over",2.5],"ask":0.45,"bid":0.44}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","under",2.5],"ask":0.56,"bid":0.55}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","over",1.5],"ask":0.71,"bid":0.7}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","under",1.5],"ask":0.3,"bid":0.29}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","over",0.5],"ask":0.92,"bid":0.91}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","totals","under",0.5],"ask":0.09,"bid":0.08}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","over",5.5],"ask":0.1,"bid":0.09}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","under",5.5],"ask":0.91,"bid":0.9}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","over",4.5],"ask":0.22,"bid":0.21}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","under",4.5],"ask":0.79,"bid":0.78}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","over",3.5],"ask":0.39,"bid":0.38}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","under",3.5],"ask":0.62,"bid":0.61}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","over",2.5],"ask":0.62,"bid":0.61}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","under",2.5],"ask":0.39,"bid":0.38}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","over",1.5],"ask":0.84,"bid":0.83}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","under",1.5],"ask":0.17,"bid":0.16}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","over",0.5],"ask":0.97,"bid":0.96}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","totals","under",0.5],"ask":0.04,"bid":0.03}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","btts","yes",null],"ask":0.49,"bid":0.48}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["manchester city","hull","btts","no",null],"ask":0.52,"bid":0.51}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","btts","yes",null],"ask":0.51,"bid":0.5}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["leeds","fulham","btts","no",null],"ask":0.5,"bid":0.49}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","btts","yes",null],"ask":0.55,"bid":0.54}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["bournemouth","coventry","btts","no",null],"ask":0.46,"bid":0.45}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","1x2","draw",null],"ask":0.19,"bid":0.18}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","1x2","not_draw",null],"ask":0.82,"bid":0.81}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","1x2","home",null],"ask":0.68,"bid":0.67}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","1x2","not_home",null],"ask":0.33,"bid":0.32}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","1x2","away",null],"ask":0.14,"bid":0.13}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","1x2","not_away",null],"ask":0.87,"bid":0.86}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","1x2","home",null],"ask":0.44,"bid":0.43}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","1x2","not_home",null],"ask":0.57,"bid":0.56}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","1x2","draw",null],"ask":0.3,"bid":0.29}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","1x2","not_draw",null],"ask":0.71,"bid":0.7}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","1x2","away",null],"ask":0.28,"bid":0.27}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","1x2","not_away",null],"ask":0.73,"bid":0.72}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","over",5.5],"ask":0.04,"bid":0.03}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","under",5.5],"ask":0.97,"bid":0.96}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","over",4.5],"ask":0.11,"bid":0.1}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","under",4.5],"ask":0.9,"bid":0.89}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","over",3.5],"ask":0.24,"bid":0.23}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","under",3.5],"ask":0.77,"bid":0.76}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","over",2.5],"ask":0.46,"bid":0.45}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","under",2.5],"ask":0.55,"bid":0.54}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","over",1.5],"ask":0.72,"bid":0.71}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","under",1.5],"ask":0.29,"bid":0.28}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","over",0.5],"ask":0.92,"bid":0.91}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","totals","under",0.5],"ask":0.09,"bid":0.08}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","over",5.5],"ask":0.15,"bid":0.14}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","under",5.5],"ask":0.86,"bid":0.85}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","over",4.5],"ask":0.28,"bid":0.27}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","under",4.5],"ask":0.73,"bid":0.72}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","over",3.5],"ask":0.47,"bid":0.46}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","under",3.5],"ask":0.54,"bid":0.53}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","over",2.5],"ask":0.69,"bid":0.68}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","under",2.5],"ask":0.32,"bid":0.31}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","over",1.5],"ask":0.87,"bid":0.86}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","under",1.5],"ask":0.14,"bid":0.13}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","over",0.5],"ask":0.98,"bid":0.97}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","totals","under",0.5],"ask":0.03,"bid":0.02}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","btts","yes",null],"ask":0.53,"bid":0.52}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["valencia","espanyol","btts","no",null],"ask":0.48,"bid":0.47}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","btts","yes",null],"ask":0.62,"bid":0.61}
+{"ts":"2026-12-19T12:40:46.705859+00:00","key":["sevilla","racing santander","btts","no",null],"ask":0.39,"bid":0.38}
