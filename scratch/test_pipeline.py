@@ -1223,3 +1223,44 @@ def test_stake_reports_a_missed_close_once_even_in_a_quiet_week(monkeypatch, tmp
     assert first.details["missed_closes"][0][:2] == ["liverpool", "everton"]
     monkeypatch.setattr(mw, "_last_stake_run", lambda before: now)
     assert not any("no closing price" in e for e in mw.run_stake().errors)
+
+
+def test_a_response_without_a_trades_list_is_not_an_empty_tape():
+    class _Resp:
+        status_code = 200
+
+        def json(self):
+            return {"cursor": ""}
+
+    class _Client:
+        def _request(self, *a, **k):
+            return _Resp()
+    t = datetime(2026, 11, 20, tzinfo=timezone.utc)
+    with pytest.raises(Exception, match="no trades list"):
+        matchweek.fetch_trades(_Client(), "T", t, t)
+
+
+def test_near_kickoff_drops_a_match_the_bookmakers_say_has_started(monkeypatch, tmp_path):
+    from src.market import shadow
+    mw, _ = _near_env(monkeypatch, tmp_path, credits=490)
+    began = (datetime.now(timezone.utc) - timedelta(minutes=40)).isoformat()
+    monkeypatch.setattr(mw, "collect_fair_values", lambda *a, **k: {
+        ("liverpool", "everton"): {"1x2": {"home": 0.56, "draw": 0.24, "away": 0.20},
+                                   "_commence": began}})
+    report = mw.run_snapshot(closing_only=True, price_near=True)
+    assert report.details["near_kickoff"]["edge_distribution"] == {"n": 0}
+    assert shadow._read("near") == []
+
+
+def test_arm_f_stores_an_earlier_kickoff_even_when_the_market_is_gone(monkeypatch, tmp_path):
+    from src.pipeline import matchweek as mw
+    monkeypatch.setattr(mw, "KalshiClient", lambda: object())
+    order = {"market": "1x2", "selection": "home", "home": "liverpool", "away": "everton",
+             "ticker": "T", "stake": 100.0, "limit": 0.48, "contracts": 208.0,
+             "kickoff": "2026-12-26T15:00:00Z", "posted_utc": "2026-12-25T10:00:00+00:00"}
+    state = {"arms": {"F_maker_reprice": {"bankroll": 9900.0, "active_bets": [],
+                                          "active_orders": [order], "order_history": []}}}
+    fair = {("liverpool", "everton"): {"_commence": "2026-12-26T14:00:00Z"}}
+    assert mw._reprice_arm_f(mw.RunReport("stake", "x"), state, [], fair)      # changed: save it
+    assert state["arms"]["F_maker_reprice"]["active_orders"][0]["kickoff"].startswith(
+        "2026-12-26T14:00")

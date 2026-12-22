@@ -12,6 +12,7 @@ the whole season exists to run. There is no "bet the half we could price" path.
 """
 import copy
 import json
+import math
 import os
 import re
 import time
@@ -251,14 +252,18 @@ def fetch_trades(client, ticker: str, min_ts, max_ts) -> list:
     trades, cursor = [], None
     for _ in range(50):                       # 50 pages x 1000: far beyond any market
         params = {"ticker": ticker, "limit": 1000,
-                  "min_ts": int(min_ts.timestamp()), "max_ts": int(max_ts.timestamp())}
+                  "min_ts": int(min_ts.timestamp()), "max_ts": math.ceil(max_ts.timestamp())}
         if cursor:
             params["cursor"] = cursor
         resp = client._request("GET", "/trade-api/v2/markets/trades", params=params)
         if resp.status_code != 200:
             raise KalshiUnavailable(f"trades {ticker} returned {resp.status_code}")
         body = resp.json()
-        trades.extend(body.get("trades", []))
+        # A 200 without the list is not an empty tape. Read as one, it would
+        # turn every fill into a refund.
+        if not isinstance(body.get("trades"), list):
+            raise KalshiUnavailable(f"trades {ticker}: no trades list in the response")
+        trades.extend(body["trades"])
         cursor = body.get("cursor")
         if not cursor:
             return trades
@@ -854,6 +859,13 @@ def _reprice_arm_f(report: RunReport, state: dict, markets: list, fair: dict) ->
         # the whistle must never move an order.
         markets = reconcile_kickoffs(markets, fair)[0]
         client, trial = KalshiClient(), copy.deepcopy(book)
+        # Also for orders whose market is missing here because it has already
+        # started by that clock: the order must not go on filling in play.
+        for order in trial["active_orders"]:
+            sharp = _ts((fair.get((order["home"], order["away"])) or {}).get("_commence"))
+            ko = _ts(order.get("kickoff"))
+            if sharp and ko and sharp < ko:
+                order["kickoff"] = sharp.isoformat()
         out = reprice_orders(trial, markets, fair, lambda t, a, b: fetch_trades(client, t, a, b))
         state["arms"][arms_mod.ARM_F] = trial
     except Exception as exc:                                   # noqa: BLE001
@@ -863,7 +875,7 @@ def _reprice_arm_f(report: RunReport, state: dict, markets: list, fair: dict) ->
     if out["errors"]:
         report.errors.append(f"{len(out['errors'])} arm F order(s) could not be checked against "
                              f"the trade tape and were left resting: {out['errors']}")
-    return bool(out["repriced"] or out["cancelled"] or out["filled"])
+    return trial != book
 
 
 def _last_stake_run(before: datetime):
@@ -956,7 +968,9 @@ def _price_near_kickoff(report: RunReport, markets: list) -> None:
     fair = collect_fair_values(leagues, force=True)
     report.details["odds_quota_remaining"] = odds_api.LAST_QUOTA
     matrices = build_score_matrices(fair)
-    mine = [m for m in near if m["league"] in leagues]
+    # The bookmakers may say one of these has already started. If so, its price
+    # is in-play and does not belong here.
+    mine = _pre_kickoff(reconcile_kickoffs([m for m in near if m["league"] in leagues], fair)[0])
     dist = _edge_distribution(mine, fair)
     _record_depth(dist.get("top", []))
     note["edge_distribution"] = dist
@@ -1035,6 +1049,7 @@ def run_snapshot(closing_only: bool = False, price_near: bool = False) -> RunRep
             except Exception as exc:                           # noqa: BLE001
                 dist = {"error": f"{type(exc).__name__}: {exc}"}
             if fair is not None:
+                pre = _pre_kickoff(reconcile_kickoffs(pre, fair)[0])
                 dist = _edge_distribution(pre, fair)
                 _record_depth(dist.get("top", []))
                 state = ledger.load_state()

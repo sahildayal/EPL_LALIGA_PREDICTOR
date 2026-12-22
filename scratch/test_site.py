@@ -220,3 +220,10 @@ def test_an_arm_with_only_resting_orders_shows_no_loss():
     led = _ledger(F_maker_reprice={"bankroll": 9800.0, "active_orders": [{"stake": 200.0}]})
     r = next(r for r in site._scoreboard(SETTLE, led) if r["key"] == "F_maker_reprice")
     assert r["equity"] == 10000.0 and r["pnl"] == 0.0 and r["exposure"] == 200.0
+
+
+def test_an_old_price_is_not_labelled_a_close():
+    fresh = _bet(closing_price=0.44, closing_seen_utc="2026-08-22T13:40:00+00:00")
+    stale = _bet(closing_price=0.44, closing_seen_utc="2026-08-22T02:00:00+00:00")
+    assert "close 0.44" in site._bet_row(fresh)
+    assert "last seen 0.44" in site._bet_row(stale)

@@ -7,7 +7,7 @@
 #
 # The cron alone cannot keep one running: GitHub starts it about every nine hours
 # (25.5h at worst), not every two. So a closer stays up while any kickoff is
-# within 30h and, when its ~5.75h budget ends, dispatches its own successor. The
+# within 30h and, when its 5.5h budget ends, dispatches its own successor. The
 # concurrency group keeps only the newest alive. With nothing that close it exits
 # in seconds, which is also what ends the chain in a break or off season. Stake
 # runs dispatch this workflow too, so a fresh bet never waits on the cron.
@@ -44,7 +44,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PYTHONUNBUFFERED: "1"
-        run: python -m src.pipeline.closer --budget-min 345
+        run: python -m src.pipeline.closer --budget-min 330
 
       # Being replaced by a newer closer is a cancellation, not a failure, so
       # this fires only when the watch really stopped.

@@ -71,6 +71,7 @@ def test_dispatches_then_exits_when_the_last_close_is_done(monkeypatch):
     monkeypatch.setattr(closer, "_read_ledger", lambda: _state(soon))
     calls = []
     monkeypatch.setattr(closer, "_dispatch", lambda dry: calls.append(1) or True)
+    monkeypatch.setattr(closer, "_already_dispatched", lambda k: False)
     assert closer.main(["--budget-min", "5"]) == 0
     assert calls == [1]
 
@@ -112,6 +113,7 @@ def _clock(monkeypatch, start):
     monkeypatch.setattr(closer.time, "sleep",
                         lambda s: t.update(now=t["now"] + timedelta(seconds=s)))
     monkeypatch.setattr(closer, "observed_kickoffs", lambda now: set())
+    monkeypatch.setattr(closer, "_already_dispatched", lambda k: False)
     return t
 
 
@@ -151,3 +153,23 @@ def test_a_failed_hand_over_exits_nonzero(monkeypatch):
     monkeypatch.setattr(closer, "_read_ledger", lambda: _state(KO))
     monkeypatch.setattr(closer, "_gh_run", lambda *a: False)
     assert closer.main(["--budget-min", "345"]) == 1
+
+
+def test_a_replacement_closer_does_not_fire_the_same_slot_again(monkeypatch):
+    import json as _json
+    runs = [{"createdAt": "2026-10-10T13:41:00Z", "conclusion": ""}]
+
+    class _R:
+        @property
+        def stdout(self):
+            return _json.dumps(runs)
+    monkeypatch.setattr(closer.subprocess, "run", lambda cmd, **kw: _R())
+    assert closer._already_dispatched(KO)
+    assert not closer._already_dispatched(KO + timedelta(hours=2))     # another slot
+    runs[0]["conclusion"] = "failure"
+    assert not closer._already_dispatched(KO)                          # try again
+
+    def down(*a, **k):
+        raise OSError("gh missing")
+    monkeypatch.setattr(closer.subprocess, "run", down)
+    assert not closer._already_dispatched(KO)                          # never miss a close over it

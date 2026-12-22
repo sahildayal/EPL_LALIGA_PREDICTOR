@@ -61,7 +61,9 @@ keeps or cancels each order to match. Its rules, fixed before its first order:
   * nothing is touched without a fresh fair value, a readable tape and more than
     FILL_CUTOFF to kickoff. In those cases the order rests, exactly as E's does.
 
-Compare F with E only on orders posted from F's start onward.
+Compare F with E only on orders posted from F's start onward. One small asymmetry:
+fills under $1 are ignored per order (MIN_FILL_DOLLARS), and each replacement is a
+new order, so F can drop up to a dollar of fills per move where E would add them up.
 """
 import math
 from datetime import datetime, timedelta, timezone
@@ -171,7 +173,7 @@ def _ts(raw):
     return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
 
 
-def fill_from_tape(order: dict, trades: list):
+def fill_from_tape(order: dict, trades: list, until: datetime = None):
     """
     How much of the order the tape proves filled: (first_fill_time, contracts), or None.
 
@@ -182,12 +184,19 @@ def fill_from_tape(order: dict, trades: list):
     contracts that traded, not for all of it. Review found one 0.63-contract
     print being booked as a full 370-contract fill. Block trades are excluded;
     they are negotiated off the book and prove nothing about it.
+
+    `until` ends the order's life early (arm F replacing it at that instant):
+    trades from then on belong to the replacement, so each counts exactly once.
+    A record that cannot be read raises rather than being skipped, because
+    skipping it would report "no fill" for an order that may have been hit.
     """
     side_key = "no_price_dollars" if is_no_side(order["selection"]) else "yes_price_dollars"
     posted, kickoff = _ts(order.get("posted_utc")), _ts(order.get("kickoff"))
     if posted is None or kickoff is None:
         return None
     end = kickoff - FILL_CUTOFF
+    if until is not None:
+        end = min(end, until)
     first, size = None, 0.0
     for t in trades:
         if t.get("is_block_trade"):
@@ -197,8 +206,10 @@ def fill_from_tape(order: dict, trades: list):
             px = float(t.get(side_key))
             n = float(t.get("count_fp") or t.get("count") or 0)
         except (TypeError, ValueError):
-            continue
-        if when is None or not (posted <= when < end) or px >= float(order["limit"]) - 1e-9:
+            when = None
+        if when is None:
+            raise ValueError(f"unreadable trade record: {str(t)[:120]}")
+        if not (posted <= when < end) or px >= float(order["limit"]) - 1e-9:
             continue
         size += n
         first = when if first is None else min(first, when)
@@ -256,11 +267,11 @@ def resolve_orders(book: dict, fetch_trades, now: datetime = None) -> dict:
             continue
         try:
             trades = fetch_trades(order["ticker"], _ts(order["posted_utc"]), ko)
+            fill = fill_from_tape(order, trades)
         except Exception as exc:                                  # noqa: BLE001
             out["errors"].append(f"{order.get('label')}: {type(exc).__name__}: {exc}")
             still.append(order)
             continue
-        fill = fill_from_tape(order, trades)
         resolved = dict(order, resolved_utc=now.isoformat())
         if _fill_dollars(order, fill):
             filled_stake = _book_fill(book, order, fill)
@@ -301,6 +312,10 @@ def reprice_orders(book: dict, kalshi_markets: list, fair_by_fixture: dict,
         ko, o = _ts(order.get("kickoff")), live.get(_order_key(order))
         fresh_ko = _ts(o.kickoff) if o else None
         starts = min([k for k in (ko, fresh_ko) if k], default=None)
+        if starts and ko and starts < ko:
+            # Kept whatever happens next: settle reads the tape up to the stored
+            # kickoff, and trades after the real one are in-play, not fills.
+            order = dict(order, kickoff=starts.isoformat())
         if starts is None or now >= starts - FILL_CUTOFF:
             still.append(order)              # too late to touch: settle resolves it
             continue
@@ -319,11 +334,11 @@ def reprice_orders(book: dict, kalshi_markets: list, fair_by_fixture: dict,
 
         try:
             trades = fetch_trades(order["ticker"], _ts(order["posted_utc"]), now)
+            fill = fill_from_tape(order, trades, until=now)
         except Exception as exc:                                  # noqa: BLE001
             out["errors"].append(f"{order.get('label')}: {type(exc).__name__}: {exc}")
             still.append(order)
             continue
-        fill = fill_from_tape(order, trades)
         closed = dict(order, resolved_utc=now.isoformat())
         left = float(order["stake"])
         if _fill_dollars(order, fill):

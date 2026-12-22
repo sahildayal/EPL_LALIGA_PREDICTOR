@@ -147,6 +147,29 @@ def _dispatch(dry_run: bool) -> bool:
     return _gh_run("snapshot.yml", "-f", "closing_only=true", "-f", "price_near=true")
 
 
+def _already_dispatched(kickoff: datetime, lead: timedelta = LEAD) -> bool:
+    """
+    True when a snapshot started inside this kickoff's window and has not failed.
+
+    `done` lives in memory, so a closer replaced inside the window used to fire
+    the slot twice. Harmless to the data, but every extra run queues for the
+    ledger, where GitHub keeps one pending run and cancels the other: possibly a
+    stake or a settle. If GitHub cannot be asked, dispatch: a duplicate costs
+    less than a missed close.
+    """
+    try:
+        raw = subprocess.run(
+            ["gh", "run", "list", "--workflow", "snapshot.yml", "--limit", "20",
+             "--json", "createdAt,conclusion"],
+            check=True, capture_output=True, text=True, timeout=60).stdout
+        runs = json.loads(raw)
+    except Exception as exc:                                      # noqa: BLE001
+        print(f"[closer] could not list snapshot runs ({exc})")
+        return False
+    return any((t := _ts(r.get("createdAt"))) and kickoff - lead <= t < kickoff
+               and r.get("conclusion") in (None, "", "success") for r in runs)
+
+
 def _gh_run(*args) -> bool:
     try:
         r = subprocess.run(["gh", "workflow", "run", *args],
@@ -177,7 +200,7 @@ def _hand_over(dry_run: bool, tries: int = 5) -> int:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--budget-min", type=int, default=345,
+    ap.add_argument("--budget-min", type=int, default=330,
                     help="stop after this many minutes (the runner hard limit is 360)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args(argv)
@@ -193,6 +216,11 @@ def main(argv=None) -> int:
                 print("[closer] budget spent and nothing ahead; exiting")
                 return 0
             return _hand_over(args.dry_run)
+        if due and not args.dry_run:
+            covered = {k for k in due if _already_dispatched(k)}
+            if covered:
+                done |= covered
+                continue
         if due:
             names = ", ".join(k.strftime("%a %H:%M") for k in due)
             if _dispatch(args.dry_run):

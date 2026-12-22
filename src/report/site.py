@@ -368,7 +368,7 @@ def _scoreboard(latest_settle: dict, ledger: dict):
                 voided=s.get("voided_bets", 0), open=s.get("open_bets", 0),
                 exposure=s.get("exposure", 0), clv=s.get("clv_pct"),
                 clv_pts=s.get("clv_pts"), clv_mid=s.get("clv_mid_pts"),
-                clv_n=s.get("clv_n"), clv_stale=s.get("clv_stale_n"),
+                clv_n=s.get("clv_n"), clv_mid_n=s.get("clv_mid_n"), clv_stale=s.get("clv_stale_n"),
             ))
         else:
             arm = ledger.get("arms", {}).get(key, {})
@@ -413,6 +413,12 @@ def _scoreboard(latest_settle: dict, ledger: dict):
     return rows
 
 
+def _scored_n(r) -> int:
+    """How many bets stand behind the CLV figure _verdict quotes for this arm."""
+    n = r.get("clv_n") if r["clv"] is not None else r.get("clv_mid_n")
+    return r["settled"] if n is None else n
+
+
 def _verdict(scoreboard):
     """(answer, explanation) for "Is any arm beating the market?"."""
     scored = [r for r in scoreboard if r["clv"] is not None or r.get("clv_mid") is not None]
@@ -429,7 +435,7 @@ def _verdict(scoreboard):
                else _pts(best["clv_mid"]) + " pts CLV mid")
         return ("Maybe",
                 f"{name} (arm {best['tag']}) is buying better than the closing line, at "
-                f"{val} over {best['settled']} settled bets. That is a lead, not proof: "
+                f"{val} over {_scored_n(best)} scored bets. That is a lead, not proof: "
                 "the sample is still small.")
     best = max(scored, key=lambda r: (r["clv"] if r["clv"] is not None else r["clv_mid"]))
     val = (_pct(best["clv"], signed=True) + " CLV" if best["clv"] is not None
@@ -437,7 +443,7 @@ def _verdict(scoreboard):
     return ("Not yet",
             f"No arm has bought better than the closing line. The closest is "
             f"{PROFILES[best['key']]['name']} (arm {best['tag']}) at {val} over "
-            f"{best['settled']} settled bets.")
+            f"{_scored_n(best)} scored bets.")
 
 
 # --- matchweeks --------------------------------------------------------------
@@ -691,6 +697,12 @@ def _result_cell(b) -> str:
     return '<span class="flat">Open</span>'
 
 
+def _is_close(b) -> bool:
+    """Whether the recorded closing price came from the final hour (ledger.CLOSE_MAX_AGE)."""
+    ko, seen = _parse_utc(b.get("kickoff")), _parse_utc(b.get("closing_seen_utc"))
+    return bool(ko and seen) and timedelta(0) <= ko - seen <= timedelta(minutes=60)
+
+
 def _bet_row(b) -> str:
     pick, fixture = _split_label(b.get("label", ""))
     fair, price, cp = b.get("fair_prob"), b.get("price"), b.get("closing_price")
@@ -700,7 +712,7 @@ def _bet_row(b) -> str:
         f"fair {fair:.2f}" if fair is not None else "",
         f"paid {price:.2f}" if price is not None else "",
         f"edge {edge * 100:+.1f} pts".replace("-", MINUS) if edge is not None else "",
-        f"close {cp:.2f}" if cp is not None else "",
+        f"{'close' if _is_close(b) else 'last seen'} {cp:.2f}" if cp is not None else "",
         f"stake {b.get('stake', 0):,.0f}",
     ]
     meta = "".join(f"<span>{_esc(m)}</span>" for m in meta if m)
@@ -1272,7 +1284,9 @@ def render_matchweek(wk, ctx, prev_wk=None, next_wk=None) -> str:
     quiet = [PROFILES[k]["name"] for k in ARM_KEYS
              if not any(kk == k for kk, _ in wk["bets"] + wk.get("parlays", []))]
     out.append("<section>" + _sec("Bets", "Fair value against the price paid, the result, and "
-                                          "where the closing line ended up.")
+                                          "where the closing line ended up. “Last seen” is a price "
+                                          "from more than an hour before kickoff, which does not "
+                                          "count towards CLV.")
                + ("".join(blocks) if blocks else '<p class="empty">No bets this week.</p>')
                + (f'<p class="tnote">No bets this week from {_esc(", ".join(quiet))}.</p>'
                   if blocks and quiet else "") + "</section>")

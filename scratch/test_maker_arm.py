@@ -329,6 +329,36 @@ def test_an_earlier_kickoff_in_the_feed_also_stops_a_reprice():
     live = _live(0.44, 0.40, 0.43, kickoff="2026-11-27T17:30:00Z")
     E.reprice_orders(book, *live, _no_tape, now=NOW)
     assert book["active_orders"][0]["limit"] == 0.48
+    # Review: the order went on filling from in-play trades up to the old kickoff.
+    in_play = [dict(_trade("2026-11-27T17:45:00Z", 0.20), count_fp="500")]
+    out = E.resolve_orders(book, lambda *a: in_play, now=AFTER)
+    assert len(out["unfilled"]) == 1 and book["bankroll"] == 10000.0
+
+
+def test_a_kept_order_still_learns_of_an_earlier_kickoff():
+    book = _book()
+    live = _live(0.52, 0.47, 0.50, kickoff="2026-11-28T14:00:00Z")
+    assert E.reprice_orders(book, *live, _no_tape, now=NOW)["kept"] == 1
+    assert book["active_orders"][0]["kickoff"].startswith("2026-11-28T14:00")
+
+
+def test_every_trade_belongs_to_exactly_one_side_of_a_replacement():
+    """Review: the tape was cut at whole seconds, so a print could count twice or never."""
+    at = datetime(2026, 11, 27, 18, 0, 0, 500000, tzinfo=timezone.utc)
+    tape = [dict(_trade("2026-11-27T18:00:00.300Z", 0.30), count_fp="10"),
+            dict(_trade("2026-11-27T18:00:00.700Z", 0.30), count_fp="20")]
+    book = _book()
+    E.reprice_orders(book, *_live(0.49, 0.45, 0.48), lambda *a: tape, now=at)
+    assert book["active_bets"][0]["fill_contracts"] == 10.0
+    assert E.fill_from_tape(book["active_orders"][0], tape)[1] == 20.0
+
+
+def test_an_unreadable_trade_leaves_the_order_open_rather_than_unfilled():
+    bad = [{"created_time": "2026-11-27T12:00:00Z", "price": 46}]       # renamed fields
+    book = _book()
+    assert E.reprice_orders(book, *_live(0.44, 0.40, 0.43), lambda *a: bad, now=NOW)["errors"]
+    assert E.resolve_orders(book, lambda *a: bad, now=AFTER)["errors"]
+    assert len(book["active_orders"]) == 1 and book["bankroll"] == 9900.0
 
 
 def test_partial_fills_count_as_fills_in_the_summary():
