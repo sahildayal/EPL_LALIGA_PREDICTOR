@@ -1,5 +1,5 @@
 """
-The four season arms.
+The season arms.
 
 Each differs from the flagship in exactly one variable, so May's result is
 interpretable rather than merely interesting:
@@ -8,6 +8,8 @@ interpretable rather than merely interesting:
     B  divergence + flat 1%           A/B isolates the staking rule
     C  model-only  + quarter-Kelly    A/C isolates the edge source
     D  parlay / SGP                   does the parlay arm clear its own vig?
+    E  maker limit orders + flat 1%   E/B isolates posting the price (2026-11-22)
+    F  E, but orders are repriced     F/E isolates stale orders      (2026-12-22)
 
 Arm C is expected to lose. Walk-forward CV found no model beating the market in
 any of 32 fold-league combinations, and the market/model blend weight converged
@@ -35,6 +37,7 @@ ARM_B = "B_divergence_flat"
 ARM_C = "C_model_kelly"
 ARM_D = "D_parlay"
 ARM_E = "E_maker_flat"
+ARM_F = "F_maker_reprice"
 
 
 @dataclass(frozen=True)
@@ -84,6 +87,10 @@ ARM_CONFIGS = {
     # maker fee), same flat 1%. See src/market/maker_arm.py.
     ARM_E: ArmConfig(ARM_E, "Maker limit orders + flat 1%",
                      fair_source="sharp", staking="flat", min_edge=0.02),
+    # Arm F is E with one change: its resting orders are moved or cancelled when
+    # fresh prices say E would no longer post them. See maker_arm.reprice_orders.
+    ARM_F: ArmConfig(ARM_F, "Repriced limit orders + flat 1%",
+                     fair_source="sharp", staking="flat", min_edge=0.02),
 }
 
 
@@ -112,9 +119,9 @@ def plan_arm(arm: str, kalshi_markets: list, fair_by_fixture: dict,
     if arm == ARM_D:
         return plan_parlay_arm(kalshi_markets, fair_by_fixture,
                                score_matrices=score_matrices, state=state)
-    if arm == ARM_E:
+    if arm in (ARM_E, ARM_F):
         from src.market.maker_arm import plan_orders
-        return plan_orders(kalshi_markets, fair_by_fixture, state["arms"][ARM_E])
+        return plan_orders(kalshi_markets, fair_by_fixture, state["arms"][arm])
     book = state["arms"][arm]
     bankroll = book["bankroll"]
     starting = book["starting_bankroll"]
@@ -250,5 +257,5 @@ def plan_all(kalshi_markets: list, fair_by_fixture: dict,
     return {
         arm: plan_arm(arm, kalshi_markets, fair_by_fixture, model_probs,
                       state=state, score_matrices=score_matrices)
-        for arm in (ARM_A, ARM_B, ARM_C, ARM_D, ARM_E)
+        for arm in (ARM_A, ARM_B, ARM_C, ARM_D, ARM_E, ARM_F)
     }

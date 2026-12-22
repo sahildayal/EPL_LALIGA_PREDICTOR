@@ -54,3 +54,28 @@ def test_join_attaches_close_and_grades_the_result():
 
 def test_close_window_only_covers_the_hours_before_kickoff():
     assert shadow.record_closes(MKTS, now=NOW) == 0    # 29h out: too early
+
+
+def test_other_goals_lines_are_priced_off_the_matrix_and_kept_apart():
+    from src.models.implied_goals import over_probability, score_matrix
+    m = score_matrix(1.6, 1.2)
+    n = shadow.record_lines(MKTS, FAIR, {("arsenal", "chelsea"): m}, "stake", now=NOW)
+    [row] = shadow._read("lines")
+    assert n == 1 and row["key"][4] == 4.5                 # never the quoted 2.5 or a 1X2
+    assert row["fair"] == pytest.approx(over_probability(m, 4.5), abs=1e-5)
+    assert row["net_edge"] < row["fair"] - row["ask"]
+    assert shadow._read("observations") == []
+    assert shadow.record_lines(MKTS, FAIR, {}, "stake", now=NOW) == 0      # no matrix, no price
+
+
+def test_missed_closes_names_only_fixtures_without_a_recent_price():
+    from datetime import timedelta
+    shadow.record_observations(MKTS, FAIR, MODEL, "stake", now=NOW)
+    ko = datetime(2026, 11, 28, 15, tzinfo=timezone.utc)
+    hour, window = timedelta(hours=1), (NOW, ko + timedelta(hours=3))
+    assert shadow.missed_closes(*window, hour) == [["arsenal", "chelsea", ko.isoformat(), None]]
+    shadow.record_closes(MKTS, now=ko - timedelta(hours=3))
+    assert shadow.missed_closes(*window, hour)[0][3] == 180
+    shadow.record_closes(MKTS, now=ko - timedelta(minutes=20))
+    assert shadow.missed_closes(*window, hour) == []
+    assert shadow.missed_closes(ko, ko + timedelta(hours=3), hour) == []   # an earlier run's to report

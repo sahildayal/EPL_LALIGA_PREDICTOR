@@ -262,7 +262,14 @@ Two-colour risograph portrait using only emerald green (#00895A) and bright red 
 
 ✅ **Part B done: 6 images.**
 
-> When the longshot-bias arm (F) arrives around late December, I'll write one more prompt in this style. Keep the "EPL avatars" chat.
+### B7. Arm F, "The Haggler" (repriced limit orders): `avatar-f.png`
+
+Added 22 December 2026. Posts the same orders as The Stallholder, but changes the price the moment the market moves. (A longshot-bias arm was first pencilled in as F; it would now be G.)
+
+```
+Match the print style, inks, framing and paper background of the attached portrait exactly, but draw a new character: a brisk, bright-eyed market haggler in his thirties, flat cap pushed back, rolled shirtsleeves and waistcoat, a stub of pencil behind one ear, swapping one blank price tag for another with both hands, eyes glancing sideways at the crowd: he changes his price the moment the market moves.
+Two-colour risograph portrait using only emerald green (#00895A) and bright red (#E2423B) inks, overprinting to deep brown, on plain off-white paper (#F4F6F3). Head and shoulders, three-quarter view, centred, same framing every time, coarse halftone shading, slight ink misregistration, bold flat shapes, 1960s matchday-programme player-portrait style. Friendly, characterful, fictional person. No text, no letters, no numbers, no logos, no club crests. Square 1:1.
+```
 
 ---
 

@@ -2,10 +2,10 @@
 
 An automated paper-betting system that runs itself. Every week it prices Premier
 League and La Liga fixtures against sharp bookmaker consensus, finds where the
-Kalshi prediction market disagrees, stakes four competing strategies with
+Kalshi prediction market disagrees, stakes six competing strategies with
 $10,000 of fake money each, and commits the result back to this repo.
 
-At the end of the season one of those four strategies will have won, and the git
+At the end of the season one of those six strategies will have won, and the git
 history will show it wasn't decided after the fact.
 
 **Live dashboard: [sahildayal.me/EPL_LALIGA_PREDICTOR](https://sahildayal.me/EPL_LALIGA_PREDICTOR/)**
@@ -80,17 +80,17 @@ can't override a CI secret.
 ## How a matchweek works
 
 ```
-Tuesday  06:00 UTC   stake      midweek fixtures, and a first look at the weekend
-Tuesday  09:00 UTC   settle     grade results, void postponements, score
+Tuesday  01:37 UTC   stake      midweek fixtures, and a first look at the weekend
+Tuesday  09:00 UTC   settle     grade results, void postponements, score (again 15:37)
 Thursday 09:00 UTC   preflight  check credentials before it matters
-Friday   09:00 UTC   stake      price the weekend, place bets
-Sunday   06:00 UTC   stake      price the week ahead while markets are newly listed
-Fri–Mon  fixed times snapshot   divergence telemetry (read-only)
-always   every 2h    closer     snapshot ~20 min before each held bet's kickoff
+Friday   01:37 UTC   stake      price the weekend, place bets
+Saturday 23:37 UTC   stake      the "Sunday" pass: the week ahead, newly listed
+Fri–Mon  fixed times snapshot   divergence telemetry; reprices arm F's orders
+always   self-renewing closer   snapshot ~20 min before every tracked kickoff
 ```
 
-GitHub's scheduler starts jobs hours late — measured this season, a median of
-~3h for snapshots and ~4–5h for everything else — so the cron times above are
+GitHub's scheduler starts jobs hours late — measured this season, from
+~3h in September to as much as 9h by November — so the cron times above are
 set early on purpose. Correctness never depends on them: every guard is keyed
 on each fixture's real kickoff rather than on the clock.
 
@@ -101,6 +101,17 @@ bets. The closer (`src/pipeline/closer.py`) reads the committed ledger every few
 minutes and, ~20 minutes before each held bet's kickoff, dispatches a snapshot,
 whose start latency is seconds rather than hours. Each stake run also starts a
 closer directly, so a new bet is watched from the moment it is placed.
+
+The closer stays up while any kickoff is within 30 hours and starts its own
+successor before its six-hour job limit. Its cron only restarts the chain after a
+break: relying on it lost the close on 19 of 62 kickoff slots between 24 November
+and 13 December 2026. A price counts as a close only if it was seen in the last
+60 minutes before kickoff, and each stake run raises an alert naming any fixture
+that missed one.
+
+**Spare Odds API credits price the final hour.** The closer's snapshot also
+prices the leagues about to kick off, but only when the month's scheduled runs
+would still be fully funded afterwards. No arm bets on these readings.
 
 Every run that produces data rebuilds the [dashboard](#dashboard) and commits it
 with the ledger.
@@ -163,7 +174,7 @@ prices costs money and corrupts the experiment the season exists to run.
 
 ---
 
-## The four arms
+## The six arms
 
 Each starts with $10,000. No reloads — an arm that busts is done.
 
@@ -173,9 +184,21 @@ Each starts with $10,000. No reloads — an arm that busts is done.
 | **B** Divergence + flat | de-vigged sharp consensus | flat 1% of starting bankroll | A vs B → the staking rule |
 | **C** Model-only | Dixon-Coles | quarter-Kelly, 4% min edge | A vs C → the edge source |
 | **D** Parlay / SGP | sharp consensus, compounded | flat 1% | does the parlay structure clear its own vig? |
+| **E** Maker limit orders (from 22 Nov) | de-vigged sharp consensus | flat 1% | E vs B → posting a price instead of paying the ask |
+| **F** Repriced limit orders (from 22 Dec) | de-vigged sharp consensus | flat 1% | F vs E → not leaving orders at a stale price |
 
 **Arm C is expected to lose.** It's funded anyway, because without a control
 that loses, "divergence works" and "we got lucky" look identical.
+
+**Arm F was added mid-season, with its rules fixed first.** E's orders rest for up
+to a week at the price they were posted, and tend to fill when the market has
+moved against them. F re-asks "what would E post now?" whenever a run has fresh
+sharp prices, then moves, keeps or cancels each order. The full rule is in
+`src/market/maker_arm.py`. Compare F with E only from 22 December 2026.
+
+**Recorded P&L is before fees.** Every threshold is net of Kalshi's fee, but the
+ledger's `pnl` never deducted it. Settled rows are not rewritten; reports show an
+estimated after-fees figure beside the recorded one.
 
 **Arm D is the subtle one.** Three things make parlays structurally hard, and
 each is handled rather than assumed away:
@@ -236,12 +259,12 @@ src/
 │   └── kalshi_markets.py   exact series tickers, normalisation
 ├── market/
 │   ├── edge.py             divergence pricing — the strategy in one module
-│   ├── arms.py             the four arms
+│   ├── arms.py             the six arms
 │   ├── parlay_arm.py       joint pricing, correlation, winner's-curse shrinkage
 │   ├── staking.py          quarter-Kelly and flat, no minimum-stake floor
 │   ├── fees.py             Kalshi's actual fee schedule
 │   ├── grading.py          structured bets, tri-state grading
-│   └── ledger.py           four arms, atomic writes, schema v3
+│   └── ledger.py           six arms, atomic writes, schema v5
 ├── models/
 │   ├── dixon_coles.py      bivariate Poisson, low-score correction, time decay
 │   ├── implied_goals.py    recover goal expectations from sharp prices
@@ -320,7 +343,7 @@ Seven pages behind one nav bar:
 
 The illustrations are AI-generated originals, compressed to WebP in
 `docs/assets/` and committed (the generator never writes them). Avatars are
-keyed by arm suffix (`avatar-<a..e>.webp`); a new arm needs an avatar and a
+keyed by arm suffix (`avatar-<a..f>.webp`); a new arm needs an avatar and a
 `PROFILES` entry in `site.py`. The prompts that made them are in
 `notes/image_guide.md`.
 
@@ -378,8 +401,8 @@ League on 2026-08-21. Current standings, every bet and every open position are
 on the **[dashboard](https://sahildayal.me/EPL_LALIGA_PREDICTOR/)**, which is
 always more current than this file.
 
-Eight bugs have been found and fixed in-season, each one producing plausible
-wrong numbers rather than an error. Bets priced by a bug are voided rather than
+Every bug found in-season produced plausible wrong numbers rather than an
+error. Bets priced by a bug are voided rather than
 left in the record; the full list, with dates and what was voided, is in the
 dashboard's Data integrity section.
 

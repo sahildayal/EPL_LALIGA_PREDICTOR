@@ -10,6 +10,7 @@ log the reason and exit non-zero. A missed matchweek costs a little sample size;
 betting on stale or partial prices costs money and corrupts the experiment that
 the whole season exists to run. There is no "bet the half we could price" path.
 """
+import copy
 import json
 import os
 import re
@@ -25,7 +26,7 @@ from src.data.odds_api import fetch_fair_prices, OddsUnavailable
 from src.market import arms as arms_mod
 from src.market import ledger
 from src.market import shadow
-from src.market.maker_arm import resolve_orders
+from src.market.maker_arm import reprice_orders, resolve_orders
 from src.market.grading import MARKET_1X2, MARKET_TOTALS, MARKET_BTTS, is_no_side
 from src.market.edge import Opportunity
 from src.market.kalshi_client import KalshiClient, KalshiUnavailable
@@ -246,7 +247,7 @@ def _pre_kickoff(markets: list, now=None) -> list:
 
 
 def fetch_trades(client, ticker: str, min_ts, max_ts) -> list:
-    """Kalshi's public trade tape for one market between two datetimes (arm E fills)."""
+    """Kalshi's public trade tape for one market between two datetimes (arm E and F fills)."""
     trades, cursor = [], None
     for _ in range(50):                       # 50 pages x 1000: far beyond any market
         params = {"ticker": ticker, "limit": 1000,
@@ -301,7 +302,7 @@ def reprice_at_fill(plans: dict, client=None) -> tuple:
             if "parlay" in p:
                 kept.append(p)
                 continue
-            # Arm E rests at its own limit price; nothing fills at stake time.
+            # Arms E and F rest at their own limit price; nothing fills at stake time.
             if "order" in p:
                 kept.append(p)
                 continue
@@ -356,18 +357,18 @@ def reprice_at_fill(plans: dict, client=None) -> tuple:
     return out, notes
 
 
-def collect_fair_values() -> dict:
+def collect_fair_values(leagues=LEAGUES, force: bool = False) -> dict:
     """
     De-vigged sharp consensus per fixture, keyed (home, away).
 
-    Raises if EITHER league fails. Betting only the league that priced would be
+    Raises if ANY requested league fails. Betting only the league that priced would be
     a silent partial week that looks identical to a normal one in the results.
     """
     fair = {}
-    for league in LEAGUES:
+    for league in leagues:
         # 'btts' is NOT a valid market on the bulk odds endpoint — requesting it
         # returns 422 and fails the entire run. It is derived below instead.
-        data = fetch_fair_prices(league, markets="h2h,totals")
+        data = fetch_fair_prices(league, markets="h2h,totals", force=force)
         for fx in data["fixtures"]:
             key = (canonical(fx["home"], strict=False), canonical(fx["away"], strict=False))
             entry = fair.setdefault(key, {})
@@ -427,7 +428,7 @@ def collect_fair_values() -> dict:
                     entry["_implied_rho"] = derived["rho"]
             entry["_book"] = fx.get("source", {}).get("h2h")
     if not fair:
-        raise OddsUnavailable("No fair values could be built for either league.")
+        raise OddsUnavailable("No fair values could be built for any requested league.")
     return fair
 
 
@@ -607,6 +608,9 @@ def run_stake(dry_run: bool = False) -> RunReport:
     """Friday: collect, price, stake, log."""
     report = RunReport(job="stake", started_utc=_now())
     try:
+        # First, and before the quiet-week return below: a week with no fixtures
+        # ahead can still have missed the closes of the week behind.
+        _warn_missed_closes(report)
         listed = collect_kalshi()
         markets, outside, undated = within_bet_window(listed)
         if not markets:
@@ -624,6 +628,7 @@ def run_stake(dry_run: bool = False) -> RunReport:
             # to do it: on 2026-09-22 that rule would have hard-failed all four
             # stake runs of the international break.
             report.details = {
+                **report.details,
                 "markets_listed": len(listed),
                 "markets": 0,
                 "bet_window_days": BET_WINDOW_DAYS,
@@ -663,6 +668,8 @@ def run_stake(dry_run: bool = False) -> RunReport:
         no_matrix = sorted(f for f in fixtures if f in fair and f not in matrices)
 
         state = ledger.load_state()
+        # Before planning, so a market arm F leaves can be re-entered this run.
+        _reprice_arm_f(report, state, markets, fair)
         plans = arms_mod.plan_all(markets, fair, model, state=state,
                                   score_matrices=matrices)
         # Book every bet at the price it could actually have been filled at, not
@@ -670,6 +677,7 @@ def run_stake(dry_run: bool = False) -> RunReport:
         plans, fill_notes = reprice_at_fill(plans)
 
         report.details = {
+            **report.details,
             "markets_listed": len(listed),
             "markets": len(markets),
             "bet_window_days": BET_WINDOW_DAYS,
@@ -691,6 +699,8 @@ def run_stake(dry_run: bool = False) -> RunReport:
             "dry_run": dry_run,
             "bets": {a: [_describe_plan(p) for p in ps] for a, ps in plans.items()},
         }
+
+        _record_depth(report.details["edge_distribution"].get("top", []))
 
         # Surfaced as warnings (exit 2), not failures: the bets we COULD price
         # are still good, and refusing the whole week over one unmappable club
@@ -731,6 +741,8 @@ def run_stake(dry_run: bool = False) -> RunReport:
         if not dry_run:
             _shadow(report, "observations",
                     lambda: shadow.record_observations(markets, fair, model, "stake"))
+            _shadow(report, "lines",
+                    lambda: shadow.record_lines(markets, fair, matrices, "stake"))
             placed = {a: arms_mod.place_arm(a, ps, state=state) for a, ps in plans.items()}
             ledger.save_state(state)
             report.details["placed"] = {a: len(r["placed"]) for a, r in placed.items()}
@@ -776,6 +788,7 @@ def _edge_distribution(markets: list, fair: dict = None) -> dict:
             return {"n": 0}
         edges = sorted((o.net_edge for o in opps), reverse=True)
         mid = len(edges) // 2
+        best = sorted(opps, key=lambda o: o.net_edge, reverse=True)[:TOP_MARKETS]
         return {
             "n": len(edges),
             "max": round(edges[0], 4),
@@ -783,11 +796,177 @@ def _edge_distribution(markets: list, fair: dict = None) -> dict:
             "min": round(edges[-1], 4),
             "count_over": {f"{t:.3f}": sum(1 for e in edges if e >= t)
                            for t in (0.005, 0.01, 0.015, 0.02, 0.03, 0.04)},
+            # Which markets, not only how far. Two snapshots read over the 2% bar
+            # (2.3% on 28 Nov, 5.1% on 6 Dec 2026) and nothing recorded what they were, so
+            # nobody could tell an edge from a bad quote.
+            "top": [{"home": o.home, "away": o.away, "market": o.market,
+                     "selection": o.selection, "line": o.line, "ticker": o.ticker,
+                     "kickoff": o.kickoff, "ask": o.ask, "bid": o.bid,
+                     "fair": round(o.fair_prob, 4), "fair_source": o.fair_source,
+                     "book": o.sharp_book, "net_edge": round(o.net_edge, 4)} for o in best],
         }
     except Exception as exc:
         # Observational only — it must never take down the CLV capture, which is
         # the job's actual purpose.
         return {"error": f"{type(exc).__name__}: {exc}"}
+
+
+#: How many of the best-priced markets each divergence reading names.
+TOP_MARKETS = 5
+
+#: A named market at or above this net edge also gets its order book read.
+DEPTH_EDGE = 0.01
+
+
+def _record_depth(rows: list, client=None) -> None:
+    """
+    Adds how much could really have been bought to each named market worth a look:
+    contracts at the best ask, and the average price of a $100 fill. An edge on
+    three contracts is not an edge. Never raises; an unreadable book says so.
+    """
+    for r in rows:
+        if r["net_edge"] < DEPTH_EDGE or not r.get("ticker"):
+            continue
+        try:
+            client = client or KalshiClient()
+            ladder = km.ask_ladder(fetch_orderbook(client, r["ticker"]),
+                                   side="no" if is_no_side(r["selection"]) else "yes")
+            fill = km.vwap_fill(ladder, 100.0)
+            r["depth"] = {"best_ask": ladder[0][0] if ladder else None,
+                          "contracts_at_best": ladder[0][1] if ladder else 0,
+                          "fill_100": fill["vwap"] if fill else None}
+        except Exception as exc:                               # noqa: BLE001
+            r["depth"] = {"error": f"{type(exc).__name__}: {exc}"}
+
+
+def _reprice_arm_f(report: RunReport, state: dict, markets: list, fair: dict) -> bool:
+    """
+    Moves or cancels arm F's resting orders on this run's prices. True if any changed.
+
+    Works on a copy of F's book and swaps it in only when it finishes, so a
+    failure leaves F's orders resting as they were and never touches another arm.
+    """
+    book = state["arms"].get(arms_mod.ARM_F) or {}
+    if not book.get("active_orders"):
+        return False
+    try:
+        # The bookmakers' kickoff wins where it is earlier: a quote taken after
+        # the whistle must never move an order.
+        markets = reconcile_kickoffs(markets, fair)[0]
+        client, trial = KalshiClient(), copy.deepcopy(book)
+        out = reprice_orders(trial, markets, fair, lambda t, a, b: fetch_trades(client, t, a, b))
+        state["arms"][arms_mod.ARM_F] = trial
+    except Exception as exc:                                   # noqa: BLE001
+        report.errors.append(f"arm F orders not repriced, left resting: {type(exc).__name__}: {exc}")
+        return False
+    report.details["arm_f_orders"] = out
+    if out["errors"]:
+        report.errors.append(f"{len(out['errors'])} arm F order(s) could not be checked against "
+                             f"the trade tape and were left resting: {out['errors']}")
+    return bool(out["repriced"] or out["cancelled"] or out["filled"])
+
+
+def _last_stake_run(before: datetime):
+    """When the previous real stake run started, from its log."""
+    for path in sorted(LOG_DIR.glob("*_stake.json"), reverse=True):
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        started = _ts(data.get("started_utc"))
+        if started and started < before and data.get("ok") \
+                and not (data.get("details") or {}).get("dry_run"):
+            return started
+    return None
+
+
+def _warn_missed_closes(report: RunReport) -> None:
+    """
+    Flags every fixture since the last stake run whose close was not captured.
+
+    Each kickoff falls between exactly two stake runs, so it is reported once.
+    """
+    now = datetime.now(timezone.utc)
+    since = _last_stake_run(now) or now - timedelta(days=4)
+    try:
+        missed = shadow.missed_closes(since, now, ledger.CLOSE_MAX_AGE)
+    except Exception as exc:                                   # noqa: BLE001
+        report.errors.append(f"closing-price check failed: {type(exc).__name__}: {exc}")
+        return
+    report.details["missed_closes"] = missed
+    if missed:
+        report.errors.append(
+            f"{len(missed)} fixture(s) kicked off since the last stake run with no closing "
+            f"price from the final hour: {missed} ([home, away, kickoff, minutes early or null]). "
+            "Bets on them get no CLV. Either the closer was not running, or the fixture moved.")
+
+
+def odds_credits_until_reset(now) -> int:
+    """Credits the scheduled runs will spend between now and the 1st of next month."""
+    first = (now.replace(day=1) + timedelta(days=32)).replace(
+        day=1, hour=0, minute=0, second=0, microsecond=0)
+    days = (first - now).total_seconds() / 86400
+    return int(ODDS_CREDITS_PER_WEEK * days / 7 + 0.999)
+
+
+#: Odds API credits a week of scheduled runs spends: 3 stakes + 6 scheduled
+#: snapshots, each pricing two leagues at h2h+totals for one bookmaker group.
+#: Closer-dispatched snapshots spend only what near_credits_ok calls spare.
+ODDS_CREDITS_PER_WEEK = (3 + 6) * 2 * 2
+CREDITS_PER_LEAGUE = 2
+
+#: Near-kickoff pricing leaves this many credits beyond the scheduled runs' needs,
+#: for the odd manual run.
+CREDIT_RESERVE = 20
+
+#: Matches kicking off within this long are "near". The closer fires at 20 min.
+NEAR_WINDOW = timedelta(minutes=60)
+
+
+def near_credits_ok(remaining, leagues: int, now: datetime) -> bool:
+    """True when pricing this slot leaves the month's scheduled runs fully funded."""
+    if remaining is None:
+        return False
+    floor = max(odds_credits_until_reset(now) + CREDIT_RESERVE, QUOTA_WARN)
+    return remaining - CREDITS_PER_LEAGUE * leagues >= floor
+
+
+def _price_near_kickoff(report: RunReport, markets: list) -> None:
+    """
+    Prices the leagues about to kick off and records what the arms cannot see.
+
+    The arms look three times a week, usually days out. Whether Kalshi strays
+    from the sharp line in the last hour, when both are sharpest and most
+    traded, had never been measured. Measurement only: no arm bets on it. The
+    same response covers those leagues' later fixtures, so arm F's orders on
+    them are repriced for free.
+    """
+    now = datetime.now(timezone.utc)
+    near = [m for m in markets if (k := _ts(m.get("kickoff"))) and now < k <= now + NEAR_WINDOW]
+    already = shadow.near_priced(now - NEAR_WINDOW)
+    leagues = sorted({m["league"] for m in near if _ts(m["kickoff"]) not in already})
+    note = report.details["near_kickoff"] = {"markets": len(near), "leagues": leagues}
+    if not leagues:
+        note["skipped"] = "nothing new inside the window"
+        return
+    remaining = odds_api.quota_remaining()          # free endpoint
+    if not near_credits_ok(remaining, len(leagues), now):
+        note["skipped"] = f"{remaining} credits left, all needed by scheduled runs"
+        return
+    fair = collect_fair_values(leagues, force=True)
+    report.details["odds_quota_remaining"] = odds_api.LAST_QUOTA
+    matrices = build_score_matrices(fair)
+    mine = [m for m in near if m["league"] in leagues]
+    dist = _edge_distribution(mine, fair)
+    _record_depth(dist.get("top", []))
+    note["edge_distribution"] = dist
+    if "error" in dist:
+        report.errors.append(f"near-kickoff pricing failed: {dist['error']}")
+    _shadow(report, "near", lambda: shadow.record_observations(mine, fair, {}, "near", kind="near"))
+    _shadow(report, "near_lines", lambda: shadow.record_lines(mine, fair, matrices, "near"))
+    state = ledger.load_state()
+    if _reprice_arm_f(report, state, [m for m in markets if m["league"] in leagues], fair):
+        ledger.save_state(state)
 
 
 def _shadow(report: RunReport, kind: str, write) -> None:
@@ -816,14 +995,17 @@ def _warn_low_quota(report: RunReport) -> None:
             "runs uses ~36). When it reaches zero, stake cannot price anything.")
 
 
-def run_snapshot(closing_only: bool = False) -> RunReport:
+def run_snapshot(closing_only: bool = False, price_near: bool = False) -> RunReport:
     """
-    Read-only price capture for CLV. Never places or settles anything.
+    Price capture for CLV. Opens no position; a run with fresh sharp prices moves
+    or cancels arm F's resting orders (see maker_arm), and touches no other arm.
 
     `closing_only` is how the closer dispatches it: stamp Kalshi closing prices
     and skip the divergence telemetry, which is the run's only Odds API cost.
     The closer fires one per kickoff slot, and pricing every one of them is
     what spent October's credits. The scheduled snapshots still record it.
+    `price_near` prices only the leagues kicking off within the hour, and only
+    from credits the month's scheduled runs will not need.
     """
     report = RunReport(job="snapshot", started_utc=_now())
     try:
@@ -847,7 +1029,17 @@ def run_snapshot(closing_only: bool = False) -> RunReport:
             # break. Pricing it would spend Odds API credits on an empty set.
             report.details["edge_distribution"] = {"n": 0, "note": "no pre-kickoff markets"}
         elif not closing_only:
-            dist = _edge_distribution(pre)
+            fair, dist = None, None
+            try:
+                fair = collect_fair_values()
+            except Exception as exc:                           # noqa: BLE001
+                dist = {"error": f"{type(exc).__name__}: {exc}"}
+            if fair is not None:
+                dist = _edge_distribution(pre, fair)
+                _record_depth(dist.get("top", []))
+                state = ledger.load_state()
+                if _reprice_arm_f(report, state, pre, fair):
+                    ledger.save_state(state)
             report.details["edge_distribution"] = dist
             report.details["odds_quota_remaining"] = odds_api.LAST_QUOTA
             # Still never fatal (the closes above are already stamped), but a
@@ -856,6 +1048,12 @@ def run_snapshot(closing_only: bool = False) -> RunReport:
             if "error" in dist:
                 report.errors.append(f"edge_distribution unavailable: {dist['error']}")
             _warn_low_quota(report)
+        if price_near:
+            try:
+                _price_near_kickoff(report, pre)
+            except Exception as exc:                           # noqa: BLE001
+                # The closes above are stamped; this is a bonus reading.
+                report.errors.append(f"near-kickoff pricing failed: {type(exc).__name__}: {exc}")
         report.ok = True
     except Exception as exc:
         report.errors.append(f"{type(exc).__name__}: {exc}")
@@ -883,7 +1081,7 @@ def run_settle(results: list = None, voids: list = None) -> RunReport:
             results, voids = collected["results"], collected["voids"]
 
         state = ledger.load_state()
-        # Arm E's resting orders resolve first: a fill becomes an active bet,
+        # Resting orders (arms E and F) resolve first: a fill becomes an active bet,
         # which the loop below then settles like any other.
         orders = {"filled": [], "unfilled": [], "errors": []}
         if any(b.get("active_orders") for b in state["arms"].values()):
@@ -918,7 +1116,7 @@ def run_settle(results: list = None, voids: list = None) -> RunReport:
         }
         if orders["errors"]:
             report.errors.append(
-                f"{len(orders['errors'])} arm E order(s) could not be checked against "
+                f"{len(orders['errors'])} resting order(s) could not be checked against "
                 f"the trade tape and stay open: {orders['errors']}")
         if collected:
             recon = collected["reconciliation"]

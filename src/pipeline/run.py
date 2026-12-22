@@ -22,9 +22,10 @@ would otherwise look identical to a clean week.
 import argparse
 import json
 import sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 
 from src.pipeline import matchweek
+from src.pipeline.matchweek import odds_credits_until_reset as _odds_credits_until_reset
 
 EXIT_OK = 0
 EXIT_FAILED = 1
@@ -50,20 +51,6 @@ def _emit(report, verbose: bool) -> int:
     if not report.ok:
         return EXIT_FAILED
     return EXIT_WARN if report.errors else EXIT_OK
-
-
-#: Odds API credits a week of scheduled runs spends: 3 stakes + 6 scheduled
-#: snapshots, each pricing two leagues at h2h+totals for one bookmaker group.
-#: Closer-dispatched snapshots run --closing-only and cost nothing.
-ODDS_CREDITS_PER_WEEK = (3 + 6) * 2 * 2
-
-
-def _odds_credits_until_reset(now) -> int:
-    """Credits the scheduled runs will spend between now and the 1st of next month."""
-    first = (now.replace(day=1) + timedelta(days=32)).replace(
-        day=1, hour=0, minute=0, second=0, microsecond=0)
-    days = (first - now).total_seconds() / 86400
-    return int(ODDS_CREDITS_PER_WEEK * days / 7 + 0.999)
 
 
 def preflight() -> dict:
@@ -142,7 +129,7 @@ def preflight() -> dict:
         ok = False
         checks["dataset"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 
-    # The ledger: readable, right schema, four funded arms.
+    # The ledger: readable, right schema, every arm funded.
     try:
         from src.market import ledger
         state = ledger.load_state()
@@ -179,13 +166,15 @@ def preflight() -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m src.pipeline.run",
-        description="Scheduled matchweek jobs for the four-arm paper season.")
+        description="Scheduled matchweek jobs for the paper season.")
     parser.add_argument("job", choices=("stake", "snapshot", "settle", "report",
                                         "preflight", "review"))
     parser.add_argument("--dry-run", action="store_true",
                         help="stake only: price and log the plan, write nothing")
     parser.add_argument("--closing-only", action="store_true",
                         help="snapshot only: stamp closing prices, skip the Odds API")
+    parser.add_argument("--price-near", action="store_true",
+                        help="snapshot only: price matches in the next hour from spare credits")
     parser.add_argument("--verbose", action="store_true",
                         help="print full run details to stdout")
     args = parser.parse_args(argv)
@@ -211,7 +200,8 @@ def main(argv=None) -> int:
     if args.job == "stake":
         report = matchweek.run_stake(dry_run=args.dry_run)
     elif args.job == "snapshot":
-        report = matchweek.run_snapshot(closing_only=args.closing_only)
+        report = matchweek.run_snapshot(closing_only=args.closing_only,
+                                         price_near=args.price_near)
     else:
         report = matchweek.run_settle()
 

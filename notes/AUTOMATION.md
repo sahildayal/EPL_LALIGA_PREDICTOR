@@ -1,6 +1,6 @@
 # Weekly automation
 
-The season runs itself on three scheduled GitHub Actions workflows. This
+The season runs itself on scheduled GitHub Actions workflows. This
 document is the operator's manual: what runs when, what to put in secrets, how
 to read a failure, and what to do about it.
 
@@ -8,18 +8,31 @@ to read a failure, and what to do about it.
 
 | Day | Time (UTC) | Job | Writes | Workflow |
 |---|---|---|---|---|
-| Friday | 09:00 | `stake` | places the matchweek's bets | `stake.yml` |
+| Tue & Fri | 01:37 | `stake` | places bets, reprices arm F's orders, flags missed closes | `stake.yml` |
+| Saturday | 23:37 | `stake` | the "Sunday" pass | `stake.yml` |
 | Friday | 18:00 | `snapshot` | stamps closing prices for Friday-night fixtures | `snapshot.yml` |
 | Sat & Sun | 11:00, 14:00 | `snapshot` | stamps closing prices for CLV | `snapshot.yml` |
 | Monday | 20:00 | `snapshot` | stamps closing prices before Monday-night football | `snapshot.yml` |
-| Tuesday | 09:00 | `settle` | grades results, voids postponements | `settle.yml` |
+| Tuesday | 09:00, 15:37 | `settle` | grades results, voids postponements | `settle.yml` |
+| Thursday | 09:00 | `preflight` | nothing; checks keys and data sources | `preflight.yml` |
+| always | self-renewing | `closer` | nothing; dispatches a snapshot ~20 min before each kickoff | `closer.yml` |
 
-All three call the shared body in `_matchweek.yml`, so checkout, credentials,
+GitHub starts these hours late (up to ~9h). Correctness never depends on the
+clock: every guard is keyed on each fixture's real kickoff.
+
+**The closer is what captures closing prices.** It stays up while a kickoff is
+within 30 hours and starts its own successor every ~6h, so expect one almost
+always in progress, and a cancelled run when a newer one takes over. Two alerts
+cover it: `closer needs attention` (it could not start its successor; run
+`closer.yml` by hand) and a `stake` warning naming fixtures with no price from
+their final hour.
+
+Stake, snapshot and settle call the shared body in `_matchweek.yml`, so checkout, credentials,
 the ledger commit and the alerting logic exist in exactly one place.
 
 **Why these times.**
 
-* **Friday 09:00** sits ahead of the earliest kickoff. Both leagues schedule
+* **Friday 01:37** lands by ~10:30 even nine hours late, ahead of the earliest kickoff. Both leagues schedule
   Friday-night fixtures (20:00 UK / 21:00 CET), so a Friday-evening run would
   price part of the matchweek after it had already started.
 * **The snapshots** exist solely for Closing Line Value. CLV is the season's
@@ -164,7 +177,7 @@ any of them from the Actions tab. `stake` takes a `dry_run` input, which
 suppresses the ledger commit as well as the staking — otherwise "dry" would be
 a lie.
 
-## The four arms
+## The arms
 
 Each gets $10,000 of fake money. Every real Kalshi credential is used for
 **reading prices only**; there is no order-placement code path in this repo.
@@ -175,6 +188,8 @@ Each gets $10,000 of fake money. Every real Kalshi credential is used for
 | B | Divergence | de-vigged sharp consensus | flat 1% of starting bankroll |
 | C | Model-only control | Dixon-Coles | quarter-Kelly, wider threshold |
 | D | Parlay / SGP | sharp consensus, compounded | flat 1% |
+| E | Resting limit orders (from 22 Nov) | de-vigged sharp consensus | flat 1% |
+| F | E with orders repriced (from 22 Dec) | de-vigged sharp consensus | flat 1% |
 
 A vs B isolates the staking rule. A vs C isolates the edge source. C is expected
 to lose — walk-forward CV found no model beating the market in any of 32

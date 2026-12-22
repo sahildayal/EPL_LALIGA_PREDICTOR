@@ -12,11 +12,16 @@ favourite-longshot bias tested by price bucket.
 
 Nothing here places, sizes or influences a bet.
 
-Storage is three APPEND-ONLY JSONL files per month under data/processed/shadow/:
+Storage is APPEND-ONLY JSONL files, one set per month, under data/processed/shadow/:
 
     observations_YYYY-MM.jsonl   one row per market per stake run
     closes_YYYY-MM.jsonl         pre-kickoff asks/bids seen by snapshots
     results_YYYY-MM.jsonl        final scores seen by settle
+    lines_YYYY-MM.jsonl          the goals lines no bookmaker price covers (from 2026-12-22)
+    near_YYYY-MM.jsonl           markets priced ~20 min before kickoff (from 2026-12-22)
+
+`lines` and `near` are kept out of `observations` so the season's main series
+stays one consistent thing: directly priced markets, at stake time.
 
 They are joined only when a report is built (`scripts/shadow_report.py`).
 Append-only keeps the committed diffs small (the ledger is committed after
@@ -26,7 +31,9 @@ import json
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from src.market.edge import build_opportunities
+from src.market.edge import DERIVATION_PENALTY, build_opportunities
+from src.market.fees import fee_as_fraction_of_payout
+from src.market.grading import MARKET_TOTALS
 
 SHADOW_DIR = Path("data/processed/shadow")
 
@@ -61,7 +68,7 @@ def _kickoff(raw):
 
 
 def record_observations(markets: list, fair: dict, model: dict, job: str,
-                        now: datetime = None) -> int:
+                        now: datetime = None, kind: str = "observations") -> int:
     """One row per bettable Kalshi market, priced both ways. Returns rows written."""
     now = now or datetime.now(timezone.utc)
     sharp = {tuple(_key(vars(o))): o for o in build_opportunities(markets, fair)}
@@ -83,7 +90,87 @@ def record_observations(markets: list, fair: dict, model: dict, job: str,
             "model": None if md is None else round(md.fair_prob, 5),
             "model_net_edge": None if md is None else round(md.net_edge, 5),
         })
-    return _append("observations", rows, now)
+    return _append(kind, rows, now)
+
+
+def record_lines(markets: list, fair: dict, matrices: dict, job: str,
+                 now: datetime = None) -> int:
+    """
+    Goals lines other than the one the bookmakers quote, priced off the fitted
+    scoreline distribution. Returns rows written.
+
+    Kalshi lists about six totals lines a match and the odds feed prices one, so
+    the rest have never been measured. The distribution is solved to reproduce
+    the sharp 1X2 and quoted total (models/implied_goals.py), which makes these
+    interpolations, less certain the further a line sits from the quoted one.
+    Whether they are accurate enough to bet is what this file exists to answer:
+    no arm reads it. `net_edge` carries the same derivation penalty BTTS does.
+    """
+    from src.models.implied_goals import over_probability
+    now = now or datetime.now(timezone.utc)
+    rows = []
+    for m in markets:
+        line, ask = m.get("line"), m.get("ask")
+        if m.get("market") != MARKET_TOTALS or line is None or not ask or not 0 < ask < 1:
+            continue
+        k = _canon(_key(m))
+        fixture = (k[0], k[1])
+        quoted = (fair.get(fixture, {}).get(MARKET_TOTALS) or {}).get("_line")
+        if fixture not in matrices or quoted is None or abs(float(quoted) - float(line)) < 0.01:
+            continue
+        over = over_probability(matrices[fixture], float(line))
+        p = over if m["selection"] == "over" else 1.0 - over
+        rows.append({
+            "ts": now.isoformat(), "job": job, "league": m.get("league"), "key": k,
+            "kickoff": m.get("kickoff"), "ticker": m.get("ticker"),
+            "ask": ask, "bid": m.get("bid"), "fair": round(p, 5),
+            "fair_source": "sharp_matrix", "quoted_line": float(quoted),
+            "net_edge": round(p - ask - fee_as_fraction_of_payout(ask) - DERIVATION_PENALTY, 5),
+        })
+    return _append("lines", rows, now)
+
+
+def near_priced(since: datetime) -> set:
+    """Kickoffs already priced near the off since `since`, so a restarted closer spends no credit twice."""
+    return {_kickoff(r.get("kickoff")) for r in _read("near") if _kickoff(r["ts"]) >= since}
+
+
+def close_times() -> dict:
+    """{market key: [ts, ...]} of every recorded close, keyed like ledger.closing_price_key."""
+    out = {}
+    for c in _read("closes"):
+        out.setdefault(tuple(c["key"]), []).append(c["ts"])
+    return out
+
+
+def missed_closes(since: datetime, until: datetime, max_age: timedelta) -> list:
+    """
+    Observed fixtures that kicked off in (since, until] with no price seen
+    within `max_age` of kickoff: [[home, away, kickoff, minutes or None], ...].
+
+    A miss is invisible otherwise. The market settles normally, every job is
+    green, and the only trace is a stale number standing in for the close.
+    """
+    fixtures = {}
+    for o in sorted(_read("observations"), key=lambda o: o["ts"]):
+        ko = _kickoff(o.get("kickoff"))
+        if ko:
+            fixtures[(o["key"][0], o["key"][1])] = ko          # latest known kickoff wins
+    last = {}
+    for c in _read("closes"):
+        f, ts = (c["key"][0], c["key"][1]), _kickoff(c["ts"])
+        ko = fixtures.get(f)
+        if ko and ts and ts < ko:
+            last[f] = max(last.get(f, ts), ts)
+    out = []
+    for f, ko in sorted(fixtures.items(), key=lambda kv: kv[1]):
+        if not since < ko <= until:
+            continue
+        gap = ko - last[f] if f in last else None
+        if gap is None or gap > max_age:
+            out.append([f[0], f[1], ko.isoformat(),
+                        None if gap is None else round(gap.total_seconds() / 60)])
+    return out
 
 
 def _canon(k: list) -> list:
@@ -124,7 +211,7 @@ def _read(kind: str) -> list:
     return out
 
 
-def joined(first_only: bool = True) -> list:
+def joined(first_only: bool = True, kind: str = "observations") -> list:
     """
     Observations with their close and outcome attached.
 
@@ -135,7 +222,7 @@ def joined(first_only: bool = True) -> list:
     """
     from src.market.grading import Bet, MatchResult, UngradeableBet, grade
 
-    obs = _read("observations")
+    obs = _read(kind)
     if first_only:
         seen, kept = set(), []
         for o in sorted(obs, key=lambda o: o["ts"]):

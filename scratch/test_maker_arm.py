@@ -174,21 +174,22 @@ def test_unreadable_tape_keeps_the_order_open():
 
 # --- ledger ---------------------------------------------------------------------
 
-def test_v3_ledger_migrates_to_v4_without_touching_existing_arms():
+def test_v3_ledger_migrates_without_touching_existing_arms():
     s = ledger.new_state()
     v3 = copy.deepcopy(s)
     v3["schema_version"] = 3
-    del v3["arms"]["E_maker_flat"]
+    del v3["arms"]["E_maker_flat"], v3["arms"]["F_maker_reprice"]
     for book in v3["arms"].values():
         del book["active_orders"], book["order_history"]
     v3["arms"]["C_model_kelly"]["bankroll"] = 4307.99
     with open(ledger.LEDGER_PATH, "w") as f:
         json.dump(v3, f)
     s = ledger.load_state()
-    assert s["schema_version"] == 4
+    assert s["schema_version"] == ledger.SCHEMA_VERSION
     assert s["arms"]["E_maker_flat"]["bankroll"] == 10_000.0
     assert s["arms"]["C_model_kelly"]["bankroll"] == 4307.99
-    assert s["migrations"][-1]["from"] == 3
+    assert s["arms"]["F_maker_reprice"]["bankroll"] == 10_000.0
+    assert [m["from"] for m in s["migrations"][-2:]] == [3, 4]
 
 
 def test_place_order_holds_the_stake_and_counts_as_exposure():
@@ -223,3 +224,116 @@ def test_plan_skips_markets_already_held_as_orders():
     assert plan["order"]["limit"] == 0.48 and plan["order"]["stake"] == 100.0
     book["active_orders"].append(plan["order"])
     assert E.plan_orders(mk, fair, book) == []
+
+
+# --- arm F: repricing -----------------------------------------------------------
+
+NOW = datetime(2026, 11, 27, 18, tzinfo=timezone.utc)
+TICK = "KXEPLGAME-26NOV28ARSCHE-ARS"
+
+
+def _live(fair, bid, ask, **kw):
+    mk = {"home": "arsenal", "away": "chelsea", "market": "1x2", "selection": "home",
+          "ask": ask, "bid": bid, "ticker": TICK, "league": "epl",
+          "kickoff": "2026-11-28T15:00:00Z"}
+    mk.update(kw)
+    rest = (1 - fair) / 2
+    return [mk], {("arsenal", "chelsea"): {"1x2": {"home": fair, "draw": rest, "away": rest}}}
+
+
+def _book(**kw):
+    return {"bankroll": 9900.0, "starting_bankroll": 10000.0, "active_bets": [],
+            "active_orders": [_order(**kw)], "order_history": []}
+
+
+def _equity(book):
+    return round(book["bankroll"] + sum(b["stake"] for b in book["active_bets"])
+                 + sum(o["stake"] for o in book["active_orders"]), 2)
+
+
+def _no_tape(*a):
+    pytest.fail("the tape should not be needed")
+
+
+def test_an_order_still_at_the_right_price_is_left_alone():
+    book = _book()
+    before = copy.deepcopy(book)
+    out = E.reprice_orders(book, *_live(0.52, 0.47, 0.50), _no_tape, now=NOW)
+    assert out["kept"] == 1 and book == before
+
+
+def test_an_order_moves_when_fair_value_falls():
+    book = _book()
+    out = E.reprice_orders(book, *_live(0.49, 0.45, 0.48), lambda *a: [], now=NOW)
+    [o] = book["active_orders"]
+    assert out["repriced"] == 1 and o["limit"] == E.limit_price(0.49, 0.45, 0.48) < 0.48
+    assert o["posted_utc"] == NOW.isoformat() and o["contracts"] == round(100 / o["limit"], 4)
+    assert o["first_posted_utc"] == "2026-11-27T10:00:00+00:00"
+    assert book["order_history"][0]["status"] == "REPRICED" and _equity(book) == 10000.0
+
+
+def test_an_order_is_cancelled_when_nothing_would_be_posted():
+    book = _book()
+    # Fair far below the limit, and no price inside the bounds clears the bar.
+    out = E.reprice_orders(book, *_live(0.06, 0.03, 0.05), lambda *a: [], now=NOW)
+    assert out["cancelled"] == 1 and book["active_orders"] == []
+    assert book["bankroll"] == 10000.0 and book["order_history"][0]["status"] == "CANCELLED"
+
+
+def test_a_tight_spread_alone_does_not_cancel_an_order_that_still_clears():
+    book = _book()
+    # bid+1c would cross the ask, so E would post nothing new, but 0.48 still clears.
+    out = E.reprice_orders(book, *_live(0.60, 0.49, 0.50), _no_tape, now=NOW)
+    assert out["kept"] == 1 and book["active_orders"][0]["limit"] == 0.48
+
+
+def test_a_fill_before_the_reprice_is_kept_not_erased():
+    """The point of reading the tape first: a stale order that was hit stays hit."""
+    book = _book()
+    tape = [dict(_trade("2026-11-27T12:00:00Z", 0.46), count_fp="500")]
+    out = E.reprice_orders(book, *_live(0.44, 0.40, 0.43), lambda *a: tape, now=NOW)
+    [bet] = book["active_bets"]
+    assert out["filled"] == 1 and bet["price"] == 0.48 and bet["stake"] == 100.0
+    assert book["active_orders"] == [] and _equity(book) == 10000.0
+    assert book["order_history"][0]["status"] == "FILLED"
+
+
+def test_a_partial_fill_is_booked_and_only_the_rest_moves():
+    book = _book()
+    tape = [dict(_trade("2026-11-27T12:00:00Z", 0.46), count_fp="50")]
+    E.reprice_orders(book, *_live(0.49, 0.45, 0.48), lambda *a: tape, now=NOW)
+    assert book["active_bets"][0]["stake"] == 24.0
+    assert book["active_orders"][0]["stake"] == 76.0 and _equity(book) == 10000.0
+
+
+def test_trades_from_before_a_reprice_cannot_fill_the_new_order():
+    book = _book()
+    E.reprice_orders(book, *_live(0.49, 0.45, 0.48), lambda *a: [], now=NOW)
+    assert E.fill_from_tape(book["active_orders"][0], [_trade("2026-11-27T12:00:00Z", 0.30)]) is None
+
+
+def test_no_fair_value_an_unreadable_tape_or_a_late_run_leaves_the_order_resting():
+    def boom(*a):
+        raise RuntimeError("503")
+    book = _book()
+    before = copy.deepcopy(book["active_orders"])
+    assert E.reprice_orders(book, [], {}, _no_tape, now=NOW)["unpriced"] == 1
+    assert E.reprice_orders(book, *_live(0.44, 0.40, 0.43), boom, now=NOW)["errors"]
+    late = datetime(2026, 11, 28, 14, 55, tzinfo=timezone.utc)
+    E.reprice_orders(book, *_live(0.44, 0.40, 0.43), _no_tape, now=late)
+    assert book["active_orders"] == before and book["bankroll"] == 9900.0
+
+
+def test_an_earlier_kickoff_in_the_feed_also_stops_a_reprice():
+    book = _book()
+    live = _live(0.44, 0.40, 0.43, kickoff="2026-11-27T17:30:00Z")
+    E.reprice_orders(book, *live, _no_tape, now=NOW)
+    assert book["active_orders"][0]["limit"] == 0.48
+
+
+def test_partial_fills_count_as_fills_in_the_summary():
+    state = ledger.load_state()
+    state["arms"]["E_maker_flat"]["order_history"] = [{"status": s} for s in
+                                                       ("FILLED", "PARTIAL", "UNFILLED")]
+    s = ledger.arm_summary("E_maker_flat", state)
+    assert s["orders_filled"] == 2 and s["orders_partial"] == 1 and s["orders_unfilled"] == 1

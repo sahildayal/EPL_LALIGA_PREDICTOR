@@ -27,6 +27,11 @@ on:
         required: false
         default: false
         type: boolean
+      price_near:
+        description: snapshot only — price matches in the next hour from spare credits
+        required: false
+        default: false
+        type: boolean
     secrets:
       ODDS_API_KEY:
         required: true
@@ -100,7 +105,7 @@ jobs:
         run: |
           set +e
           python -m src.pipeline.run "${{ inputs.job }}" \
-            ${{ inputs.dry_run && '--dry-run' || '' }}             ${{ inputs.closing_only && '--closing-only' || '' }} | tee run_output.json
+            ${{ inputs.dry_run && '--dry-run' || '' }}             ${{ inputs.closing_only && '--closing-only' || '' }} ${{ inputs.price_near && '--price-near' || '' }} | tee run_output.json
           code=${PIPESTATUS[0]}
           set -e
           echo "exit_code=$code" >> "$GITHUB_OUTPUT"
