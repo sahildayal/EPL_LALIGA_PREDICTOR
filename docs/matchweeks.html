@@ -30,7 +30,7 @@
   --ink:#16233A; --ink-2:#44506A; --ink-3:#5F6A80;
   --green:#00895A; --red:#E2423B;
   --up:#00774E; --down:#C3322B; --flat:#5F6A80;
-  --arm-a:#00895A; --arm-b:#1F6FD1; --arm-c:#C86F00; --arm-d:#7A4FC2; --arm-e:#D6336C; --arm-m:#16233A;
+  --arm-a:#00895A; --arm-b:#1F6FD1; --arm-c:#C86F00; --arm-d:#7A4FC2; --arm-e:#D6336C; --arm-f:#727A00; --arm-m:#16233A;
   --focus:#1F6FD1;
   /* print panels keep their own ink in both themes */
   --print:#F3ECE0; --print-ink:#16233A; --print-ink-2:#4A4F5C; --print-line:rgba(22,35,58,.16);
@@ -44,7 +44,7 @@
     --ink:#ECEFE8; --ink-2:#B9C1CC; --ink-3:#8F99A7;
     --green:#3FCF8E; --red:#FF6A5F;
     --up:#45D394; --down:#FF7A70; --flat:#8F99A7;
-    --arm-a:#3FCF8E; --arm-b:#6AA8FF; --arm-c:#F2A33A; --arm-d:#B590F2; --arm-e:#FF7FAE; --arm-m:#ECEFE8;
+    --arm-a:#3FCF8E; --arm-b:#6AA8FF; --arm-c:#F2A33A; --arm-d:#B590F2; --arm-e:#FF7FAE; --arm-f:#D3D84C; --arm-m:#ECEFE8;
     --focus:#6AA8FF;
     --print-edge:rgba(0,0,0,.45);
   }
@@ -56,7 +56,7 @@
   --ink:#ECEFE8; --ink-2:#B9C1CC; --ink-3:#8F99A7;
   --green:#3FCF8E; --red:#FF6A5F;
   --up:#45D394; --down:#FF7A70; --flat:#8F99A7;
-  --arm-a:#3FCF8E; --arm-b:#6AA8FF; --arm-c:#F2A33A; --arm-d:#B590F2; --arm-e:#FF7FAE; --arm-m:#ECEFE8;
+  --arm-a:#3FCF8E; --arm-b:#6AA8FF; --arm-c:#F2A33A; --arm-d:#B590F2; --arm-e:#FF7FAE; --arm-f:#D3D84C; --arm-m:#ECEFE8;
   --focus:#6AA8FF;
   --print-edge:rgba(0,0,0,.45);
 }
@@ -178,7 +178,7 @@ section{margin-top:clamp(44px,6vw,72px)}
 .up{color:var(--up)} .down{color:var(--down)} .flat{color:var(--flat)}
 
 /* team sheet: programme player cards */
-.sheet{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px}
+.sheet{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
 @media (max-width:1080px){ .sheet{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:600px){ .sheet{grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px} }
 .card{position:relative; background:var(--card); border:1px solid var(--line); border-radius:6px;
@@ -196,9 +196,11 @@ section{margin-top:clamp(44px,6vw,72px)}
 .card__v{font:800 20px/1.1 "Archivo",sans-serif; font-stretch:82%; font-variant-numeric:tabular-nums}
 a.card:hover{border-color:var(--line-strong)}
 a.card:hover .card__name{text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px}
-.card--market{border-style:dashed}
+.card--market{border-style:dashed; grid-column:span 2; flex-direction:row}
+.card--market .card__art{flex:0 0 50%; aspect-ratio:auto; border-bottom:0; border-right:4px solid var(--arm)}
+@media (min-width:601px) and (max-width:1080px){ .card--market{grid-column:1/-1} .card--market .card__art{flex-basis:33%} }
 .arm-a{--arm:var(--arm-a)} .arm-b{--arm:var(--arm-b)} .arm-c{--arm:var(--arm-c)}
-.arm-d{--arm:var(--arm-d)} .arm-e{--arm:var(--arm-e)} .arm-m{--arm:var(--arm-m)}
+.arm-d{--arm:var(--arm-d)} .arm-e{--arm:var(--arm-e)} .arm-f{--arm:var(--arm-f)} .arm-m{--arm:var(--arm-m)}
 
 /* arm chip used in tables */
 .chip{display:inline-flex; align-items:center; gap:8px; font-weight:700}
@@ -354,7 +356,7 @@ th[aria-sort="ascending"] button::after{border-bottom-color:currentColor; margin
 <p>Paper money only. No order-placement path exists in this system: it was deleted,
 not disabled, and Kalshi prices are read-only. Fair value is the de-vigged sharp
 bookmaker consensus; the model prices only where no sharp line exists.</p>
-<p style="margin-top:10px">Data through 22 Dec 2026. Source on
+<p style="margin-top:10px">Data through 23 Dec 2026. Source on
 <a href="https://github.com/sahildayal/EPL_LALIGA_PREDICTOR">GitHub</a>.</p>
 </div>
 <nav aria-label="Footer"><a href="index.html">Overview</a><a href="this-week.html">This week</a><a href="arms.html">Arms</a><a href="performance.html">Performance</a><a href="edge.html">Edge watch</a><a href="matchweeks.html">Matchweeks</a><a href="how-it-works.html">How it works</a></nav>

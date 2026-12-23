@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "season": "2026-27",
   "created_utc": "2026-08-02T02:15:06.573496+00:00",
   "arms": {
@@ -12024,6 +12024,17 @@
           "status": "UNFILLED"
         }
       ]
+    },
+    "F_maker_reprice": {
+      "label": "Repriced limit orders + flat 1%",
+      "bankroll": 10000.0,
+      "starting_bankroll": 10000.0,
+      "active_bets": [],
+      "history": [],
+      "active_parlays": [],
+      "parlay_history": [],
+      "active_orders": [],
+      "order_history": []
     }
   },
   "migrations": [
@@ -12038,6 +12049,12 @@
       "from": 3,
       "to": 4,
       "note": "added arm E (maker limit orders) and active_orders/order_history"
+    },
+    {
+      "utc": "2026-12-23T03:43:07.129090+00:00",
+      "from": 4,
+      "to": 5,
+      "note": "added arm F (arm E with orders repriced on fresh prices)"
     }
   ]
 }
