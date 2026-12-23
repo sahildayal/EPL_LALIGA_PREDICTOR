@@ -49,6 +49,18 @@ def main():
     from src.market.grading import is_no_side
     _line("YES contracts", [r for r in rows if not is_no_side(r["key"][3])])
     _line("NO contracts", [r for r in rows if is_no_side(r["key"][3])])
+    _extra("other goals lines, priced off the score matrix (no arm bets these)", "lines")
+    _extra("priced ~20 minutes before kickoff (no arm bets these)", "near")
+
+
+def _extra(title, kind):
+    rows = joined(kind=kind)
+    print(f"\n== {title} ==")
+    if not rows:
+        print("nothing recorded yet")
+        return
+    for t in THRESHOLDS:
+        _line(f"net edge >= {t:+.3f}", [r for r in rows if r["net_edge"] is not None and r["net_edge"] >= t])
 
 
 if __name__ == "__main__":

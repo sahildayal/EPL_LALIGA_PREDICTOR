@@ -87,6 +87,35 @@ def maker_fee_as_fraction_of_payout(price: float, contracts: float = 100.0) -> f
     return max(_roundup_cent(raw), MIN_FEE_DOLLARS) / contracts
 
 
+def wager_fee(w: dict) -> float:
+    """
+    Estimated Kalshi fee in dollars for one recorded wager, bet or parlay.
+
+    The arms' `pnl` has never deducted fees, although every threshold does, so
+    recorded profit flatters every arm. Rewriting settled rows is not allowed;
+    this works the fee out from what each row already holds, for reports that
+    show the after-fee figure beside the recorded one.
+
+    Taker bets pay the taker fee on the contracts filled. A maker fill carries
+    its own estimate. A parlay pays once per leg on its combined contracts, the
+    same rule parlay_arm.price_parlay charged against its edge.
+    """
+    if w.get("result") == "VOID":
+        return 0.0
+    if w.get("maker_fee_est") is not None:
+        return float(w["maker_fee_est"])
+    price, stake = w.get("price") or w.get("ask"), float(w.get("stake") or 0)
+    # Runs inside settle, so a malformed row costs an estimate, never the run.
+    if not price or stake <= 0 or not 0.0 < float(price) < 1.0:
+        return 0.0
+    contracts = float(w.get("fill_contracts") or stake / float(price))
+    legs = w.get("legs")
+    if legs:
+        return round(sum(total_fee(float(l["ask"]), contracts) for l in legs
+                         if l.get("ask") and 0.0 < float(l["ask"]) < 1.0), 2)
+    return round(total_fee(float(price), contracts), 2)
+
+
 def breakeven_edge(price: float, contracts: float = 100.0) -> float:
     """Minimum probability edge needed just to cover fees at this price."""
     return fee_as_fraction_of_payout(price, contracts)

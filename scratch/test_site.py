@@ -137,7 +137,7 @@ def test_scoreboard_sorts_by_clv_nulls_last(tmp_path):
     _write(tmp_path, _ledger(), {"20260825T093500_settle.json": SETTLE})
     rows = site._scoreboard(SETTLE, _ledger())
     assert rows[0]["key"] == "C_model_kelly"          # only arm with a CLV number
-    assert [r["clv"] for r in rows[1:]] == [None, None, None, None]
+    assert [r["clv"] for r in rows[1:]] == [None] * 5
 
 
 def test_dry_runs_are_ignored(tmp_path):
@@ -204,3 +204,26 @@ def test_verdict_names_the_closest_arm():
     rows = site._scoreboard(SETTLE, _ledger())
     answer, why = site._verdict(rows)
     assert answer == "Not yet" and "The Stubborn Scout" in why
+
+
+def test_after_fees_profit_is_shown_beside_the_recorded_one(tmp_path):
+    led = _ledger(C_model_kelly={"history": [_bet(result="LOSS", pnl=-300.0, stake=300.0, price=0.30,
+                                                  fill_contracts=1000.0)]})
+    r = next(r for r in site._scoreboard(SETTLE, led) if r["key"] == "C_model_kelly")
+    assert r["pnl"] == -300 and r["net"] == pytest.approx(-314.70)
+    _write(tmp_path, led, {"20260825T093500_settle.json": SETTLE})
+    page = (site.build_site(tmp_path, tmp_path / "docs") / "performance.html").read_text(encoding="utf-8")
+    assert "After fees" in page and "−315" in page
+
+
+def test_an_arm_with_only_resting_orders_shows_no_loss():
+    led = _ledger(F_maker_reprice={"bankroll": 9800.0, "active_orders": [{"stake": 200.0}]})
+    r = next(r for r in site._scoreboard(SETTLE, led) if r["key"] == "F_maker_reprice")
+    assert r["equity"] == 10000.0 and r["pnl"] == 0.0 and r["exposure"] == 200.0
+
+
+def test_an_old_price_is_not_labelled_a_close():
+    fresh = _bet(closing_price=0.44, closing_seen_utc="2026-08-22T13:40:00+00:00")
+    stale = _bet(closing_price=0.44, closing_seen_utc="2026-08-22T02:00:00+00:00")
+    assert "close 0.44" in site._bet_row(fresh)
+    assert "last seen 0.44" in site._bet_row(stale)

@@ -129,8 +129,14 @@ def test_push_stays_pending_rather_than_losing():
 
 # --- Reporting and safety ---------------------------------------------------
 
+def _ko_soon(minutes=20):
+    from datetime import datetime, timedelta, timezone
+    return (datetime.now(timezone.utc) + timedelta(minutes=minutes)).isoformat()
+
+
 def test_clv_is_computed_from_closing_price():
-    ledger.place_bet("A_divergence_kelly", mk(stake=100.0, price=0.50, closing_price=0.55))
+    ledger.place_bet("A_divergence_kelly", mk(stake=100.0, price=0.50, kickoff=_ko_soon()))
+    ledger.record_closing_prices({("liverpool", "arsenal", "1x2", "home", None): 0.55})
     ledger.settle_match(MatchResult("liverpool", "arsenal", 2, 1))
     assert ledger.arm_summary("A_divergence_kelly")["clv_pct"] == 10.0
 
@@ -222,7 +228,7 @@ def test_later_snapshot_overwrites_earlier():
 
 
 def test_closing_price_flows_into_clv_after_settlement():
-    ledger.place_bet("A_divergence_kelly", mk(stake=100.0, price=0.50))
+    ledger.place_bet("A_divergence_kelly", mk(stake=100.0, price=0.50, kickoff=_ko_soon()))
     ledger.record_closing_prices({ledger.closing_price_key("liverpool", "arsenal", MARKET_1X2, "home"): 0.60})
     ledger.settle_match(MatchResult("liverpool", "arsenal", 2, 1))
     assert ledger.arm_summary("A_divergence_kelly")["clv_pct"] == pytest.approx(20.0)
@@ -293,7 +299,7 @@ def test_final_pre_kickoff_price_survives_a_later_snapshot():
 
 
 def test_clv_in_points_and_against_the_midpoint():
-    ledger.place_bet("A_divergence_kelly", mk(stake=100.0, price=0.40))
+    ledger.place_bet("A_divergence_kelly", mk(stake=100.0, price=0.40, kickoff=_ko_soon()))
     ledger.record_closing_prices({("liverpool", "arsenal", "1x2", "home", None): 0.44},
                                  bids={("liverpool", "arsenal", "1x2", "home", None): 0.40})
     ledger.settle_match(MatchResult("liverpool", "arsenal", 1, 0))
@@ -301,3 +307,46 @@ def test_clv_in_points_and_against_the_midpoint():
     assert s["clv_pct"] == 10.0          # (0.44 - 0.40) / 0.40
     assert s["clv_pts"] == 4.0           # 0.44 - 0.40, in points
     assert s["clv_mid_pts"] == 2.0       # midpoint 0.42 - 0.40
+
+
+def test_a_price_seen_hours_before_kickoff_is_not_a_close():
+    """2026-12-22: 29 of arm C's 92 recent bets were scored on a price over an hour old."""
+    ledger.place_bet("A_divergence_kelly", mk(stake=100.0, price=0.40, kickoff=_ko_soon(300)))
+    ledger.record_closing_prices({("liverpool", "arsenal", "1x2", "home", None): 0.44})
+    ledger.settle_match(MatchResult("liverpool", "arsenal", 1, 0))
+    s = ledger.arm_summary("A_divergence_kelly")
+    assert s["clv_pct"] is None and s["clv_n"] == 0 and s["clv_stale_n"] == 1
+    # The stamp itself stays on the record; only the metric ignores it.
+    assert ledger.load_state()["arms"]["A_divergence_kelly"]["history"][0]["closing_price"] == 0.44
+
+
+def test_an_undated_close_is_judged_by_the_shadow_ledger():
+    entry = {"kickoff": "2026-12-05T15:00:00Z", "closing_price": 0.5}
+    assert not ledger.has_true_close(entry)
+    assert ledger.has_true_close(entry, lambda e: "2026-12-05T14:40:00+00:00")
+    assert not ledger.has_true_close(entry, lambda e: "2026-12-05T12:00:00+00:00")
+    assert not ledger.has_true_close(entry, lambda e: "2026-12-05T15:10:00+00:00")   # in play
+
+
+def test_a_parlay_needs_every_leg_closed():
+    good = {"kickoff": "2026-12-05T15:00:00Z", "closing_price": 0.5,
+            "closing_seen_utc": "2026-12-05T14:40:00+00:00"}
+    old = dict(good, closing_seen_utc="2026-12-05T09:00:00+00:00")
+    assert ledger.has_true_close({"legs": [good, good], "closing_price": 0.25})
+    assert not ledger.has_true_close({"legs": [good, old], "closing_price": 0.25})
+
+
+def test_fees_sit_beside_recorded_pnl_without_changing_it():
+    ledger.place_bet("A_divergence_kelly", mk(stake=50.0, price=0.50))        # 100 contracts
+    ledger.settle_match(MatchResult("liverpool", "arsenal", 1, 0))
+    s = ledger.arm_summary("A_divergence_kelly")
+    assert s["pnl"] == 50.0 and s["fees_est"] == 1.75 and s["pnl_after_fees"] == 48.25
+    assert ledger.load_state()["arms"]["A_divergence_kelly"]["history"][0]["pnl"] == 50.0
+
+
+def test_wager_fee_covers_makers_parlays_and_voids():
+    from src.market.fees import wager_fee
+    assert wager_fee({"maker_fee_est": 0.44, "price": 0.5, "stake": 50}) == 0.44
+    assert wager_fee({"result": "VOID", "price": 0.5, "stake": 50}) == 0.0
+    legs = [{"ask": 0.5}, {"ask": 0.5}]
+    assert wager_fee({"ask": 0.25, "stake": 25.0, "legs": legs}) == 3.50     # 100 contracts, 2 legs

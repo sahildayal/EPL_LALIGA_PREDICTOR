@@ -71,6 +71,7 @@ def test_dispatches_then_exits_when_the_last_close_is_done(monkeypatch):
     monkeypatch.setattr(closer, "_read_ledger", lambda: _state(soon))
     calls = []
     monkeypatch.setattr(closer, "_dispatch", lambda dry: calls.append(1) or True)
+    monkeypatch.setattr(closer, "_already_dispatched", lambda k: False)
     assert closer.main(["--budget-min", "5"]) == 0
     assert calls == [1]
 
@@ -83,7 +84,7 @@ def test_dispatch_asks_for_a_closing_only_snapshot(monkeypatch):
         returncode, stderr = 0, ""
     monkeypatch.setattr(closer.subprocess, "run", lambda cmd, **kw: seen.update(cmd=cmd) or _R())
     assert closer._dispatch(dry_run=False)
-    assert seen["cmd"][-2:] == ["-f", "closing_only=true"]
+    assert "closing_only=true" in seen["cmd"] and "price_near=true" in seen["cmd"]
 
 
 def test_observed_kickoffs_reads_future_shadow_kickoffs(monkeypatch):
@@ -98,3 +99,77 @@ def test_observed_kickoffs_reads_future_shadow_kickoffs(monkeypatch):
             self.stdout = out.encode()
     monkeypatch.setattr(closer.subprocess, "run", lambda cmd, **kw: _R(rows))
     assert closer.observed_kickoffs(now) == {datetime(2026, 11, 28, 15, tzinfo=timezone.utc)}
+
+
+def _clock(monkeypatch, start):
+    """A clock that only moves when the closer sleeps."""
+    t = {"now": start}
+
+    class _DT(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return t["now"]
+    monkeypatch.setattr(closer, "datetime", _DT)
+    monkeypatch.setattr(closer.time, "sleep",
+                        lambda s: t.update(now=t["now"] + timedelta(seconds=s)))
+    monkeypatch.setattr(closer, "observed_kickoffs", lambda now: set())
+    monkeypatch.setattr(closer, "_already_dispatched", lambda k: False)
+    return t
+
+
+def test_stays_up_and_hands_over_when_a_kickoff_is_beyond_its_budget(monkeypatch):
+    """The 2026-12 bug: it exited here and the next cron start came up to 25h later."""
+    _clock(monkeypatch, KO - timedelta(hours=10))
+    monkeypatch.setattr(closer, "_read_ledger", lambda: _state(KO))
+    ran = []
+    monkeypatch.setattr(closer, "_gh_run", lambda *a: ran.append(a[0]) or True)
+    assert closer.main(["--budget-min", "345"]) == 0
+    assert ran == ["closer.yml"]
+
+
+def test_a_chain_of_closers_catches_the_kickoff_with_no_cron_at_all(monkeypatch):
+    clock = _clock(monkeypatch, KO - timedelta(hours=28))
+    monkeypatch.setattr(closer, "_read_ledger", lambda: _state(KO))
+    ran = []
+    monkeypatch.setattr(closer, "_gh_run", lambda *a: ran.append((a[0], clock["now"])) or True)
+    for _ in range(10):
+        n = len(ran)
+        closer.main(["--budget-min", "345"])
+        if not any(r[0] == "closer.yml" for r in ran[n:]):
+            break
+    snaps = [at for name, at in ran if name == "snapshot.yml"]
+    assert len(snaps) == 1 and timedelta(0) < KO - snaps[0] <= closer.LEAD
+
+
+def test_the_chain_ends_when_nothing_is_ahead(monkeypatch):
+    _clock(monkeypatch, KO - closer.HORIZON - timedelta(hours=1))
+    monkeypatch.setattr(closer, "_read_ledger", lambda: _state(KO))
+    monkeypatch.setattr(closer, "_gh_run", lambda *a: (_ for _ in ()).throw(AssertionError))
+    assert closer.main(["--budget-min", "345"]) == 0
+
+
+def test_a_failed_hand_over_exits_nonzero(monkeypatch):
+    _clock(monkeypatch, KO - timedelta(hours=10))
+    monkeypatch.setattr(closer, "_read_ledger", lambda: _state(KO))
+    monkeypatch.setattr(closer, "_gh_run", lambda *a: False)
+    assert closer.main(["--budget-min", "345"]) == 1
+
+
+def test_a_replacement_closer_does_not_fire_the_same_slot_again(monkeypatch):
+    import json as _json
+    runs = [{"createdAt": "2026-10-10T13:41:00Z", "conclusion": ""}]
+
+    class _R:
+        @property
+        def stdout(self):
+            return _json.dumps(runs)
+    monkeypatch.setattr(closer.subprocess, "run", lambda cmd, **kw: _R())
+    assert closer._already_dispatched(KO)
+    assert not closer._already_dispatched(KO + timedelta(hours=2))     # another slot
+    runs[0]["conclusion"] = "failure"
+    assert not closer._already_dispatched(KO)                          # try again
+
+    def down(*a, **k):
+        raise OSError("gh missing")
+    monkeypatch.setattr(closer.subprocess, "run", down)
+    assert not closer._already_dispatched(KO)                          # never miss a close over it

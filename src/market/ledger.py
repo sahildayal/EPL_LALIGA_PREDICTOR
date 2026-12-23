@@ -11,6 +11,8 @@ the season's result is interpretable:
     D  parlay / SGP                   does the parlay arm clear its own vig?
     E  maker limit orders + flat 1%   E/B isolates taking vs posting the price
                                       (joined 2026-11-22, schema v4)
+    F  E with orders repriced         F/E isolates leaving orders stale
+                                      (joined 2026-12-22, schema v5)
 
 No reset and no reload. An arm that busts stays busted; that is a real result.
 
@@ -19,9 +21,10 @@ cannot be graded stays pending rather than being recorded as a loss.
 """
 import json
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Optional
 
+from src.market.fees import wager_fee
 from src.market.grading import Bet, MatchResult, grade, UngradeableBet
 from src.market.parlay_arm import Parlay
 
@@ -34,7 +37,14 @@ STARTING_BANKROLL = 10_000.0
 # v3 adds parlay storage for arm D. A parlay spans several fixtures, so it
 # cannot live in `active_bets`, whose settlement matches a single fixture.
 # v4 adds arm E and resting-order storage (src/market/maker_arm.py).
-SCHEMA_VERSION = 4
+# v5 adds arm F.
+SCHEMA_VERSION = 5
+
+#: A price counts as the close only if it was seen this close to kickoff. Until
+#: 2026-12-22 the last price seen before kickoff counted however old it was, and
+#: of arm C's 92 bets settled after 22 Nov, 29 were scored on a "close" more than
+#: an hour old, 15 of them more than twelve hours old.
+CLOSE_MAX_AGE = timedelta(minutes=60)
 
 ARMS = {
     "A_divergence_kelly": "Divergence + quarter-Kelly",
@@ -42,6 +52,7 @@ ARMS = {
     "C_model_kelly": "Model-only + quarter-Kelly",
     "D_parlay": "Parlay / SGP",
     "E_maker_flat": "Maker limit orders + flat 1%",
+    "F_maker_reprice": "Repriced limit orders + flat 1%",
 }
 
 
@@ -60,7 +71,7 @@ def _new_arm(label: str) -> dict:
         # reporting code never has to branch on which arm it is reading.
         "active_parlays": [],
         "parlay_history": [],
-        # Arm E only: resting limit orders, and orders resolved filled/unfilled.
+        # Arms E and F only: resting limit orders, and orders resolved filled/unfilled.
         "active_orders": [],
         "order_history": [],
     }
@@ -112,6 +123,16 @@ def _migrate(state: dict) -> dict:
             "utc": datetime.now(timezone.utc).isoformat(),
             "from": 3, "to": 4,
             "note": "added arm E (maker limit orders) and active_orders/order_history",
+        })
+        version = 4
+    if version == 4:
+        # v4 -> v5: arm F joins with a fresh $10,000. Additive: A-E untouched.
+        state["arms"].setdefault("F_maker_reprice", _new_arm(ARMS["F_maker_reprice"]))
+        state["schema_version"] = 5
+        state.setdefault("migrations", []).append({
+            "utc": datetime.now(timezone.utc).isoformat(),
+            "from": 4, "to": 5,
+            "note": "added arm F (arm E with orders repriced on fresh prices)",
         })
         return state
     raise ValueError(
@@ -259,7 +280,7 @@ def _same_fixture(bet_home, bet_away, home, away) -> bool:
 
 def settle_match(result: MatchResult, state: dict = None) -> dict:
     """
-    Grades every active bet touching this fixture across all four arms.
+    Grades every active bet touching this fixture across every arm.
 
     Returns {"settled": [...], "pending": [...]} where `pending` lists bets that
     matched the fixture but could not be graded — those stay active and are
@@ -511,6 +532,7 @@ def record_closing_prices(prices: dict, state: dict = None, now=None,
                 order["closing_price"] = float(prices[key])
                 bid = (bids or {}).get(key)
                 order["closing_bid"] = None if bid is None else float(bid)
+                order["closing_seen_utc"] = datetime.now(timezone.utc).isoformat()
                 stamped += 1
         # Parlay CLV is measured on the combined price, so a parlay only counts
         # once EVERY leg has been seen. A partial stamp would compare an entry
@@ -523,6 +545,7 @@ def record_closing_prices(prices: dict, state: dict = None, now=None,
                                         leg.get("selection"), leg.get("line"))
                 if key in prices:
                     leg["closing_price"] = float(prices[key])
+                    leg["closing_seen_utc"] = datetime.now(timezone.utc).isoformat()
             closes = [l.get("closing_price") for l in parlay.get("legs", [])]
             if closes and all(c not in (None, 0) for c in closes):
                 combined = 1.0
@@ -601,6 +624,52 @@ def void_fixture(home: str, away: str, reason: str, state: dict = None) -> list:
     return voided
 
 
+def _utc(raw):
+    try:
+        t = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return t if t.tzinfo else t.replace(tzinfo=timezone.utc)
+
+
+def has_true_close(entry: dict, seen_in_shadow=None) -> bool:
+    """
+    True when this wager's closing price was seen within CLOSE_MAX_AGE of kickoff.
+
+    A parlay needs that of every leg. Orders and parlay legs carried no
+    timestamp before 2026-12-22; for those, `seen_in_shadow(entry)` supplies the
+    moment the shadow ledger, written by the same snapshots, last saw the market
+    before kickoff. With neither, the age is unknown and it does not count.
+    """
+    if entry.get("legs"):
+        return all(has_true_close(l, seen_in_shadow) for l in entry["legs"])
+    if entry.get("closing_price") in (None, 0):
+        return False
+    ko, seen = _utc(entry.get("kickoff")), _utc(entry.get("closing_seen_utc"))
+    if seen is None and seen_in_shadow is not None:
+        seen = _utc(seen_in_shadow(entry))
+    return ko is not None and seen is not None and timedelta(0) <= ko - seen <= CLOSE_MAX_AGE
+
+
+def _shadow_close_lookup():
+    """entry -> when the shadow ledger last saw it before kickoff. Reads the files once, lazily."""
+    cache = {}
+
+    def lookup(entry):
+        if "seen" not in cache:
+            from src.market import shadow
+            cache["seen"] = shadow.close_times()
+        ko = _utc(entry.get("kickoff"))
+        key = closing_price_key(entry.get("home"), entry.get("away"), entry.get("market"),
+                                entry.get("selection"), entry.get("line"))
+        times = [t for t in map(_utc, cache["seen"].get(key, [])) if t and ko and t < ko]
+        # The same fixture never recurs within days, but guard against another
+        # meeting's stamps all the same.
+        times = [t for t in times if ko - t <= timedelta(days=1)]
+        return max(times).isoformat() if times else None
+    return lookup
+
+
 def arm_summary(arm: str, state: dict = None) -> dict:
     state = state or load_state()
     book = state["arms"][arm]
@@ -629,11 +698,11 @@ def arm_summary(arm: str, state: dict = None) -> dict:
     exposure = sum(b.get("stake", 0.0) for b in all_active)
 
     # Closing Line Value: the primary metric. P&L over ~150 bets is mostly noise.
-    clv_pairs = [
-        (b["price"], b["closing_price"])
-        for b in history
-        if b.get("closing_price") not in (None, 0)
-    ]
+    # Only true closes count (see CLOSE_MAX_AGE); the rest are reported as stale.
+    stamped = [b for b in history if b.get("closing_price") not in (None, 0)]
+    lookup = _shadow_close_lookup()
+    closed = [b for b in stamped if has_true_close(b, lookup)]
+    clv_pairs = [(b["price"], b["closing_price"]) for b in closed]
     clv = None
     if clv_pairs:
         clv = round(sum((c - p) / p for p, c in clv_pairs) / len(clv_pairs) * 100, 2)
@@ -653,12 +722,18 @@ def arm_summary(arm: str, state: dict = None) -> dict:
     # 2026-11-22) can be measured this way.
     mid_pairs = [
         (b["price"], (b["closing_price"] + b["closing_bid"]) / 2)
-        for b in history
-        if b.get("closing_price") not in (None, 0) and b.get("closing_bid")
+        for b in closed
+        if b.get("closing_bid")
     ]
     clv_mid_pts = None
     if mid_pairs:
         clv_mid_pts = round(sum(m - p for p, m in mid_pairs) / len(mid_pairs) * 100, 2)
+
+    fees = round(sum(wager_fee(b) for b in history), 2)
+    orders = book.get("order_history", [])
+
+    def _orders(*statuses):
+        return sum(1 for o in orders if o.get("status") in statuses)
 
     return {
         "arm": arm,
@@ -668,13 +743,15 @@ def arm_summary(arm: str, state: dict = None) -> dict:
         "equity": round(book["bankroll"] + exposure, 2),
         "settled_bets": len(history),
         "voided_bets": len(voided),
-        "open_bets": len(all_active),
+        "open_bets": len(book["active_bets"]) + len(book.get("active_parlays", [])),
         "open_parlays": len(book.get("active_parlays", [])),
         "open_orders": len(book.get("active_orders", [])),
-        "orders_filled": sum(1 for o in book.get("order_history", [])
-                             if o.get("status") == "FILLED"),
-        "orders_unfilled": sum(1 for o in book.get("order_history", [])
-                               if o.get("status") == "UNFILLED"),
+        # A partial fill is a fill: it became a bet. Counted on its own as well.
+        "orders_filled": _orders("FILLED", "PARTIAL"),
+        "orders_partial": _orders("PARTIAL"),
+        "orders_unfilled": _orders("UNFILLED"),
+        "orders_cancelled": _orders("CANCELLED"),
+        "orders_repriced": _orders("REPRICED"),
         "settled_parlays": sum(1 for p in book.get("parlay_history", [])
                                if p.get("result") != "VOID"),
         "wins": wins,
@@ -682,6 +759,13 @@ def arm_summary(arm: str, state: dict = None) -> dict:
         "total_staked": round(staked, 2),
         "pnl": round(pnl, 2),
         "roi_pct": round(pnl / staked * 100, 2) if staked else None,
+        # `pnl` has never deducted fees and settled rows are not rewritten, so
+        # the after-fee figures sit beside it rather than replacing it.
+        "fees_est": fees,
+        "pnl_after_fees": round(pnl - fees, 2),
+        "roi_after_fees_pct": round((pnl - fees) / staked * 100, 2) if staked else None,
+        "clv_n": len(clv_pairs),
+        "clv_stale_n": len(stamped) - len(closed),
         "clv_pct": clv,
         "clv_pts": clv_pts,
         "clv_mid_pts": clv_mid_pts,

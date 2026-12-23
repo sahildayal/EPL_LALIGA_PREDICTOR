@@ -18,6 +18,7 @@ import math
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+from src.market.fees import wager_fee
 from src.report import theme
 from src.report.theme import esc as _esc
 
@@ -30,6 +31,7 @@ ARMS = [
     ("C_model_kelly", "C", "Model-only + quarter-Kelly", "c"),
     ("D_parlay", "D", "Parlay / SGP", "d"),
     ("E_maker_flat", "E", "Maker limit orders + flat 1%", "e"),
+    ("F_maker_reprice", "F", "Repriced limit orders + flat 1%", "f"),
 ]
 ARM_KEYS = [a[0] for a in ARMS]
 ARM_TAG = {a[0]: a[1] for a in ARMS}
@@ -65,6 +67,13 @@ PROFILES = {
               "bid, capped where the edge still clears 2 points after the maker fee, and "
               "counts it filled only if the market later trades below that price. Same "
               "signal and stake as The Metronome; only the execution differs."),
+    "F_maker_reprice": dict(
+        name="The Haggler",
+        about="Posts the same orders as The Stallholder but never leaves them standing at an "
+              "old price. Whenever a run brings fresh sharp prices, each order is moved to "
+              "where it would be posted now, or cancelled if the edge has gone. Joined 22 "
+              "December 2026 with a fresh $10,000, so compare it with The Stallholder only "
+              "from that date."),
 }
 MARKET_PROFILE = dict(
     name="The Closing Line",
@@ -75,7 +84,7 @@ MARKET_PROFILE = dict(
           "is the only real evidence of an edge.")
 
 #: Arms whose entry price is not the ask (see _scoreboard).
-ASK_CLV_NOT_COMPARABLE = {"E_maker_flat"}
+ASK_CLV_NOT_COMPARABLE = {"E_maker_flat", "F_maker_reprice"}
 
 SEASON = "2026/27"
 REPO_URL = theme.REPO_URL
@@ -161,6 +170,25 @@ INTEGRITY_NOTES = [
         "kickoff correctly and cross-checks it against the bookmakers'. "
         "Maximum-divergence readings before this date include live markets "
         "and overstate how often an edge appeared.",
+    ),
+    (
+        "2026-12-22",
+        "Old prices counted as closing prices",
+        "The job that captures closing prices trusted a two-hourly schedule that "
+        "really ran about every nine hours, and quit when no kickoff was close. "
+        "Between 24 November and 13 December, 19 of 62 kickoff slots had no price "
+        "from the final hour, and whatever had been seen last, up to two days "
+        "early, was scored as the close. The job now stays running and restarts "
+        "itself, a miss raises an alert, and only prices from the last 60 minutes "
+        "count towards CLV.",
+    ),
+    (
+        "2026-12-22",
+        "Profit was shown before fees",
+        "Every bet had to clear its bar after Kalshi's fee, but recorded profit "
+        "never deducted that fee, and nothing here said so. Settled records are "
+        "not rewritten; an after-fees figure, estimated from each bet's price and "
+        "size, now sits beside the recorded one.",
     ),
 ]
 
@@ -340,35 +368,55 @@ def _scoreboard(latest_settle: dict, ledger: dict):
                 voided=s.get("voided_bets", 0), open=s.get("open_bets", 0),
                 exposure=s.get("exposure", 0), clv=s.get("clv_pct"),
                 clv_pts=s.get("clv_pts"), clv_mid=s.get("clv_mid_pts"),
+                clv_n=s.get("clv_n"), clv_mid_n=s.get("clv_mid_n"), clv_stale=s.get("clv_stale_n"),
             ))
         else:
             arm = ledger.get("arms", {}).get(key, {})
             bank = arm.get("bankroll", STARTING_BANKROLL)
+            # Money held by open bets and resting orders is not lost money.
+            held = sum(float(b.get("stake") or 0)
+                       for k in ("active_bets", "active_parlays", "active_orders")
+                       for b in arm.get(k, []))
             rows.append(dict(
-                key=key, tag=tag, label=label, bankroll=bank, equity=bank,
-                pnl=bank - STARTING_BANKROLL, roi=None, settled=0, voided=0,
-                open=len(arm.get("active_bets", [])), exposure=0,
+                key=key, tag=tag, label=label, bankroll=bank, equity=bank + held,
+                pnl=bank + held - STARTING_BANKROLL, roi=None, settled=0, voided=0,
+                open=len(arm.get("active_bets", [])), exposure=held,
                 clv=None, clv_pts=None, clv_mid=None,
             ))
     # Wins and losses straight from the ledger, parlays included: the settle
     # summary's win count does not say whether it covers parlays.
     wins = {k: 0 for k in ARM_KEYS}
     losses = {k: 0 for k in ARM_KEYS}
+    # Fees too: they were never deducted from the recorded P&L (see wager_fee).
+    fees = {k: 0.0 for k in ARM_KEYS}
+    staked = {k: 0.0 for k in ARM_KEYS}
     for key, b in _all_bets(ledger) + _all_parlays(ledger):
         if b.get("result") == "WIN":
             wins[key] += 1
         elif b.get("result") == "LOSS":
             losses[key] += 1
+        if b.get("result") in ("WIN", "LOSS"):
+            fees[key] += wager_fee(b)
+            staked[key] += float(b.get("stake") or 0)
     for r in rows:
         r["wins"], r["losses"] = wins.get(r["key"], 0), losses.get(r["key"], 0)
-        # Arm E buys at or below the bid; CLV against the closing ASK credits it
-        # with about half the spread for nothing, so its ask-based CLV is shown
+        r["net"] = None if r["pnl"] is None else r["pnl"] - fees[r["key"]]
+        r["net_roi"] = (r["net"] / staked[r["key"]] * 100
+                        if staked[r["key"]] and r["net"] is not None else None)
+        # Arms E and F buy at or below the bid; CLV against the closing ASK credits
+        # them with about half the spread for nothing, so their ask-based CLV is shown
         # as not comparable and kept out of the ranking. Compare on CLV mid.
         r["clv_nc"] = r["key"] in ASK_CLV_NOT_COMPARABLE and r.get("clv") is not None
         if r["key"] in ASK_CLV_NOT_COMPARABLE:
             r["clv"], r["clv_pts"] = None, None
     rows.sort(key=lambda r: (r["clv"] is None, -(r["clv"] if r["clv"] is not None else 0)))
     return rows
+
+
+def _scored_n(r) -> int:
+    """How many bets stand behind the CLV figure _verdict quotes for this arm."""
+    n = r.get("clv_n") if r["clv"] is not None else r.get("clv_mid_n")
+    return r["settled"] if n is None else n
 
 
 def _verdict(scoreboard):
@@ -387,7 +435,7 @@ def _verdict(scoreboard):
                else _pts(best["clv_mid"]) + " pts CLV mid")
         return ("Maybe",
                 f"{name} (arm {best['tag']}) is buying better than the closing line, at "
-                f"{val} over {best['settled']} settled bets. That is a lead, not proof: "
+                f"{val} over {_scored_n(best)} scored bets. That is a lead, not proof: "
                 "the sample is still small.")
     best = max(scored, key=lambda r: (r["clv"] if r["clv"] is not None else r["clv_mid"]))
     val = (_pct(best["clv"], signed=True) + " CLV" if best["clv"] is not None
@@ -395,7 +443,7 @@ def _verdict(scoreboard):
     return ("Not yet",
             f"No arm has bought better than the closing line. The closest is "
             f"{PROFILES[best['key']]['name']} (arm {best['tag']}) at {val} over "
-            f"{best['settled']} settled bets.")
+            f"{_scored_n(best)} scored bets.")
 
 
 # --- matchweeks --------------------------------------------------------------
@@ -587,7 +635,7 @@ def _svg_edge(series, *, w=1100, h=340):
                      f'{(f"{v * 100:+.0f}%" if abs(v) > 1e-9 else "0%").replace("-", MINUS)}</text>')
     y0 = py(0)
     parts.append(f'<line x1="{pad["l"]}" y1="{y0:.1f}" x2="{w - pad["r"]}" y2="{y0:.1f}" class="base-l"/>')
-    for ref, lab in ((0.02, "2% bar: A, B, E"), (0.05, "5% bar: D")):
+    for ref, lab in ((0.02, "2% bar: A, B, E, F"), (0.05, "5% bar: D")):
         y = py(ref)
         parts.append(f'<line x1="{pad["l"]}" y1="{y:.1f}" x2="{w - pad["r"]}" y2="{y:.1f}" class="ref-l"/>')
         parts.append(f'<text x="{w - pad["r"] + 10}" y="{y + 4:.1f}" class="ref-t">{lab}</text>')
@@ -649,6 +697,12 @@ def _result_cell(b) -> str:
     return '<span class="flat">Open</span>'
 
 
+def _is_close(b) -> bool:
+    """Whether the recorded closing price came from the final hour (ledger.CLOSE_MAX_AGE)."""
+    ko, seen = _parse_utc(b.get("kickoff")), _parse_utc(b.get("closing_seen_utc"))
+    return bool(ko and seen) and timedelta(0) <= ko - seen <= timedelta(minutes=60)
+
+
 def _bet_row(b) -> str:
     pick, fixture = _split_label(b.get("label", ""))
     fair, price, cp = b.get("fair_prob"), b.get("price"), b.get("closing_price")
@@ -658,7 +712,7 @@ def _bet_row(b) -> str:
         f"fair {fair:.2f}" if fair is not None else "",
         f"paid {price:.2f}" if price is not None else "",
         f"edge {edge * 100:+.1f} pts".replace("-", MINUS) if edge is not None else "",
-        f"close {cp:.2f}" if cp is not None else "",
+        f"{'close' if _is_close(b) else 'last seen'} {cp:.2f}" if cp is not None else "",
         f"stake {b.get('stake', 0):,.0f}",
     ]
     meta = "".join(f"<span>{_esc(m)}</span>" for m in meta if m)
@@ -749,8 +803,8 @@ def _card(r) -> str:
         f'<div class="card__rule">Arm {ARM_TAG[key]}: {_esc(ARM_LABEL[key])}</div>'
         '<div class="card__nums">'
         f'<div><div class="card__k">Equity</div><div class="card__v">{_money(r["equity"])}</div></div>'
-        f'<div><div class="card__k">P&amp;L</div><div class="card__v {_delta_class(r["pnl"])}">'
-        f'{_signed_money(r["pnl"])}</div></div>'
+        f'<div><div class="card__k">After fees</div><div class="card__v {_delta_class(r["net"])}">'
+        f'{_signed_money(r["net"])}</div></div>'
         f'<div><div class="card__k">Won–lost</div><div class="card__v">{rec}</div></div>'
         f'<div><div class="card__k">{clv_k}</div><div class="card__v {_delta_class(clv_v)}">'
         f'{clv_txt}</div></div>'
@@ -784,7 +838,7 @@ def render_index(ctx) -> str:
         f'<span class="cover__kicker">{SEASON} Premier League and La Liga. '
         f'Data through {ctx["updated"]}.</span>'
         '<h1>Divergence Lab</h1>'
-        '<p class="lede">Five paper bankrolls bet wherever Kalshi disagrees with the sharp '
+        '<p class="lede">Six paper bankrolls bet wherever Kalshi disagrees with the sharp '
         'bookmakers. The question is whether any of them can beat the closing line.</p>'
         '</div>'
         '<div class="cover__art">'
@@ -807,7 +861,7 @@ def render_index(ctx) -> str:
 
     out.append('<section>' + _sec("Equity per arm", link=("performance.html", "Full scoreboard"))
                + '<p class="tnote" style="margin:-6px 0 14px">Paper bankroll plus open stakes '
-                 'after each settlement. The dashed line is the $10,000 start.</p>'
+                 'after each settlement, before fees. The dashed line is the $10,000 start.</p>'
                + _svg_equity(ctx["equity"]) + _legend_arms() + "</section>")
 
     open_n = sum(1 for _, b in _all_bets(ctx["ledger"]) if not b.get("result"))
@@ -838,7 +892,7 @@ def render_index(ctx) -> str:
                '<span class="go">Browse the archive</span></a>'
                '</div></section>')
     return _page(theme.SITE_NAME,
-                 "Five paper-betting arms hunting Kalshi's disagreement with the sharp line "
+                 "Six paper-betting arms hunting Kalshi's disagreement with the sharp line "
                  "across the 2026/27 Premier League and La Liga.",
                  "overview", "index.html", "".join(out), ctx, preload="assets/hero.webp")
 
@@ -926,8 +980,11 @@ def _arm_profile(key, r, ledger) -> str:
     worst = min(settled, key=lambda b: b.get("pnl") or 0, default=None)
     stats = _stats([
         ("Equity", _money(r["equity"]), "", ""),
-        ("P&L", _signed_money(r["pnl"]), _pct(r["roi"], signed=True) + " ROI" if r["roi"] is not None else "",
-         _delta_class(r["pnl"])),
+        ("P&L before fees", _signed_money(r["pnl"]),
+         _pct(r["roi"], signed=True) + " ROI" if r["roi"] is not None else "", _delta_class(r["pnl"])),
+        ("P&L after fees", _signed_money(r["net"]),
+         _pct(r["net_roi"], signed=True) + " ROI" if r["net_roi"] is not None else "",
+         _delta_class(r["net"])),
         ("Won–lost", f'{r["wins"]}–{r["losses"]}', f'{r["voided"]} voided' if r["voided"] else "", ""),
         (lambda c: (c[0], c[2], c[3], _delta_class(c[1])))(_clv_display(r)),
     ])
@@ -960,7 +1017,7 @@ def render_arms(ctx) -> str:
     by_key = {r["key"]: r for r in ctx["scoreboard"]}
     out = [theme.pagehead(
         "The arms",
-        "Five rules, one question. Each arm starts with $10,000 of paper money, no reloads, "
+        "Six rules, one question. Each arm starts with $10,000 of paper money, no reloads, "
         "and every bet is committed before kickoff.",
         "section-arms", "Five plain shirts hanging in an old dressing room.")]
     out.append("<section style='margin-top:32px'>"
@@ -973,9 +1030,10 @@ def render_arms(ctx) -> str:
                f'<div class="prose"><p>{_esc(MARKET_PROFILE["about"])}</p>'
                '<p>CLV mid compares the price an arm paid with the midpoint of the closing bid '
                'and ask, in probability points. It is the one measure that is fair to both the '
-               'arms that pay the ask and The Stallholder, who buys at the bid.</p></div>'
+               'arms that pay the ask and the two that post their own price, The Stallholder '
+               'and The Haggler.</p></div>'
                "</div></article></section>")
-    return _page("The arms", "Five paper-betting arms and the closing line they are scored against.",
+    return _page("The arms", "Six paper-betting arms and the closing line they are scored against.",
                  "arms", "arms.html", "".join(out), ctx)
 
 
@@ -998,7 +1056,8 @@ def _scoreboard_table(rows) -> str:
             f'<td data-v="{ARM_TAG[r["key"]]}">{_chip(r["key"])}</td>'
             f'<td class="r" data-v="{_sv(r["equity"])}">{_money(r["equity"])}</td>'
             f'<td class="r {_delta_class(r["pnl"])}" data-v="{_sv(r["pnl"])}">{_signed_money(r["pnl"])}</td>'
-            f'<td class="r {_delta_class(r["roi"])}" data-v="{_sv(r["roi"])}">{_pct(r["roi"], signed=True)}</td>'
+            f'<td class="r {_delta_class(r["net"])}" data-v="{_sv(r["net"])}">{_signed_money(r["net"])}</td>'
+            f'<td class="r {_delta_class(r["net_roi"])}" data-v="{_sv(r["net_roi"])}">{_pct(r["net_roi"], signed=True)}</td>'
             f'<td class="r" data-v="{r["wins"] - r["losses"]}">{rec}</td>'
             f'<td class="r" data-v="{r["voided"]}">{r["voided"]}</td>'
             + (nc_cell * 2 if nc else
@@ -1010,7 +1069,10 @@ def _scoreboard_table(rows) -> str:
         )
     return (
         '<div class="scroller"><table class="sortable"><thead><tr>'
-        + th("Arm", sort=True, right=False) + th("Equity") + th("P&amp;L") + th("ROI")
+        + th("Arm", sort=True, right=False) + th("Equity")
+        + th("P&amp;L", "As recorded in the ledger, before Kalshi's fees")
+        + th("After fees", "Recorded P&L minus estimated Kalshi fees")
+        + th("ROI", "After fees")
         + th("Won–lost") + th("Voided")
         + th("CLV", "Closing-line value in percent of the price paid")
         + th("CLV pts", "Closing-line value in probability points, which longshots cannot dominate")
@@ -1049,6 +1111,16 @@ def _market_table(ledger) -> str:
             '<th class="r">ROI</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
 
 
+def _stale_note(rows) -> str:
+    """How many settled bets are left out of CLV for want of a true close."""
+    scored = [r for r in rows if r.get("clv_n") is not None]
+    if not scored:
+        return ""
+    n, stale = sum(r["clv_n"] for r in scored), sum(r["clv_stale"] or 0 for r in scored)
+    return (f"CLV covers the {n} settled bets with a price from the final hour before kickoff; "
+            f"{stale} with only an older price are left out. ")
+
+
 def render_performance(ctx) -> str:
     sb = ctx["scoreboard"]
     out = [theme.pagehead(
@@ -1061,14 +1133,15 @@ def render_performance(ctx) -> str:
     out.append("<section>" + _sec("Season scoreboard", "Select a column heading to sort.")
                + _scoreboard_table(sb)
                + '<p class="tnote">A dash means too few settled bets with a captured closing '
-                 'price to score. The Stallholder buys at the bid, so its CLV against the ask is '
-                 'marked n/c (not comparable); compare every arm on CLV mid. '
-               + _esc(note) + "</p></section>")
+                 'price to score. The Stallholder and The Haggler post their own price, so their '
+                 'CLV against the ask is marked n/c (not comparable); compare every arm on CLV '
+                 'mid. P&amp;L is as recorded, before Kalshi’s fees; the after-fees figure is '
+                 'an estimate. ' + _esc(_stale_note(sb) + note) + "</p></section>")
     out.append("<section>" + _sec("Equity per arm",
                                   "Paper bankroll plus open stakes after each settlement.")
                + _svg_equity(ctx["equity"], h=420) + _legend_arms() + "</section>")
     out.append("<section>" + _sec("Profit by market",
-                                  "Settled bets only. Voided bets are refunded and left out.")
+                                  "Settled bets only, before fees. Voided bets are refunded and left out.")
                + _market_table(ctx["ledger"]) + "</section>")
     return _page("Performance", "Season scoreboard, equity and closing-line value for every arm.",
                  "performance", "performance.html", "".join(out), ctx)
@@ -1131,6 +1204,8 @@ def render_edge(ctx) -> str:
             ("Prices observed", f'{sh.get("observations", 0):,}', "every market, every stake run", ""),
             ("Closing prices", f'{sh.get("closes", 0):,}', "captured before kickoff", ""),
             ("Results", f'{sh.get("results", 0):,}', "settled outcomes joined", ""),
+            ("Extra goals lines", f'{sh.get("lines", 0):,}', "no bookmaker line; measured, never bet", ""),
+            ("Near kickoff", f'{sh.get("near", 0):,}', "sharp prices in the final hour", ""),
         ])
     else:
         body = '<p class="empty">No shadow rows yet. The first land with the next stake run.</p>'
@@ -1209,7 +1284,9 @@ def render_matchweek(wk, ctx, prev_wk=None, next_wk=None) -> str:
     quiet = [PROFILES[k]["name"] for k in ARM_KEYS
              if not any(kk == k for kk, _ in wk["bets"] + wk.get("parlays", []))]
     out.append("<section>" + _sec("Bets", "Fair value against the price paid, the result, and "
-                                          "where the closing line ended up.")
+                                          "where the closing line ended up. “Last seen” is a price "
+                                          "from more than an hour before kickoff, which does not "
+                                          "count towards CLV.")
                + ("".join(blocks) if blocks else '<p class="empty">No bets this week.</p>')
                + (f'<p class="tnote">No bets this week from {_esc(", ".join(quiet))}.</p>'
                   if blocks and quiet else "") + "</section>")
@@ -1287,7 +1364,7 @@ def render_how(ctx) -> str:
         ("Closing-line value (CLV)", "How much better the price paid was than the final price "
          "before kickoff. Consistently positive CLV is the best evidence of a real edge."),
         ("CLV mid", "CLV measured in probability points against the midpoint of the closing bid "
-         "and ask. Fair to arms that pay the ask and to the one that buys at the bid."),
+         "and ask. Fair to arms that pay the ask and to the two that post their own price."),
         ("Quarter-Kelly", "A quarter of the stake the Kelly formula suggests for the measured "
          "edge. Bigger edge, bigger bet, with a safety margin for being wrong."),
         ("De-vigged", "A bookmaker's prices with its margin removed, so the probabilities add "

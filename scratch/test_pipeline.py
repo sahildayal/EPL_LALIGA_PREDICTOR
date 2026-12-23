@@ -1115,3 +1115,152 @@ def test_fetch_trades_follows_the_cursor_and_fails_on_errors():
     assert matchweek.fetch_trades(_Client(pages), "T", t0, t1) == [1, 2, 3]
     with pytest.raises(Exception):
         matchweek.fetch_trades(_Client([_Resp(429, {})]), "T", t0, t1)
+
+
+# --- near-kickoff pricing, named markets, missed closes (2026-12-22) ------------
+
+def _near_env(monkeypatch, tmp_path, credits):
+    from src.data import odds_api
+    from src.market import shadow
+    mw = _snapshot_env(monkeypatch, tmp_path)
+    monkeypatch.setattr(shadow, "SHADOW_DIR", tmp_path / "shadow")
+    soon = (datetime.now(timezone.utc) + timedelta(minutes=20)).isoformat()
+    monkeypatch.setattr(mw, "collect_kalshi", lambda: [
+        {"home": "liverpool", "away": "everton", "market": "1x2", "selection": "home",
+         "ask": 0.50, "bid": 0.48, "ticker": "T1", "league": "epl", "kickoff": soon},
+        {"home": "getafe", "away": "elche", "market": "1x2", "selection": "home",
+         "ask": 0.50, "bid": 0.48, "ticker": "T2", "league": "laliga", "kickoff": _soon(days=2)}])
+    monkeypatch.setattr(odds_api, "quota_remaining", lambda: credits)
+    monkeypatch.setattr(mw, "KalshiClient", lambda: object())
+    monkeypatch.setattr(mw, "fetch_orderbook", lambda c, t: {"no_dollars": [["0.50", "300"]]})
+    calls = []
+
+    def fair(leagues=("epl", "laliga"), force=False):
+        calls.append((list(leagues), force))
+        return {("liverpool", "everton"): {"1x2": {"home": 0.56, "draw": 0.24, "away": 0.20}}}
+    monkeypatch.setattr(mw, "collect_fair_values", fair)
+    return mw, calls
+
+
+def test_near_kickoff_prices_only_the_league_about_to_start_and_names_the_market(monkeypatch, tmp_path):
+    from src.market import shadow
+    mw, calls = _near_env(monkeypatch, tmp_path, credits=490)
+    report = mw.run_snapshot(closing_only=True, price_near=True)
+    assert not report.errors and calls == [(["epl"], True)]
+    [top] = report.details["near_kickoff"]["edge_distribution"]["top"]
+    assert top["home"] == "liverpool" and top["net_edge"] > 0.02
+    assert top["depth"] == {"best_ask": 0.5, "contracts_at_best": 300.0, "fill_100": 0.5}
+    assert len(shadow._read("near")) == 1 and shadow._read("observations") == []
+    mw.run_snapshot(closing_only=True, price_near=True)       # a restarted closer fires again
+    assert len(calls) == 1                                    # and spends nothing
+
+
+def test_near_kickoff_never_touches_credits_the_scheduled_runs_need(monkeypatch, tmp_path):
+    mw, calls = _near_env(monkeypatch, tmp_path, credits=45)
+    monkeypatch.setattr(mw, "odds_credits_until_reset", lambda now: 40)
+    report = mw.run_snapshot(closing_only=True, price_near=True)
+    assert calls == [] and report.ok and not report.errors
+    assert "skipped" in report.details["near_kickoff"]
+
+
+def test_near_credit_rule():
+    from src.pipeline import matchweek as mw
+    first = datetime(2027, 1, 1, tzinfo=timezone.utc)
+    need = mw.odds_credits_until_reset(first)
+    assert mw.near_credits_ok(need + mw.CREDIT_RESERVE + 4, 2, first)
+    assert not mw.near_credits_ok(need + mw.CREDIT_RESERVE + 3, 2, first)
+    assert not mw.near_credits_ok(None, 1, first)
+    last = datetime(2027, 1, 31, 20, tzinfo=timezone.utc)
+    assert not mw.near_credits_ok(mw.QUOTA_WARN + 1, 1, last)     # never trips the low-quota alert
+
+
+def test_a_near_pricing_failure_warns_but_keeps_the_close(monkeypatch, tmp_path):
+    from src.data.odds_api import OddsUnavailable
+    mw, _ = _near_env(monkeypatch, tmp_path, credits=490)
+
+    def dead(*a, **k):
+        raise OddsUnavailable("503")
+    monkeypatch.setattr(mw, "collect_fair_values", dead)
+    report = mw.run_snapshot(closing_only=True, price_near=True)
+    assert report.ok and any("near-kickoff" in e for e in report.errors)
+    assert report.details["shadow"]["closes"] == 1
+
+
+def test_scheduled_snapshot_reprices_arm_f_and_leaves_arm_e_alone(monkeypatch, tmp_path):
+    mw = _snapshot_env(monkeypatch, tmp_path)
+    ko = _soon(days=2)
+    monkeypatch.setattr(mw, "collect_kalshi", lambda: [
+        {"home": "liverpool", "away": "everton", "market": "1x2", "selection": "home",
+         "ask": 0.44, "bid": 0.40, "ticker": "T", "league": "epl", "kickoff": ko}])
+    monkeypatch.setattr(mw, "collect_fair_values", lambda: {
+        ("liverpool", "everton"): {"1x2": {"home": 0.44, "draw": 0.30, "away": 0.26}}})
+    monkeypatch.setattr(mw, "KalshiClient", lambda: object())
+    monkeypatch.setattr(mw, "fetch_trades", lambda c, t, a, b: [])
+    order = {"market": "1x2", "selection": "home", "home": "liverpool", "away": "everton",
+             "line": None, "league": "epl", "kickoff": ko, "ticker": "T", "stake": 100.0,
+             "limit": 0.48, "contracts": 208.3333, "fair_prob": 0.52, "label": "L v E"}
+    ledger.place_order("E_maker_flat", dict(order))
+    ledger.place_order("F_maker_reprice", dict(order))
+    report = mw.run_snapshot()
+    arms = ledger.load_state()["arms"]
+    assert report.details["arm_f_orders"]["repriced"] == 1
+    assert arms["F_maker_reprice"]["active_orders"][0]["limit"] == 0.41
+    assert arms["E_maker_flat"]["active_orders"][0]["limit"] == 0.48
+
+
+def test_stake_reports_a_missed_close_once_even_in_a_quiet_week(monkeypatch, tmp_path):
+    from src.market import shadow
+    mw = _snapshot_env(monkeypatch, tmp_path)
+    monkeypatch.setattr(shadow, "SHADOW_DIR", tmp_path / "shadow")
+    monkeypatch.setattr(mw, "collect_kalshi", lambda: [])
+    now = datetime.now(timezone.utc)
+    mk = [{"home": "liverpool", "away": "everton", "market": "1x2", "selection": "home",
+           "ask": 0.40, "league": "epl", "kickoff": (now - timedelta(hours=5)).isoformat()}]
+    fair = {("liverpool", "everton"): {"1x2": {"home": 0.4, "draw": 0.3, "away": 0.3}}}
+    shadow.record_observations(mk, fair, {}, "stake", now=now - timedelta(days=1))
+    first = mw.run_stake()
+    assert any("no closing price" in e for e in first.errors)
+    assert first.details["missed_closes"][0][:2] == ["liverpool", "everton"]
+    monkeypatch.setattr(mw, "_last_stake_run", lambda before: now)
+    assert not any("no closing price" in e for e in mw.run_stake().errors)
+
+
+def test_a_response_without_a_trades_list_is_not_an_empty_tape():
+    class _Resp:
+        status_code = 200
+
+        def json(self):
+            return {"cursor": ""}
+
+    class _Client:
+        def _request(self, *a, **k):
+            return _Resp()
+    t = datetime(2026, 11, 20, tzinfo=timezone.utc)
+    with pytest.raises(Exception, match="no trades list"):
+        matchweek.fetch_trades(_Client(), "T", t, t)
+
+
+def test_near_kickoff_drops_a_match_the_bookmakers_say_has_started(monkeypatch, tmp_path):
+    from src.market import shadow
+    mw, _ = _near_env(monkeypatch, tmp_path, credits=490)
+    began = (datetime.now(timezone.utc) - timedelta(minutes=40)).isoformat()
+    monkeypatch.setattr(mw, "collect_fair_values", lambda *a, **k: {
+        ("liverpool", "everton"): {"1x2": {"home": 0.56, "draw": 0.24, "away": 0.20},
+                                   "_commence": began}})
+    report = mw.run_snapshot(closing_only=True, price_near=True)
+    assert report.details["near_kickoff"]["edge_distribution"] == {"n": 0}
+    assert shadow._read("near") == []
+
+
+def test_arm_f_stores_an_earlier_kickoff_even_when_the_market_is_gone(monkeypatch, tmp_path):
+    from src.pipeline import matchweek as mw
+    monkeypatch.setattr(mw, "KalshiClient", lambda: object())
+    order = {"market": "1x2", "selection": "home", "home": "liverpool", "away": "everton",
+             "ticker": "T", "stake": 100.0, "limit": 0.48, "contracts": 208.0,
+             "kickoff": "2026-12-26T15:00:00Z", "posted_utc": "2026-12-25T10:00:00+00:00"}
+    state = {"arms": {"F_maker_reprice": {"bankroll": 9900.0, "active_bets": [],
+                                          "active_orders": [order], "order_history": []}}}
+    fair = {("liverpool", "everton"): {"_commence": "2026-12-26T14:00:00Z"}}
+    assert mw._reprice_arm_f(mw.RunReport("stake", "x"), state, [], fair)      # changed: save it
+    assert state["arms"]["F_maker_reprice"]["active_orders"][0]["kickoff"].startswith(
+        "2026-12-26T14:00")
