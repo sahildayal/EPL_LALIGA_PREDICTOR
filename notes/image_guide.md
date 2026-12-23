@@ -264,7 +264,7 @@ Two-colour risograph portrait using only emerald green (#00895A) and bright red 
 
 ### B7. Arm F, "The Haggler" (repriced limit orders): `avatar-f.png`
 
-Added 22 December 2026. Posts the same orders as The Stallholder, but changes the price the moment the market moves. (A longshot-bias arm was first pencilled in as F; it would now be G.)
+Added 22 December 2026. Posts the same orders as The Stallholder, but changes the price the moment the market moves. (A longshot-bias arm was first pencilled in as F; it would now be G.) The committed `avatar-f.webp` is a stand-in, arm E's portrait mirrored, until this one is made.
 
 ```
 Match the print style, inks, framing and paper background of the attached portrait exactly, but draw a new character: a brisk, bright-eyed market haggler in his thirties, flat cap pushed back, rolled shirtsleeves and waistcoat, a stub of pencil behind one ear, swapping one blank price tag for another with both hands, eyes glancing sideways at the crowd: he changes his price the moment the market moves.
