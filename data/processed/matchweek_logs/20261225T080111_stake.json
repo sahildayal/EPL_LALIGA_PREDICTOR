@@ -1,0 +1,487 @@
+{
+  "job": "stake",
+  "started_utc": "2026-12-25T08:01:11.522911+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "missed_closes": [],
+    "markets_listed": 580,
+    "markets": 394,
+    "bet_window_days": 7,
+    "skipped_outside_window": 186,
+    "skipped_undated": 0,
+    "fixtures": 20,
+    "fair_fixtures": 41,
+    "score_matrices": 41,
+    "unpriced_fixtures": [],
+    "fixtures_without_score_matrix": [],
+    "implausible_model_fixtures": [],
+    "kickoff_disagreements": [],
+    "dropped_as_started": 0,
+    "planned": {
+      "A_divergence_kelly": 0,
+      "B_divergence_flat": 0,
+      "C_model_kelly": 10,
+      "D_parlay": 0,
+      "E_maker_flat": 12,
+      "F_maker_reprice": 12
+    },
+    "fill_adjustments": [],
+    "edge_distribution": {
+      "n": 160,
+      "max": -0.0028,
+      "median": -0.0212,
+      "min": -0.058,
+      "count_over": {
+        "0.005": 0,
+        "0.010": 0,
+        "0.015": 0,
+        "0.020": 0,
+        "0.030": 0,
+        "0.040": 0
+      },
+      "top": [
+        {
+          "home": "crystal palace",
+          "away": "arsenal",
+          "market": "1x2",
+          "selection": "home",
+          "line": null,
+          "ticker": "KXEPLGAME-26DEC27CRYARS-CRY",
+          "kickoff": "2026-12-27T19:00:00Z",
+          "ask": 0.12,
+          "bid": 0.11,
+          "fair": 0.1246,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0028
+        },
+        {
+          "home": "aston villa",
+          "away": "leeds",
+          "market": "1x2",
+          "selection": "away",
+          "line": null,
+          "ticker": "KXEPLGAME-26DEC26AVLLEE-LEE",
+          "kickoff": "2026-12-26T12:30:00Z",
+          "ask": 0.28,
+          "bid": 0.27,
+          "fair": 0.2901,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0041
+        },
+        {
+          "home": "aston villa",
+          "away": "leeds",
+          "market": "1x2",
+          "selection": "not_draw",
+          "line": null,
+          "ticker": "KXEPLGAME-26DEC26AVLLEE-TIE",
+          "kickoff": "2026-12-26T12:30:00Z",
+          "ask": 0.72,
+          "bid": 0.71,
+          "fair": 0.7291,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0051
+        },
+        {
+          "home": "hull",
+          "away": "leeds",
+          "market": "btts",
+          "selection": "no",
+          "line": null,
+          "ticker": "KXEPLBTTS-26DEC29HULLEE-BTTS",
+          "kickoff": "2026-12-29T19:30:00Z",
+          "ask": 0.52,
+          "bid": 0.51,
+          "fair": 0.5395,
+          "fair_source": "sharp_derived",
+          "book": "pinnacle",
+          "net_edge": -0.009
+        },
+        {
+          "home": "ipswich",
+          "away": "brentford",
+          "market": "1x2",
+          "selection": "home",
+          "line": null,
+          "ticker": "KXEPLGAME-26DEC26IPSBRE-IPS",
+          "kickoff": "2026-12-26T15:00:00Z",
+          "ask": 0.2,
+          "bid": 0.19,
+          "fair": 0.2021,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0091
+        }
+      ]
+    },
+    "odds_quota_remaining": 376,
+    "dry_run": false,
+    "bets": {
+      "A_divergence_kelly": [],
+      "B_divergence_flat": [],
+      "C_model_kelly": [
+        {
+          "label": "Hull vs Leeds \u2014 Moneyline: NOT Leeds Win",
+          "stake": 164.97,
+          "ask": 0.45,
+          "quoted_ask": 0.45,
+          "fill_contracts": 366.6,
+          "fair": 0.691628162459049,
+          "net_edge": 0.2242,
+          "fair_source": "model"
+        },
+        {
+          "label": "Crystal Palace vs Bournemouth \u2014 Moneyline: NOT Bournemouth Win",
+          "stake": 160.02,
+          "ask": 0.51,
+          "quoted_ask": 0.51,
+          "fill_contracts": 313.7647,
+          "fair": 0.6208306447038832,
+          "net_edge": 0.0933,
+          "fair_source": "model"
+        },
+        {
+          "label": "Manchester United vs Sunderland \u2014 Moneyline: NOT Manchester United Win",
+          "stake": 155.22,
+          "ask": 0.41,
+          "quoted_ask": 0.41,
+          "fill_contracts": 378.5854,
+          "fair": 0.5116378519049778,
+          "net_edge": 0.0846,
+          "fair_source": "model"
+        },
+        {
+          "label": "Fulham vs Arsenal \u2014 Under 2.5 Goals",
+          "stake": 150.56,
+          "ask": 0.47,
+          "quoted_ask": 0.47,
+          "fill_contracts": 320.3404,
+          "fair": 0.5664947661507859,
+          "net_edge": 0.079,
+          "fair_source": "model"
+        },
+        {
+          "label": "Everton vs Manchester City \u2014 Under 2.5 Goals",
+          "stake": 146.05,
+          "ask": 0.42,
+          "quoted_ask": 0.42,
+          "fill_contracts": 347.7381,
+          "fair": 0.5129228275597609,
+          "net_edge": 0.0758,
+          "fair_source": "model"
+        },
+        {
+          "label": "Aston Villa vs Liverpool \u2014 Under 2.5 Goals",
+          "stake": 125.85,
+          "ask": 0.34,
+          "quoted_ask": 0.34,
+          "fill_contracts": 370.1471,
+          "fair": 0.4261584804841503,
+          "net_edge": 0.0704,
+          "fair_source": "model"
+        },
+        {
+          "label": "Fulham vs Arsenal \u2014 Moneyline: NOT Arsenal Win",
+          "stake": 123.07,
+          "ask": 0.39,
+          "quoted_ask": 0.39,
+          "fill_contracts": 315.5641,
+          "fair": 0.4720305389975381,
+          "net_edge": 0.0653,
+          "fair_source": "model"
+        },
+        {
+          "label": "Aston Villa vs Liverpool \u2014 Both Teams To Score: NO",
+          "stake": 88.22,
+          "ask": 0.32,
+          "quoted_ask": 0.32,
+          "fill_contracts": 275.6875,
+          "fair": 0.38894289221439793,
+          "net_edge": 0.0536,
+          "fair_source": "model"
+        },
+        {
+          "label": "Everton vs Manchester City \u2014 Moneyline: NOT Manchester City Win",
+          "stake": 94.25,
+          "ask": 0.43,
+          "quoted_ask": 0.43,
+          "fill_contracts": 219.186,
+          "fair": 0.49620413934153185,
+          "net_edge": 0.049,
+          "fair_source": "model"
+        },
+        {
+          "label": "Manchester United vs Nottingham Forest \u2014 Under 2.5 Goals",
+          "stake": 74.62,
+          "ask": 0.41,
+          "quoted_ask": 0.41,
+          "fill_contracts": 182.0,
+          "fair": 0.4680447004670305,
+          "net_edge": 0.041,
+          "fair_source": "model"
+        }
+      ],
+      "D_parlay": [],
+      "E_maker_flat": [
+        {
+          "label": "Fulham vs Arsenal \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.44,
+          "quoted_bid": 0.47,
+          "quoted_ask": 0.49,
+          "fair": 0.4853729133754964,
+          "net_edge": 0.02997,
+          "order": true
+        },
+        {
+          "label": "Aston Villa vs Liverpool \u2014 Moneyline: NOT Aston Villa Win",
+          "stake": 100.0,
+          "limit": 0.61,
+          "quoted_bid": 0.64,
+          "quoted_ask": 0.66,
+          "fair": 0.6440470662787572,
+          "net_edge": 0.02985,
+          "order": true
+        },
+        {
+          "label": "Aston Villa vs Liverpool \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.64,
+          "quoted_bid": 0.68,
+          "quoted_ask": 0.69,
+          "fair": 0.6848261734223555,
+          "net_edge": 0.02973,
+          "order": true
+        },
+        {
+          "label": "Tottenham vs Brighton \u2014 Moneyline: Brighton Win",
+          "stake": 100.0,
+          "limit": 0.32,
+          "quoted_bid": 0.35,
+          "quoted_ask": 0.36,
+          "fair": 0.35361488947071057,
+          "net_edge": 0.02971,
+          "order": true
+        },
+        {
+          "label": "Fulham vs Arsenal \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.51,
+          "quoted_bid": 0.53,
+          "quoted_ask": 0.55,
+          "fair": 0.5440414507772021,
+          "net_edge": 0.02964,
+          "order": true
+        },
+        {
+          "label": "Ipswich vs Chelsea \u2014 Moneyline: NOT Ipswich Win",
+          "stake": 100.0,
+          "limit": 0.75,
+          "quoted_bid": 0.78,
+          "quoted_ask": 0.79,
+          "fair": 0.7826026725650124,
+          "net_edge": 0.0293,
+          "order": true
+        },
+        {
+          "label": "Crystal Palace vs Bournemouth \u2014 Moneyline: NOT Crystal Palace Win",
+          "stake": 100.0,
+          "limit": 0.71,
+          "quoted_bid": 0.73,
+          "quoted_ask": 0.75,
+          "fair": 0.7429428005400267,
+          "net_edge": 0.02924,
+          "order": true
+        },
+        {
+          "label": "Newcastle vs Nottingham Forest \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.23,
+          "quoted_bid": 0.26,
+          "quoted_ask": 0.27,
+          "fair": 0.2621772019807176,
+          "net_edge": 0.02908,
+          "order": true
+        },
+        {
+          "label": "Coventry vs Brentford \u2014 Moneyline: NOT Brentford Win",
+          "stake": 100.0,
+          "limit": 0.44,
+          "quoted_bid": 0.46,
+          "quoted_ask": 0.48,
+          "fair": 0.4733891676032045,
+          "net_edge": 0.02899,
+          "order": true
+        },
+        {
+          "label": "Manchester United vs Sunderland \u2014 Moneyline: NOT Manchester United Win",
+          "stake": 100.0,
+          "limit": 0.37,
+          "quoted_bid": 0.4,
+          "quoted_ask": 0.41,
+          "fair": 0.40299087259369215,
+          "net_edge": 0.02889,
+          "order": true
+        },
+        {
+          "label": "Fulham vs Arsenal \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.19,
+          "quoted_bid": 0.22,
+          "quoted_ask": 0.23,
+          "fair": 0.22136637877695997,
+          "net_edge": 0.02867,
+          "order": true
+        },
+        {
+          "label": "Everton vs Manchester City \u2014 Moneyline: Everton Win",
+          "stake": 100.0,
+          "limit": 0.17,
+          "quoted_bid": 0.19,
+          "quoted_ask": 0.2,
+          "fair": 0.20063940668612,
+          "net_edge": 0.02814,
+          "order": true
+        }
+      ],
+      "F_maker_reprice": [
+        {
+          "label": "Newcastle vs Manchester City \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.2,
+          "quoted_bid": 0.23,
+          "quoted_ask": 0.24,
+          "fair": 0.2327874310226493,
+          "net_edge": 0.02999,
+          "order": true
+        },
+        {
+          "label": "Fulham vs Arsenal \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.44,
+          "quoted_bid": 0.47,
+          "quoted_ask": 0.49,
+          "fair": 0.4853729133754964,
+          "net_edge": 0.02997,
+          "order": true
+        },
+        {
+          "label": "Aston Villa vs Liverpool \u2014 Moneyline: NOT Aston Villa Win",
+          "stake": 100.0,
+          "limit": 0.61,
+          "quoted_bid": 0.64,
+          "quoted_ask": 0.66,
+          "fair": 0.6440470662787572,
+          "net_edge": 0.02985,
+          "order": true
+        },
+        {
+          "label": "Aston Villa vs Leeds \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.48,
+          "quoted_bid": 0.51,
+          "quoted_ask": 0.52,
+          "fair": 0.5141388174807198,
+          "net_edge": 0.02974,
+          "order": true
+        },
+        {
+          "label": "Aston Villa vs Liverpool \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.64,
+          "quoted_bid": 0.68,
+          "quoted_ask": 0.69,
+          "fair": 0.6848261734223555,
+          "net_edge": 0.02973,
+          "order": true
+        },
+        {
+          "label": "Tottenham vs Brighton \u2014 Moneyline: Brighton Win",
+          "stake": 100.0,
+          "limit": 0.32,
+          "quoted_bid": 0.35,
+          "quoted_ask": 0.36,
+          "fair": 0.35361488947071057,
+          "net_edge": 0.02971,
+          "order": true
+        },
+        {
+          "label": "Everton vs Sunderland \u2014 Moneyline: NOT Draw",
+          "stake": 100.0,
+          "limit": 0.69,
+          "quoted_bid": 0.71,
+          "quoted_ask": 0.72,
+          "fair": 0.723484176539066,
+          "net_edge": 0.02968,
+          "order": true
+        },
+        {
+          "label": "Fulham vs Arsenal \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.51,
+          "quoted_bid": 0.53,
+          "quoted_ask": 0.55,
+          "fair": 0.5440414507772021,
+          "net_edge": 0.02964,
+          "order": true
+        },
+        {
+          "label": "Coventry vs Chelsea \u2014 Moneyline: NOT Draw",
+          "stake": 100.0,
+          "limit": 0.75,
+          "quoted_bid": 0.78,
+          "quoted_ask": 0.79,
+          "fair": 0.782923715029683,
+          "net_edge": 0.02962,
+          "order": true
+        },
+        {
+          "label": "Ipswich vs Brentford \u2014 Moneyline: Ipswich Win",
+          "stake": 100.0,
+          "limit": 0.17,
+          "quoted_bid": 0.19,
+          "quoted_ask": 0.2,
+          "fair": 0.20211996650717176,
+          "net_edge": 0.02962,
+          "order": true
+        },
+        {
+          "label": "Manchester United vs Nottingham Forest \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.58,
+          "quoted_bid": 0.62,
+          "quoted_ask": 0.64,
+          "fair": 0.6248381405802207,
+          "net_edge": 0.02954,
+          "order": true
+        },
+        {
+          "label": "Manchester United vs Nottingham Forest \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.22,
+          "quoted_bid": 0.25,
+          "quoted_ask": 0.26,
+          "fair": 0.25246823756365944,
+          "net_edge": 0.02937,
+          "order": true
+        }
+      ]
+    },
+    "shadow": {
+      "observations": 194,
+      "lines": 234
+    },
+    "placed": {
+      "A_divergence_kelly": 0,
+      "B_divergence_flat": 0,
+      "C_model_kelly": 10,
+      "D_parlay": 0,
+      "E_maker_flat": 12,
+      "F_maker_reprice": 12
+    }
+  }
+}
