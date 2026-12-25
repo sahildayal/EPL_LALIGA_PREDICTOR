@@ -1,0 +1,119 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-25T22:43:01.026659+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 594,
+    "stamped": 63,
+    "closing_only": false,
+    "shadow": {
+      "closes": 0
+    },
+    "arm_f_orders": {
+      "kept": 9,
+      "repriced": 3,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 0,
+      "errors": []
+    },
+    "edge_distribution": {
+      "n": 232,
+      "max": 0.0148,
+      "median": -0.0212,
+      "min": -0.0642,
+      "count_over": {
+        "0.005": 2,
+        "0.010": 1,
+        "0.015": 0,
+        "0.020": 0,
+        "0.030": 0,
+        "0.040": 0
+      },
+      "top": [
+        {
+          "home": "espanyol",
+          "away": "barcelona",
+          "market": "1x2",
+          "selection": "not_away",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN02ESPBAR-BAR",
+          "kickoff": "2027-01-02T20:00:00Z",
+          "ask": 0.17,
+          "bid": 0.16,
+          "fair": 0.1947,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": 0.0148,
+          "depth": {
+            "best_ask": 0.17,
+            "contracts_at_best": 6302.42,
+            "fill_100": 0.17
+          }
+        },
+        {
+          "home": "espanyol",
+          "away": "barcelona",
+          "market": "1x2",
+          "selection": "draw",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN02ESPBAR-TIE",
+          "kickoff": "2027-01-02T20:00:00Z",
+          "ask": 0.11,
+          "bid": 0.1,
+          "fair": 0.1247,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": 0.0078
+        },
+        {
+          "home": "real madrid",
+          "away": "getafe",
+          "market": "1x2",
+          "selection": "not_away",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN03RMAGET-GET",
+          "kickoff": "2027-01-03T15:15:00Z",
+          "ask": 0.96,
+          "bid": 0.95,
+          "fair": 0.9664,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": 0.0037
+        },
+        {
+          "home": "everton",
+          "away": "sunderland",
+          "market": "btts",
+          "selection": "no",
+          "line": null,
+          "ticker": "KXEPLBTTS-26DEC26EVESUN-BTTS",
+          "kickoff": "2026-12-26T15:00:00Z",
+          "ask": 0.51,
+          "bid": 0.5,
+          "fair": 0.5357,
+          "fair_source": "sharp_derived",
+          "book": "pinnacle",
+          "net_edge": -0.0028
+        },
+        {
+          "home": "real madrid",
+          "away": "getafe",
+          "market": "1x2",
+          "selection": "not_draw",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN03RMAGET-TIE",
+          "kickoff": "2027-01-03T15:15:00Z",
+          "ask": 0.93,
+          "bid": 0.92,
+          "fair": 0.9308,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0038
+        }
+      ]
+    },
+    "odds_quota_remaining": 372
+  }
+}
