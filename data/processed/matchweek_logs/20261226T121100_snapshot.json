@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-26T12:11:00.536701+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 612,
+    "stamped": 63,
+    "closing_only": true,
+    "shadow": {
+      "closes": 100,
+      "near": 10,
+      "near_lines": 10
+    },
+    "near_kickoff": {
+      "markets": 20,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 10,
+        "max": -0.0153,
+        "median": -0.0204,
+        "min": -0.0488,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "aston villa",
+            "away": "leeds",
+            "market": "1x2",
+            "selection": "away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26AVLLEE-LEE",
+            "kickoff": "2026-12-26T12:30:00Z",
+            "ask": 0.28,
+            "bid": 0.27,
+            "fair": 0.2789,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0153
+          },
+          {
+            "home": "aston villa",
+            "away": "leeds",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-26DEC26AVLLEE-BTTS",
+            "kickoff": "2026-12-26T12:30:00Z",
+            "ask": 0.41,
+            "bid": 0.4,
+            "fair": 0.421,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": -0.017
+          },
+          {
+            "home": "aston villa",
+            "away": "leeds",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26AVLLEE-TIE",
+            "kickoff": "2026-12-26T12:30:00Z",
+            "ask": 0.73,
+            "bid": 0.72,
+            "fair": 0.7259,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0179
+          },
+          {
+            "home": "aston villa",
+            "away": "leeds",
+            "market": "totals",
+            "selection": "over",
+            "line": 2.5,
+            "ticker": "KXEPLTOTAL-26DEC26AVLLEE-3",
+            "kickoff": "2026-12-26T12:30:00Z",
+            "ask": 0.54,
+            "bid": 0.53,
+            "fair": 0.5383,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0191
+          },
+          {
+            "home": "aston villa",
+            "away": "leeds",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26AVLLEE-TIE",
+            "kickoff": "2026-12-26T12:30:00Z",
+            "ask": 0.28,
+            "bid": 0.27,
+            "fair": 0.2741,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0201
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 370,
+    "arm_f_orders": {
+      "kept": 8,
+      "repriced": 4,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 0,
+      "errors": []
+    }
+  }
+}
