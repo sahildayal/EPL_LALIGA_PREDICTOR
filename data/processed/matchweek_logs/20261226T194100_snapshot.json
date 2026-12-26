@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-26T19:41:00.518179+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 622,
+    "stamped": 41,
+    "closing_only": true,
+    "shadow": {
+      "closes": 18,
+      "near": 6,
+      "near_lines": 12
+    },
+    "near_kickoff": {
+      "markets": 18,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 6,
+        "max": -0.0123,
+        "median": -0.0202,
+        "min": -0.0327,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "newcastle",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26NEWMCI-MCI",
+            "kickoff": "2026-12-26T20:00:00Z",
+            "ask": 0.5,
+            "bid": 0.49,
+            "fair": 0.5052,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0123
+          },
+          {
+            "home": "newcastle",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26NEWMCI-TIE",
+            "kickoff": "2026-12-26T20:00:00Z",
+            "ask": 0.75,
+            "bid": 0.74,
+            "fair": 0.7481,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0151
+          },
+          {
+            "home": "newcastle",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "not_home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26NEWMCI-NEW",
+            "kickoff": "2026-12-26T20:00:00Z",
+            "ask": 0.75,
+            "bid": 0.74,
+            "fair": 0.7467,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0165
+          },
+          {
+            "home": "newcastle",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26NEWMCI-NEW",
+            "kickoff": "2026-12-26T20:00:00Z",
+            "ask": 0.26,
+            "bid": 0.25,
+            "fair": 0.2533,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0202
+          },
+          {
+            "home": "newcastle",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26NEWMCI-TIE",
+            "kickoff": "2026-12-26T20:00:00Z",
+            "ask": 0.26,
+            "bid": 0.25,
+            "fair": 0.2519,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0216
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 356,
+    "arm_f_orders": {
+      "kept": 6,
+      "repriced": 2,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 1,
+      "errors": []
+    }
+  }
+}
