@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-26T14:41:00.880053+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 618,
+    "stamped": 59,
+    "closing_only": true,
+    "shadow": {
+      "closes": 100,
+      "near": 34,
+      "near_lines": 46
+    },
+    "near_kickoff": {
+      "markets": 80,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 34,
+        "max": -0.0009,
+        "median": -0.022,
+        "min": -0.0561,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "fulham",
+            "away": "brighton",
+            "market": "1x2",
+            "selection": "not_home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26FULBRI-FUL",
+            "kickoff": "2026-12-26T15:00:00Z",
+            "ask": 0.8,
+            "bid": 0.79,
+            "fair": 0.8103,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0009
+          },
+          {
+            "home": "fulham",
+            "away": "brighton",
+            "market": "1x2",
+            "selection": "away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26FULBRI-BRI",
+            "kickoff": "2026-12-26T15:00:00Z",
+            "ask": 0.56,
+            "bid": 0.55,
+            "fair": 0.5689,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0084
+          },
+          {
+            "home": "everton",
+            "away": "sunderland",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-26DEC26EVESUN-BTTS",
+            "kickoff": "2026-12-26T15:00:00Z",
+            "ask": 0.51,
+            "bid": 0.5,
+            "fair": 0.5276,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": -0.0109
+          },
+          {
+            "home": "fulham",
+            "away": "brighton",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26FULBRI-TIE",
+            "kickoff": "2026-12-26T15:00:00Z",
+            "ask": 0.24,
+            "bid": 0.23,
+            "fair": 0.2414,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0114
+          },
+          {
+            "home": "ipswich",
+            "away": "brentford",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26IPSBRE-TIE",
+            "kickoff": "2026-12-26T15:00:00Z",
+            "ask": 0.23,
+            "bid": 0.22,
+            "fair": 0.2302,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0122
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 368,
+    "arm_f_orders": {
+      "kept": 10,
+      "repriced": 1,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 0,
+      "errors": []
+    }
+  }
+}
