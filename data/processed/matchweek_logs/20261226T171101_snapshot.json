@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-26T17:11:01.056582+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 616,
+    "stamped": 45,
+    "closing_only": true,
+    "shadow": {
+      "closes": 38,
+      "near": 8,
+      "near_lines": 12
+    },
+    "near_kickoff": {
+      "markets": 20,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 8,
+        "max": -0.0015,
+        "median": -0.0186,
+        "min": -0.0475,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "hull",
+            "away": "liverpool",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26HULLFC-LFC",
+            "kickoff": "2026-12-26T17:30:00Z",
+            "ask": 0.4,
+            "bid": 0.39,
+            "fair": 0.4153,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0015
+          },
+          {
+            "home": "hull",
+            "away": "liverpool",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26HULLFC-TIE",
+            "kickoff": "2026-12-26T17:30:00Z",
+            "ask": 0.22,
+            "bid": 0.21,
+            "fair": 0.2271,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.005
+          },
+          {
+            "home": "hull",
+            "away": "liverpool",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26HULLFC-HUL",
+            "kickoff": "2026-12-26T17:30:00Z",
+            "ask": 0.19,
+            "bid": 0.18,
+            "fair": 0.1882,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0126
+          },
+          {
+            "home": "hull",
+            "away": "liverpool",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-26DEC26HULLFC-BTTS",
+            "kickoff": "2026-12-26T17:30:00Z",
+            "ask": 0.38,
+            "bid": 0.37,
+            "fair": 0.3901,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": -0.0174
+          },
+          {
+            "home": "hull",
+            "away": "liverpool",
+            "market": "1x2",
+            "selection": "not_home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC26HULLFC-HUL",
+            "kickoff": "2026-12-26T17:30:00Z",
+            "ask": 0.82,
+            "bid": 0.81,
+            "fair": 0.8118,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0186
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 362,
+    "arm_f_orders": {
+      "kept": 8,
+      "repriced": 0,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 1,
+      "errors": []
+    }
+  }
+}
