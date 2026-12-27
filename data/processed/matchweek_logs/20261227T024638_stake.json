@@ -1,0 +1,558 @@
+{
+  "job": "stake",
+  "started_utc": "2026-12-27T02:46:38.573832+00:00",
+  "ok": true,
+  "errors": [
+    "7 Kalshi fixture(s) had no sharp price and were NOT bet: [['arsenal', 'ipswich'], ['bournemouth', 'aston villa'], ['brentford', 'crystal palace'], ['brighton', 'manchester united'], ['leeds', 'everton'], ['liverpool', 'coventry'], ['nottingham forest', 'fulham']]. Usually a team-name mapping gap in canonical_teams, or an odds feed missing the fixture."
+  ],
+  "details": {
+    "missed_closes": [],
+    "arm_f_orders": {
+      "kept": 4,
+      "repriced": 3,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 1,
+      "errors": []
+    },
+    "markets_listed": 648,
+    "markets": 486,
+    "bet_window_days": 7,
+    "skipped_outside_window": 162,
+    "skipped_undated": 0,
+    "fixtures": 25,
+    "fair_fixtures": 34,
+    "score_matrices": 34,
+    "unpriced_fixtures": [
+      [
+        "arsenal",
+        "ipswich"
+      ],
+      [
+        "bournemouth",
+        "aston villa"
+      ],
+      [
+        "brentford",
+        "crystal palace"
+      ],
+      [
+        "brighton",
+        "manchester united"
+      ],
+      [
+        "leeds",
+        "everton"
+      ],
+      [
+        "liverpool",
+        "coventry"
+      ],
+      [
+        "nottingham forest",
+        "fulham"
+      ]
+    ],
+    "fixtures_without_score_matrix": [],
+    "implausible_model_fixtures": [],
+    "kickoff_disagreements": [],
+    "dropped_as_started": 0,
+    "planned": {
+      "A_divergence_kelly": 1,
+      "B_divergence_flat": 1,
+      "C_model_kelly": 8,
+      "D_parlay": 0,
+      "E_maker_flat": 12,
+      "F_maker_reprice": 12
+    },
+    "fill_adjustments": [
+      {
+        "arm": "A_divergence_kelly",
+        "bet": "Sunderland vs Hull \u2014 Over 2.5 Goals",
+        "action": "repriced",
+        "quoted": 0.44,
+        "fill": 0.441119,
+        "contracts": 569.7556
+      },
+      {
+        "arm": "C_model_kelly",
+        "bet": "Espanyol vs Barcelona \u2014 Under 2.5 Goals",
+        "action": "repriced",
+        "quoted": 0.26,
+        "fill": 0.302072,
+        "contracts": 406.1613
+      },
+      {
+        "arm": "C_model_kelly",
+        "bet": "Sunderland vs Hull \u2014 Moneyline: NOT Sunderland Win",
+        "action": "repriced",
+        "quoted": 0.55,
+        "fill": 0.563513,
+        "contracts": 211.193
+      }
+    ],
+    "edge_distribution": {
+      "n": 144,
+      "max": 0.0528,
+      "median": -0.0218,
+      "min": -0.1171,
+      "count_over": {
+        "0.005": 3,
+        "0.010": 1,
+        "0.015": 1,
+        "0.020": 1,
+        "0.030": 1,
+        "0.040": 1
+      },
+      "top": [
+        {
+          "home": "sunderland",
+          "away": "hull",
+          "market": "totals",
+          "selection": "over",
+          "line": 2.5,
+          "ticker": "KXEPLTOTAL-27JAN02SUNHUL-3",
+          "kickoff": "2027-01-02T15:00:00Z",
+          "ask": 0.44,
+          "bid": 0.41,
+          "fair": 0.5101,
+          "fair_source": "sharp_consensus",
+          "book": "smarkets",
+          "net_edge": 0.0528,
+          "depth": {
+            "best_ask": 0.44,
+            "contracts_at_best": 506.0,
+            "fill_100": 0.44
+          }
+        },
+        {
+          "home": "espanyol",
+          "away": "barcelona",
+          "market": "1x2",
+          "selection": "not_away",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN02ESPBAR-BAR",
+          "kickoff": "2027-01-02T20:00:00Z",
+          "ask": 0.17,
+          "bid": 0.16,
+          "fair": 0.1885,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": 0.0086
+        },
+        {
+          "home": "espanyol",
+          "away": "barcelona",
+          "market": "1x2",
+          "selection": "draw",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN02ESPBAR-TIE",
+          "kickoff": "2027-01-02T20:00:00Z",
+          "ask": 0.11,
+          "bid": 0.1,
+          "fair": 0.1221,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": 0.0052
+        },
+        {
+          "home": "fulham",
+          "away": "arsenal",
+          "market": "1x2",
+          "selection": "home",
+          "line": null,
+          "ticker": "KXEPLGAME-26DEC30FULARS-FUL",
+          "kickoff": "2026-12-30T19:30:00Z",
+          "ask": 0.14,
+          "bid": 0.13,
+          "fair": 0.1432,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0053
+        },
+        {
+          "home": "aston villa",
+          "away": "liverpool",
+          "market": "1x2",
+          "selection": "not_home",
+          "line": null,
+          "ticker": "KXEPLGAME-26DEC30AVLLFC-AVL",
+          "kickoff": "2026-12-30T20:15:00Z",
+          "ask": 0.63,
+          "bid": 0.62,
+          "fair": 0.6405,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0059
+        }
+      ]
+    },
+    "odds_quota_remaining": 352,
+    "dry_run": false,
+    "bets": {
+      "A_divergence_kelly": [
+        {
+          "label": "Sunderland vs Hull \u2014 Over 2.5 Goals",
+          "stake": 251.33,
+          "ask": 0.441119,
+          "quoted_ask": 0.44,
+          "fill_contracts": 569.7556,
+          "fair": 0.5101214574898786,
+          "net_edge": 0.0517,
+          "fair_source": "sharp_consensus"
+        }
+      ],
+      "B_divergence_flat": [
+        {
+          "label": "Sunderland vs Hull \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "ask": 0.44,
+          "quoted_ask": 0.44,
+          "fill_contracts": 227.2727,
+          "fair": 0.5101214574898786,
+          "net_edge": 0.0528,
+          "fair_source": "sharp_consensus"
+        }
+      ],
+      "C_model_kelly": [
+        {
+          "label": "Espanyol vs Barcelona \u2014 Moneyline: NOT Barcelona Win",
+          "stake": 126.48,
+          "ask": 0.17,
+          "quoted_ask": 0.17,
+          "fill_contracts": 744.0,
+          "fair": 0.38052257253241684,
+          "net_edge": 0.2006,
+          "fair_source": "model"
+        },
+        {
+          "label": "Espanyol vs Barcelona \u2014 Under 2.5 Goals",
+          "stake": 122.69,
+          "ask": 0.302072,
+          "quoted_ask": 0.26,
+          "fill_contracts": 406.1613,
+          "fair": 0.39896279103620824,
+          "net_edge": 0.0821,
+          "fair_source": "model"
+        },
+        {
+          "label": "Sunderland vs Hull \u2014 Moneyline: NOT Sunderland Win",
+          "stake": 119.01,
+          "ask": 0.563513,
+          "quoted_ask": 0.55,
+          "fill_contracts": 211.193,
+          "fair": 0.6723238011490452,
+          "net_edge": 0.0915,
+          "fair_source": "model"
+        },
+        {
+          "label": "Rayo Vallecano vs Atletico Madrid \u2014 Moneyline: NOT Atletico Madrid Win",
+          "stake": 110.27,
+          "ask": 0.44,
+          "quoted_ask": 0.44,
+          "fill_contracts": 250.6136,
+          "fair": 0.5214911550814559,
+          "net_edge": 0.0642,
+          "fair_source": "model"
+        },
+        {
+          "label": "Manchester United vs Sunderland \u2014 Under 2.5 Goals",
+          "stake": 96.34,
+          "ask": 0.43,
+          "quoted_ask": 0.43,
+          "fill_contracts": 224.0465,
+          "fair": 0.5059645702346696,
+          "net_edge": 0.0588,
+          "fair_source": "model"
+        },
+        {
+          "label": "Real Sociedad vs Osasuna \u2014 Moneyline: NOT Real Sociedad Win",
+          "stake": 92.14,
+          "ask": 0.42,
+          "quoted_ask": 0.42,
+          "fill_contracts": 219.381,
+          "fair": 0.49580683958914995,
+          "net_edge": 0.0587,
+          "fair_source": "model"
+        },
+        {
+          "label": "Hull vs Leeds \u2014 Under 2.5 Goals",
+          "stake": 89.63,
+          "ask": 0.54,
+          "quoted_ask": 0.54,
+          "fill_contracts": 165.9815,
+          "fair": 0.6038667339370921,
+          "net_edge": 0.0465,
+          "fair_source": "model"
+        },
+        {
+          "label": "Leeds vs Everton \u2014 Moneyline: NOT Leeds Win",
+          "stake": 75.74,
+          "ask": 0.5,
+          "quoted_ask": 0.5,
+          "fill_contracts": 151.48,
+          "fair": 0.5612874250910447,
+          "net_edge": 0.0438,
+          "fair_source": "model"
+        }
+      ],
+      "D_parlay": [],
+      "E_maker_flat": [
+        {
+          "label": "Sunderland vs Hull \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.42,
+          "quoted_bid": 0.41,
+          "quoted_ask": 0.44,
+          "fair": 0.5101214574898786,
+          "net_edge": 0.08582,
+          "order": true
+        },
+        {
+          "label": "Manchester United vs Sunderland \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.4,
+          "quoted_bid": 0.43,
+          "quoted_ask": 0.44,
+          "fair": 0.445130612119383,
+          "net_edge": 0.02993,
+          "order": true
+        },
+        {
+          "label": "Levante vs Valencia \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.41,
+          "quoted_bid": 0.44,
+          "quoted_ask": 0.46,
+          "fair": 0.4550637247742454,
+          "net_edge": 0.02976,
+          "order": true
+        },
+        {
+          "label": "Sunderland vs Hull \u2014 Moneyline: Sunderland Win",
+          "stake": 100.0,
+          "limit": 0.44,
+          "quoted_bid": 0.45,
+          "quoted_ask": 0.48,
+          "fair": 0.4733534124241923,
+          "net_edge": 0.02895,
+          "order": true
+        },
+        {
+          "label": "Real Sociedad vs Osasuna \u2014 Moneyline: Real Sociedad Win",
+          "stake": 100.0,
+          "limit": 0.55,
+          "quoted_bid": 0.58,
+          "quoted_ask": 0.6,
+          "fair": 0.5831078025694776,
+          "net_edge": 0.02871,
+          "order": true
+        },
+        {
+          "label": "Levante vs Valencia \u2014 Under 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.48,
+          "quoted_bid": 0.5,
+          "quoted_ask": 0.52,
+          "fair": 0.5129533678756476,
+          "net_edge": 0.02855,
+          "order": true
+        },
+        {
+          "label": "Rayo Vallecano vs Atletico Madrid \u2014 Moneyline: Rayo Vallecano Win",
+          "stake": 100.0,
+          "limit": 0.17,
+          "quoted_bid": 0.19,
+          "quoted_ask": 0.21,
+          "fair": 0.20101059284561848,
+          "net_edge": 0.02851,
+          "order": true
+        },
+        {
+          "label": "Espanyol vs Barcelona \u2014 Moneyline: Barcelona Win",
+          "stake": 100.0,
+          "limit": 0.78,
+          "quoted_bid": 0.83,
+          "quoted_ask": 0.84,
+          "fair": 0.8115007012248946,
+          "net_edge": 0.0284,
+          "order": true
+        },
+        {
+          "label": "Hull vs Leeds \u2014 Moneyline: NOT Leeds Win",
+          "stake": 100.0,
+          "limit": 0.44,
+          "quoted_bid": 0.47,
+          "quoted_ask": 0.48,
+          "fair": 0.4723885151682291,
+          "net_edge": 0.02799,
+          "order": true
+        },
+        {
+          "label": "Rayo Vallecano vs Atletico Madrid \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.51,
+          "quoted_bid": 0.54,
+          "quoted_ask": 0.56,
+          "fair": 0.5531339690170395,
+          "net_edge": 0.02773,
+          "order": true
+        },
+        {
+          "label": "Real Sociedad vs Osasuna \u2014 Both Teams To Score: YES",
+          "stake": 100.0,
+          "limit": 0.53,
+          "quoted_bid": 0.57,
+          "quoted_ask": 0.58,
+          "fair": 0.5726497772196351,
+          "net_edge": 0.02725,
+          "order": true
+        },
+        {
+          "label": "Levante vs Valencia \u2014 Moneyline: NOT Valencia Win",
+          "stake": 100.0,
+          "limit": 0.63,
+          "quoted_bid": 0.65,
+          "quoted_ask": 0.67,
+          "fair": 0.6612050918969504,
+          "net_edge": 0.02711,
+          "order": true
+        }
+      ],
+      "F_maker_reprice": [
+        {
+          "label": "Sunderland vs Hull \u2014 Over 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.42,
+          "quoted_bid": 0.41,
+          "quoted_ask": 0.44,
+          "fair": 0.5101214574898786,
+          "net_edge": 0.08582,
+          "order": true
+        },
+        {
+          "label": "Manchester United vs Sunderland \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.4,
+          "quoted_bid": 0.43,
+          "quoted_ask": 0.44,
+          "fair": 0.445130612119383,
+          "net_edge": 0.02993,
+          "order": true
+        },
+        {
+          "label": "Levante vs Valencia \u2014 Both Teams To Score: NO",
+          "stake": 100.0,
+          "limit": 0.41,
+          "quoted_bid": 0.44,
+          "quoted_ask": 0.46,
+          "fair": 0.4550637247742454,
+          "net_edge": 0.02976,
+          "order": true
+        },
+        {
+          "label": "Fulham vs Arsenal \u2014 Moneyline: NOT Draw",
+          "stake": 100.0,
+          "limit": 0.76,
+          "quoted_bid": 0.79,
+          "quoted_ask": 0.8,
+          "fair": 0.7927394375415678,
+          "net_edge": 0.02954,
+          "order": true
+        },
+        {
+          "label": "Crystal Palace vs Bournemouth \u2014 Moneyline: NOT Crystal Palace Win",
+          "stake": 100.0,
+          "limit": 0.71,
+          "quoted_bid": 0.73,
+          "quoted_ask": 0.75,
+          "fair": 0.7430584132507347,
+          "net_edge": 0.02936,
+          "order": true
+        },
+        {
+          "label": "Manchester United vs Sunderland \u2014 Moneyline: NOT Draw",
+          "stake": 100.0,
+          "limit": 0.75,
+          "quoted_bid": 0.77,
+          "quoted_ask": 0.78,
+          "fair": 0.782512356660334,
+          "net_edge": 0.02921,
+          "order": true
+        },
+        {
+          "label": "Newcastle vs Nottingham Forest \u2014 Moneyline: Draw",
+          "stake": 100.0,
+          "limit": 0.23,
+          "quoted_bid": 0.26,
+          "quoted_ask": 0.27,
+          "fair": 0.2621772019807176,
+          "net_edge": 0.02908,
+          "order": true
+        },
+        {
+          "label": "Sunderland vs Hull \u2014 Moneyline: Sunderland Win",
+          "stake": 100.0,
+          "limit": 0.44,
+          "quoted_bid": 0.45,
+          "quoted_ask": 0.48,
+          "fair": 0.4733534124241923,
+          "net_edge": 0.02895,
+          "order": true
+        },
+        {
+          "label": "Real Sociedad vs Osasuna \u2014 Moneyline: Real Sociedad Win",
+          "stake": 100.0,
+          "limit": 0.55,
+          "quoted_bid": 0.58,
+          "quoted_ask": 0.6,
+          "fair": 0.5831078025694776,
+          "net_edge": 0.02871,
+          "order": true
+        },
+        {
+          "label": "Levante vs Valencia \u2014 Under 2.5 Goals",
+          "stake": 100.0,
+          "limit": 0.48,
+          "quoted_bid": 0.5,
+          "quoted_ask": 0.52,
+          "fair": 0.5129533678756476,
+          "net_edge": 0.02855,
+          "order": true
+        },
+        {
+          "label": "Rayo Vallecano vs Atletico Madrid \u2014 Moneyline: Rayo Vallecano Win",
+          "stake": 100.0,
+          "limit": 0.17,
+          "quoted_bid": 0.19,
+          "quoted_ask": 0.21,
+          "fair": 0.20101059284561848,
+          "net_edge": 0.02851,
+          "order": true
+        },
+        {
+          "label": "Espanyol vs Barcelona \u2014 Moneyline: Barcelona Win",
+          "stake": 100.0,
+          "limit": 0.78,
+          "quoted_bid": 0.83,
+          "quoted_ask": 0.84,
+          "fair": 0.8115007012248946,
+          "net_edge": 0.0284,
+          "order": true
+        }
+      ]
+    },
+    "shadow": {
+      "observations": 236,
+      "lines": 210
+    },
+    "placed": {
+      "A_divergence_kelly": 1,
+      "B_divergence_flat": 1,
+      "C_model_kelly": 8,
+      "D_parlay": 0,
+      "E_maker_flat": 12,
+      "F_maker_reprice": 12
+    }
+  }
+}
