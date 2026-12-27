@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-27T18:53:18.411170+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 692,
+    "stamped": 64,
+    "closing_only": true,
+    "shadow": {
+      "closes": 20,
+      "near": 8,
+      "near_lines": 12
+    },
+    "near_kickoff": {
+      "markets": 20,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 8,
+        "max": -0.008,
+        "median": -0.0159,
+        "min": -0.057,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "crystal palace",
+            "away": "arsenal",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC27CRYARS-ARS",
+            "kickoff": "2026-12-27T19:00:00Z",
+            "ask": 0.31,
+            "bid": 0.3,
+            "fair": 0.317,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.008
+          },
+          {
+            "home": "crystal palace",
+            "away": "arsenal",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC27CRYARS-CRY",
+            "kickoff": "2026-12-27T19:00:00Z",
+            "ask": 0.12,
+            "bid": 0.11,
+            "fair": 0.119,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0084
+          },
+          {
+            "home": "crystal palace",
+            "away": "arsenal",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-26DEC27CRYARS-BTTS",
+            "kickoff": "2026-12-27T19:00:00Z",
+            "ask": 0.47,
+            "bid": 0.46,
+            "fair": 0.4886,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": -0.0099
+          },
+          {
+            "home": "crystal palace",
+            "away": "arsenal",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC27CRYARS-TIE",
+            "kickoff": "2026-12-27T19:00:00Z",
+            "ask": 0.2,
+            "bid": 0.19,
+            "fair": 0.198,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0132
+          },
+          {
+            "home": "crystal palace",
+            "away": "arsenal",
+            "market": "1x2",
+            "selection": "not_home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC27CRYARS-CRY",
+            "kickoff": "2026-12-27T19:00:00Z",
+            "ask": 0.89,
+            "bid": 0.88,
+            "fair": 0.881,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0159
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 336,
+    "arm_f_orders": {
+      "kept": 10,
+      "repriced": 0,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 7,
+      "errors": []
+    }
+  }
+}
