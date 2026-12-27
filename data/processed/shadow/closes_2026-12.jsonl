@@ -3160,3 +3160,23 @@
 {"ts":"2026-12-27T16:10:58.634496+00:00","key":["crystal palace","arsenal","btts","no",null],"ask":0.48,"bid":0.47}
 {"ts":"2026-12-27T16:10:58.634496+00:00","key":["manchester united","nottingham forest","btts","yes",null],"ask":0.64,"bid":0.63}
 {"ts":"2026-12-27T16:10:58.634496+00:00","key":["manchester united","nottingham forest","btts","no",null],"ask":0.37,"bid":0.36}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","1x2","draw",null],"ask":0.19,"bid":0.18}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","1x2","not_draw",null],"ask":0.82,"bid":0.81}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","1x2","home",null],"ask":0.11,"bid":0.1}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","1x2","not_home",null],"ask":0.9,"bid":0.89}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","1x2","away",null],"ask":0.72,"bid":0.71}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","1x2","not_away",null],"ask":0.29,"bid":0.28}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","over",5.5],"ask":0.1,"bid":0.09}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","under",5.5],"ask":0.91,"bid":0.9}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","over",4.5],"ask":0.21,"bid":0.2}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","under",4.5],"ask":0.8,"bid":0.79}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","over",3.5],"ask":0.38,"bid":0.37}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","under",3.5],"ask":0.63,"bid":0.62}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","over",2.5],"ask":0.61,"bid":0.6}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","under",2.5],"ask":0.4,"bid":0.39}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","over",1.5],"ask":0.83,"bid":0.82}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","under",1.5],"ask":0.18,"bid":0.17}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","over",0.5],"ask":0.96,"bid":0.95}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","totals","under",0.5],"ask":0.05,"bid":0.04}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","btts","yes",null],"ask":0.53,"bid":0.52}
+{"ts":"2026-12-27T17:12:16.507495+00:00","key":["crystal palace","arsenal","btts","no",null],"ask":0.48,"bid":0.47}
