@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-27T13:41:00.630867+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 662,
+    "stamped": 72,
+    "closing_only": true,
+    "shadow": {
+      "closes": 40,
+      "near": 8,
+      "near_lines": 12
+    },
+    "near_kickoff": {
+      "markets": 20,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 8,
+        "max": -0.0074,
+        "median": -0.0195,
+        "min": -0.0493,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "coventry",
+            "away": "chelsea",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC27COVCFC-COV",
+            "kickoff": "2026-12-27T14:00:00Z",
+            "ask": 0.17,
+            "bid": 0.16,
+            "fair": 0.1725,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0074
+          },
+          {
+            "home": "coventry",
+            "away": "chelsea",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC27COVCFC-CFC",
+            "kickoff": "2026-12-27T14:00:00Z",
+            "ask": 0.39,
+            "bid": 0.38,
+            "fair": 0.3954,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0113
+          },
+          {
+            "home": "coventry",
+            "away": "chelsea",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC27COVCFC-TIE",
+            "kickoff": "2026-12-27T14:00:00Z",
+            "ask": 0.78,
+            "bid": 0.77,
+            "fair": 0.7771,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.015
+          },
+          {
+            "home": "coventry",
+            "away": "chelsea",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-26DEC27COVCFC-BTTS",
+            "kickoff": "2026-12-27T14:00:00Z",
+            "ask": 0.43,
+            "bid": 0.42,
+            "fair": 0.4412,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": -0.017
+          },
+          {
+            "home": "coventry",
+            "away": "chelsea",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC27COVCFC-TIE",
+            "kickoff": "2026-12-27T14:00:00Z",
+            "ask": 0.23,
+            "bid": 0.22,
+            "fair": 0.2229,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0195
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 350,
+    "arm_f_orders": {
+      "kept": 11,
+      "repriced": 2,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 7,
+      "errors": []
+    }
+  }
+}
