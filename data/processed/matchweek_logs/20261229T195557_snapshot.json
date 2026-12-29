@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-29T19:55:57.320007+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 708,
+    "stamped": 86,
+    "closing_only": true,
+    "shadow": {
+      "closes": 18,
+      "near": 6,
+      "near_lines": 12
+    },
+    "near_kickoff": {
+      "markets": 18,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 6,
+        "max": -0.0102,
+        "median": -0.0183,
+        "min": -0.0278,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "everton",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC29EVEMCI-EVE",
+            "kickoff": "2026-12-29T20:15:00Z",
+            "ask": 0.16,
+            "bid": 0.15,
+            "fair": 0.1593,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0102
+          },
+          {
+            "home": "everton",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC29EVEMCI-TIE",
+            "kickoff": "2026-12-29T20:15:00Z",
+            "ask": 0.78,
+            "bid": 0.77,
+            "fair": 0.7779,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0142
+          },
+          {
+            "home": "everton",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC29EVEMCI-MCI",
+            "kickoff": "2026-12-29T20:15:00Z",
+            "ask": 0.38,
+            "bid": 0.37,
+            "fair": 0.3814,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0151
+          },
+          {
+            "home": "everton",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "not_home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC29EVEMCI-EVE",
+            "kickoff": "2026-12-29T20:15:00Z",
+            "ask": 0.85,
+            "bid": 0.84,
+            "fair": 0.8407,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0183
+          },
+          {
+            "home": "everton",
+            "away": "manchester city",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC29EVEMCI-TIE",
+            "kickoff": "2026-12-29T20:15:00Z",
+            "ask": 0.23,
+            "bid": 0.22,
+            "fair": 0.2221,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0203
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 324,
+    "arm_f_orders": {
+      "kept": 15,
+      "repriced": 3,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 9,
+      "errors": []
+    }
+  }
+}
