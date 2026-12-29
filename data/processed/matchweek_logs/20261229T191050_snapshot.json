@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-29T19:10:50.009541+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 704,
+    "stamped": 92,
+    "closing_only": true,
+    "shadow": {
+      "closes": 58,
+      "near": 18,
+      "near_lines": 22
+    },
+    "near_kickoff": {
+      "markets": 40,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 18,
+        "max": -0.009,
+        "median": -0.0216,
+        "min": -0.0551,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "hull",
+            "away": "leeds",
+            "market": "1x2",
+            "selection": "not_home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC29HULLEE-HUL",
+            "kickoff": "2026-12-29T19:30:00Z",
+            "ask": 0.82,
+            "bid": 0.81,
+            "fair": 0.8214,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.009
+          },
+          {
+            "home": "tottenham",
+            "away": "brighton",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-26DEC29TOTBRI-BTTS",
+            "kickoff": "2026-12-29T19:30:00Z",
+            "ask": 0.41,
+            "bid": 0.4,
+            "fair": 0.4273,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": -0.0107
+          },
+          {
+            "home": "hull",
+            "away": "leeds",
+            "market": "1x2",
+            "selection": "away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC29HULLEE-LEE",
+            "kickoff": "2026-12-29T19:30:00Z",
+            "ask": 0.55,
+            "bid": 0.54,
+            "fair": 0.5563,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0111
+          },
+          {
+            "home": "hull",
+            "away": "leeds",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-26DEC29HULLEE-BTTS",
+            "kickoff": "2026-12-29T19:30:00Z",
+            "ask": 0.49,
+            "bid": 0.48,
+            "fair": 0.5054,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": -0.0131
+          },
+          {
+            "home": "tottenham",
+            "away": "brighton",
+            "market": "1x2",
+            "selection": "not_home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC29TOTBRI-TOT",
+            "kickoff": "2026-12-29T19:30:00Z",
+            "ask": 0.73,
+            "bid": 0.72,
+            "fair": 0.7274,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0164
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 326,
+    "arm_f_orders": {
+      "kept": 14,
+      "repriced": 6,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 9,
+      "errors": []
+    }
+  }
+}
