@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-30T19:10:56.700984+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 714,
+    "stamped": 83,
+    "closing_only": true,
+    "shadow": {
+      "closes": 138,
+      "near": 40,
+      "near_lines": 58
+    },
+    "near_kickoff": {
+      "markets": 98,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 40,
+        "max": -0.0014,
+        "median": -0.0215,
+        "min": -0.0456,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "fulham",
+            "away": "arsenal",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30FULARS-FUL",
+            "kickoff": "2026-12-30T19:30:00Z",
+            "ask": 0.13,
+            "bid": 0.12,
+            "fair": 0.1366,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0014
+          },
+          {
+            "home": "coventry",
+            "away": "brentford",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30COVBRE-BRE",
+            "kickoff": "2026-12-30T19:30:00Z",
+            "ask": 0.44,
+            "bid": 0.43,
+            "fair": 0.4535,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0038
+          },
+          {
+            "home": "newcastle",
+            "away": "nottingham forest",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30NEWNFO-NEW",
+            "kickoff": "2026-12-30T19:30:00Z",
+            "ask": 0.5,
+            "bid": 0.49,
+            "fair": 0.5088,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0087
+          },
+          {
+            "home": "coventry",
+            "away": "brentford",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30COVBRE-COV",
+            "kickoff": "2026-12-30T19:30:00Z",
+            "ask": 0.21,
+            "bid": 0.2,
+            "fair": 0.2127,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.009
+          },
+          {
+            "home": "coventry",
+            "away": "brentford",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30COVBRE-TIE",
+            "kickoff": "2026-12-30T19:30:00Z",
+            "ask": 0.24,
+            "bid": 0.23,
+            "fair": 0.2408,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.012
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 322,
+    "arm_f_orders": {
+      "kept": 8,
+      "repriced": 10,
+      "cancelled": 0,
+      "filled": 1,
+      "unpriced": 8,
+      "errors": []
+    }
+  }
+}
