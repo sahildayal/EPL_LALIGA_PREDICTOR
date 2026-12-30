@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2026-12-30T19:55:58.955099+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 724,
+    "stamped": 62,
+    "closing_only": true,
+    "shadow": {
+      "closes": 40,
+      "near": 18,
+      "near_lines": 22
+    },
+    "near_kickoff": {
+      "markets": 40,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 18,
+        "max": -0.0115,
+        "median": -0.0205,
+        "min": -0.0479,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "ipswich",
+            "away": "chelsea",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30IPSCFC-CFC",
+            "kickoff": "2026-12-30T20:15:00Z",
+            "ask": 0.42,
+            "bid": 0.41,
+            "fair": 0.4256,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0115
+          },
+          {
+            "home": "ipswich",
+            "away": "chelsea",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30IPSCFC-IPS",
+            "kickoff": "2026-12-30T20:15:00Z",
+            "ask": 0.18,
+            "bid": 0.17,
+            "fair": 0.1774,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.013
+          },
+          {
+            "home": "ipswich",
+            "away": "chelsea",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30IPSCFC-TIE",
+            "kickoff": "2026-12-30T20:15:00Z",
+            "ask": 0.25,
+            "bid": 0.24,
+            "fair": 0.2482,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.015
+          },
+          {
+            "home": "aston villa",
+            "away": "liverpool",
+            "market": "1x2",
+            "selection": "away",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30AVLLFC-LFC",
+            "kickoff": "2026-12-30T20:15:00Z",
+            "ask": 0.38,
+            "bid": 0.37,
+            "fair": 0.3803,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0162
+          },
+          {
+            "home": "aston villa",
+            "away": "liverpool",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXEPLGAME-26DEC30AVLLFC-TIE",
+            "kickoff": "2026-12-30T20:15:00Z",
+            "ask": 0.75,
+            "bid": 0.74,
+            "fair": 0.7462,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.017
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 320,
+    "arm_f_orders": {
+      "kept": 8,
+      "repriced": 3,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 8,
+      "errors": []
+    }
+  }
+}
