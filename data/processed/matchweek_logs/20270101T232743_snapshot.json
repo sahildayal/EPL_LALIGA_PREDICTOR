@@ -1,0 +1,119 @@
+{
+  "job": "snapshot",
+  "started_utc": "2027-01-01T23:27:43.540543+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 648,
+    "stamped": 87,
+    "closing_only": false,
+    "shadow": {
+      "closes": 0
+    },
+    "arm_f_orders": {
+      "kept": 19,
+      "repriced": 5,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 1,
+      "errors": []
+    },
+    "edge_distribution": {
+      "n": 296,
+      "max": 0.0146,
+      "median": -0.0211,
+      "min": -0.0798,
+      "count_over": {
+        "0.005": 1,
+        "0.010": 1,
+        "0.015": 0,
+        "0.020": 0,
+        "0.030": 0,
+        "0.040": 0
+      },
+      "top": [
+        {
+          "home": "real madrid",
+          "away": "getafe",
+          "market": "btts",
+          "selection": "no",
+          "line": null,
+          "ticker": "KXLALIGABTTS-27JAN03RMAGET-BTTS",
+          "kickoff": "2027-01-03T15:15:00Z",
+          "ask": 0.62,
+          "bid": 0.61,
+          "fair": 0.6621,
+          "fair_source": "sharp_derived",
+          "book": "pinnacle",
+          "net_edge": 0.0146,
+          "depth": {
+            "best_ask": 0.62,
+            "contracts_at_best": 473.0,
+            "fill_100": 0.62
+          }
+        },
+        {
+          "home": "real madrid",
+          "away": "getafe",
+          "market": "1x2",
+          "selection": "not_away",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN03RMAGET-GET",
+          "kickoff": "2027-01-03T15:15:00Z",
+          "ask": 0.97,
+          "bid": 0.96,
+          "fair": 0.9719,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0002
+        },
+        {
+          "home": "brentford",
+          "away": "crystal palace",
+          "market": "1x2",
+          "selection": "away",
+          "line": null,
+          "ticker": "KXEPLGAME-27JAN02BRECRY-CRY",
+          "kickoff": "2027-01-02T15:00:00Z",
+          "ask": 0.16,
+          "bid": 0.15,
+          "fair": 0.1685,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.001
+        },
+        {
+          "home": "real madrid",
+          "away": "levante",
+          "market": "1x2",
+          "selection": "not_away",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN09RMALEV-LEV",
+          "kickoff": "2027-01-09T20:00:00Z",
+          "ask": 0.97,
+          "bid": 0.96,
+          "fair": 0.9707,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0014
+        },
+        {
+          "home": "osasuna",
+          "away": "barcelona",
+          "market": "1x2",
+          "selection": "not_away",
+          "line": null,
+          "ticker": "KXLALIGAGAME-27JAN10OSABAR-BAR",
+          "kickoff": "2027-01-10T20:00:00Z",
+          "ask": 0.21,
+          "bid": 0.2,
+          "fair": 0.2203,
+          "fair_source": "sharp_consensus",
+          "book": "pinnacle",
+          "net_edge": -0.0014
+        }
+      ]
+    },
+    "odds_quota_remaining": 490
+  }
+}
