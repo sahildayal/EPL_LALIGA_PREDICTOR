@@ -1,0 +1,122 @@
+{
+  "job": "snapshot",
+  "started_utc": "2027-01-01T19:40:43.564248+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 654,
+    "stamped": 90,
+    "closing_only": true,
+    "shadow": {
+      "closes": 20,
+      "near": 8,
+      "near_lines": 12
+    },
+    "near_kickoff": {
+      "markets": 20,
+      "leagues": [
+        "epl"
+      ],
+      "edge_distribution": {
+        "n": 8,
+        "max": 0.004,
+        "median": -0.0204,
+        "min": -0.0709,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "leeds",
+            "away": "everton",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-27JAN01LEEEVE-BTTS",
+            "kickoff": "2027-01-01T20:00:00Z",
+            "ask": 0.54,
+            "bid": 0.53,
+            "fair": 0.5724,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": 0.004
+          },
+          {
+            "home": "leeds",
+            "away": "everton",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN01LEEEVE-EVE",
+            "kickoff": "2027-01-01T20:00:00Z",
+            "ask": 0.8,
+            "bid": 0.79,
+            "fair": 0.8069,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0043
+          },
+          {
+            "home": "leeds",
+            "away": "everton",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN01LEEEVE-LEE",
+            "kickoff": "2027-01-01T20:00:00Z",
+            "ask": 0.53,
+            "bid": 0.52,
+            "fair": 0.5331,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0144
+          },
+          {
+            "home": "leeds",
+            "away": "everton",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN01LEEEVE-TIE",
+            "kickoff": "2027-01-01T20:00:00Z",
+            "ask": 0.73,
+            "bid": 0.72,
+            "fair": 0.7262,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0176
+          },
+          {
+            "home": "leeds",
+            "away": "everton",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN01LEEEVE-TIE",
+            "kickoff": "2027-01-01T20:00:00Z",
+            "ask": 0.28,
+            "bid": 0.27,
+            "fair": 0.2738,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0204
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 494,
+    "arm_f_orders": {
+      "kept": 11,
+      "repriced": 5,
+      "cancelled": 0,
+      "filled": 1,
+      "unpriced": 10,
+      "errors": []
+    }
+  }
+}
