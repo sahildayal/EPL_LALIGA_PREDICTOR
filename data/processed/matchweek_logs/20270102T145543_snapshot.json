@@ -1,0 +1,19 @@
+{
+  "job": "snapshot",
+  "started_utc": "2027-01-02T14:55:43.480920+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 690,
+    "stamped": 79,
+    "closing_only": true,
+    "shadow": {
+      "closes": 152
+    },
+    "near_kickoff": {
+      "markets": 114,
+      "leagues": [],
+      "skipped": "nothing new inside the window"
+    }
+  }
+}
