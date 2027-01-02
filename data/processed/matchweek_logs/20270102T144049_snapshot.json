@@ -1,0 +1,123 @@
+{
+  "job": "snapshot",
+  "started_utc": "2027-01-02T14:40:49.774889+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 710,
+    "stamped": 79,
+    "closing_only": true,
+    "shadow": {
+      "closes": 152,
+      "near": 42,
+      "near_lines": 72
+    },
+    "near_kickoff": {
+      "markets": 114,
+      "leagues": [
+        "epl",
+        "laliga"
+      ],
+      "edge_distribution": {
+        "n": 42,
+        "max": 0.001,
+        "median": -0.0166,
+        "min": -0.0619,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "brentford",
+            "away": "crystal palace",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02BRECRY-BRE",
+            "kickoff": "2027-01-02T15:00:00Z",
+            "ask": 0.62,
+            "bid": 0.61,
+            "fair": 0.6375,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": 0.001
+          },
+          {
+            "home": "sunderland",
+            "away": "hull",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02SUNHUL-SUN",
+            "kickoff": "2027-01-02T15:00:00Z",
+            "ask": 0.49,
+            "bid": 0.48,
+            "fair": 0.5065,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.001
+          },
+          {
+            "home": "arsenal",
+            "away": "ipswich",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02ARSIPS-TIE",
+            "kickoff": "2027-01-02T15:00:00Z",
+            "ask": 0.12,
+            "bid": 0.11,
+            "fair": 0.125,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0024
+          },
+          {
+            "home": "nottingham forest",
+            "away": "fulham",
+            "market": "btts",
+            "selection": "no",
+            "line": null,
+            "ticker": "KXEPLBTTS-27JAN02NFOFUL-BTTS",
+            "kickoff": "2027-01-02T15:00:00Z",
+            "ask": 0.52,
+            "bid": 0.51,
+            "fair": 0.5434,
+            "fair_source": "sharp_derived",
+            "book": "pinnacle",
+            "net_edge": -0.0051
+          },
+          {
+            "home": "arsenal",
+            "away": "ipswich",
+            "market": "1x2",
+            "selection": "away",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02ARSIPS-IPS",
+            "kickoff": "2027-01-02T15:00:00Z",
+            "ask": 0.05,
+            "bid": 0.04,
+            "fair": 0.048,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0054
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 482,
+    "arm_f_orders": {
+      "kept": 16,
+      "repriced": 5,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 3,
+      "errors": []
+    }
+  }
+}
