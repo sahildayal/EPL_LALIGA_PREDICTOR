@@ -1,0 +1,123 @@
+{
+  "job": "snapshot",
+  "started_utc": "2027-01-02T17:10:51.748372+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 590,
+    "stamped": 52,
+    "closing_only": true,
+    "shadow": {
+      "closes": 60,
+      "near": 14,
+      "near_lines": 24
+    },
+    "near_kickoff": {
+      "markets": 38,
+      "leagues": [
+        "epl",
+        "laliga"
+      ],
+      "edge_distribution": {
+        "n": 14,
+        "max": -0.0112,
+        "median": -0.0195,
+        "min": -0.0466,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "real sociedad",
+            "away": "osasuna",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXLALIGAGAME-27JAN02RSOOSA-OSA",
+            "kickoff": "2027-01-02T17:30:00Z",
+            "ask": 0.81,
+            "bid": 0.8,
+            "fair": 0.8096,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0112
+          },
+          {
+            "home": "bournemouth",
+            "away": "aston villa",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02BOUAVL-AVL",
+            "kickoff": "2027-01-02T17:30:00Z",
+            "ask": 0.68,
+            "bid": 0.67,
+            "fair": 0.6836,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0117
+          },
+          {
+            "home": "real sociedad",
+            "away": "osasuna",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXLALIGAGAME-27JAN02RSOOSA-TIE",
+            "kickoff": "2027-01-02T17:30:00Z",
+            "ask": 0.77,
+            "bid": 0.76,
+            "fair": 0.766,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0164
+          },
+          {
+            "home": "bournemouth",
+            "away": "aston villa",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02BOUAVL-TIE",
+            "kickoff": "2027-01-02T17:30:00Z",
+            "ask": 0.75,
+            "bid": 0.74,
+            "fair": 0.746,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0172
+          },
+          {
+            "home": "bournemouth",
+            "away": "aston villa",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02BOUAVL-BOU",
+            "kickoff": "2027-01-02T17:30:00Z",
+            "ask": 0.43,
+            "bid": 0.42,
+            "fair": 0.4296,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0176
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 478,
+    "arm_f_orders": {
+      "kept": 11,
+      "repriced": 3,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 0,
+      "errors": []
+    }
+  }
+}
