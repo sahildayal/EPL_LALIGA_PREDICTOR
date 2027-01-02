@@ -22,13 +22,13 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "model_prob": 0.36426522302168035,
           "fair_prob": 0.5101214574898786,
-          "closing_price": 0.39,
+          "closing_price": 0.37,
           "result": null,
           "quoted_ask": 0.44,
           "fill_contracts": 569.7556,
           "placed_utc": "2026-12-27T02:47:02.794947+00:00",
-          "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227343+00:00"
+          "closing_bid": 0.36,
+          "closing_seen_utc": "2027-01-02T12:11:05.124779+00:00"
         }
       ],
       "history": [
@@ -395,13 +395,13 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "model_prob": 0.36426522302168035,
           "fair_prob": 0.5101214574898786,
-          "closing_price": 0.39,
+          "closing_price": 0.37,
           "result": null,
           "quoted_ask": 0.44,
           "fill_contracts": 227.2727,
           "placed_utc": "2026-12-27T02:47:02.794962+00:00",
-          "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227358+00:00"
+          "closing_bid": 0.36,
+          "closing_seen_utc": "2027-01-02T12:11:05.124792+00:00"
         }
       ],
       "history": [
@@ -944,13 +944,13 @@
           "kickoff": "2027-01-02T20:00:00Z",
           "model_prob": 0.38052257253241684,
           "fair_prob": 0.38052257253241684,
-          "closing_price": 0.16,
+          "closing_price": 0.17,
           "result": null,
           "quoted_ask": 0.17,
           "fill_contracts": 744.0,
           "placed_utc": "2026-12-27T02:47:02.794970+00:00",
-          "closing_bid": 0.15,
-          "closing_seen_utc": "2027-01-01T23:27:44.227372+00:00"
+          "closing_bid": 0.16,
+          "closing_seen_utc": "2027-01-02T12:11:05.124802+00:00"
         },
         {
           "market": "totals",
@@ -972,7 +972,7 @@
           "fill_contracts": 406.1613,
           "placed_utc": "2026-12-27T02:47:02.794988+00:00",
           "closing_bid": 0.21,
-          "closing_seen_utc": "2027-01-01T23:27:44.227378+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124806+00:00"
         },
         {
           "market": "1x2",
@@ -988,13 +988,13 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "model_prob": 0.6723238011490452,
           "fair_prob": 0.6723238011490452,
-          "closing_price": 0.52,
+          "closing_price": 0.53,
           "result": null,
           "quoted_ask": 0.55,
           "fill_contracts": 211.193,
           "placed_utc": "2026-12-27T02:47:02.794995+00:00",
-          "closing_bid": 0.51,
-          "closing_seen_utc": "2027-01-01T23:27:44.227382+00:00"
+          "closing_bid": 0.52,
+          "closing_seen_utc": "2027-01-02T12:11:05.124809+00:00"
         },
         {
           "market": "1x2",
@@ -1010,13 +1010,13 @@
           "kickoff": "2027-01-02T13:00:00Z",
           "model_prob": 0.5214911550814559,
           "fair_prob": 0.5214911550814559,
-          "closing_price": 0.42,
+          "closing_price": 0.41,
           "result": null,
           "quoted_ask": 0.44,
           "fill_contracts": 250.6136,
           "placed_utc": "2026-12-27T02:47:02.795000+00:00",
-          "closing_bid": 0.41,
-          "closing_seen_utc": "2027-01-01T23:27:44.227386+00:00"
+          "closing_bid": 0.4,
+          "closing_seen_utc": "2027-01-02T12:11:05.124812+00:00"
         },
         {
           "market": "totals",
@@ -1054,13 +1054,13 @@
           "kickoff": "2027-01-02T17:30:00Z",
           "model_prob": 0.49580683958914995,
           "fair_prob": 0.49580683958914995,
-          "closing_price": 0.41,
+          "closing_price": 0.42,
           "result": null,
           "quoted_ask": 0.42,
           "fill_contracts": 219.381,
           "placed_utc": "2026-12-27T02:47:02.795011+00:00",
-          "closing_bid": 0.4,
-          "closing_seen_utc": "2027-01-01T23:27:44.227391+00:00"
+          "closing_bid": 0.41,
+          "closing_seen_utc": "2027-01-02T12:11:05.124816+00:00"
         },
         {
           "market": "1x2",
@@ -1104,7 +1104,7 @@
           "fill_contracts": 362.5714,
           "placed_utc": "2026-12-29T08:46:12.007464+00:00",
           "closing_bid": 0.26,
-          "closing_seen_utc": "2027-01-01T23:27:44.227396+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124820+00:00"
         },
         {
           "market": "1x2",
@@ -1126,7 +1126,7 @@
           "fill_contracts": 895.1818,
           "placed_utc": "2026-12-29T08:46:12.007480+00:00",
           "closing_bid": 0.09,
-          "closing_seen_utc": "2027-01-01T23:27:44.227400+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124823+00:00"
         },
         {
           "market": "1x2",
@@ -1148,7 +1148,7 @@
           "fill_contracts": 243.1944,
           "placed_utc": "2026-12-29T08:46:12.007489+00:00",
           "closing_bid": 0.34,
-          "closing_seen_utc": "2027-01-01T23:27:44.227403+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124825+00:00"
         },
         {
           "market": "1x2",
@@ -1170,7 +1170,7 @@
           "fill_contracts": 193.5208,
           "placed_utc": "2026-12-29T08:46:12.007496+00:00",
           "closing_bid": 0.45,
-          "closing_seen_utc": "2027-01-01T23:27:44.227407+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124828+00:00"
         },
         {
           "market": "totals",
@@ -1186,13 +1186,13 @@
           "kickoff": "2027-01-02T13:00:00Z",
           "model_prob": 0.5172572942796135,
           "fair_prob": 0.5172572942796135,
-          "closing_price": 0.45,
+          "closing_price": 0.44,
           "result": null,
           "quoted_ask": 0.45,
           "fill_contracts": 151.2444,
           "placed_utc": "2026-12-29T08:46:12.007503+00:00",
-          "closing_bid": 0.44,
-          "closing_seen_utc": "2027-01-01T23:27:44.227412+00:00"
+          "closing_bid": 0.43,
+          "closing_seen_utc": "2027-01-02T12:11:05.124831+00:00"
         },
         {
           "market": "1x2",
@@ -1214,7 +1214,7 @@
           "fill_contracts": 139.1,
           "placed_utc": "2026-12-29T08:46:12.007510+00:00",
           "closing_bid": 0.48,
-          "closing_seen_utc": "2027-01-01T23:27:44.227416+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124834+00:00"
         },
         {
           "market": "1x2",
@@ -1236,7 +1236,7 @@
           "fill_contracts": 126.8222,
           "placed_utc": "2026-12-29T08:46:12.007516+00:00",
           "closing_bid": 0.42,
-          "closing_seen_utc": "2027-01-01T23:27:44.227419+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124836+00:00"
         },
         {
           "market": "totals",
@@ -1258,7 +1258,7 @@
           "fill_contracts": 132.4571,
           "placed_utc": "2026-12-29T08:46:12.007523+00:00",
           "closing_bid": 0.3,
-          "closing_seen_utc": "2027-01-01T23:27:44.227424+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124839+00:00"
         },
         {
           "market": "1x2",
@@ -1280,7 +1280,7 @@
           "fill_contracts": 432.3846,
           "placed_utc": "2027-01-01T08:53:34.142858+00:00",
           "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227427+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124842+00:00"
         },
         {
           "market": "1x2",
@@ -1302,7 +1302,7 @@
           "fill_contracts": 297.4,
           "placed_utc": "2027-01-01T08:53:34.142875+00:00",
           "closing_bid": 0.53,
-          "closing_seen_utc": "2027-01-01T23:27:44.227431+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124845+00:00"
         },
         {
           "market": "1x2",
@@ -1324,7 +1324,7 @@
           "fill_contracts": 344.913,
           "placed_utc": "2027-01-01T08:53:34.142887+00:00",
           "closing_bid": 0.45,
-          "closing_seen_utc": "2027-01-01T23:27:44.227435+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124847+00:00"
         },
         {
           "market": "1x2",
@@ -1345,8 +1345,8 @@
           "quoted_ask": 0.42,
           "fill_contracts": 366.4286,
           "placed_utc": "2027-01-01T08:53:34.142895+00:00",
-          "closing_bid": 0.4,
-          "closing_seen_utc": "2027-01-01T23:27:44.227438+00:00"
+          "closing_bid": 0.41,
+          "closing_seen_utc": "2027-01-02T12:11:05.124849+00:00"
         },
         {
           "market": "totals",
@@ -1368,7 +1368,7 @@
           "fill_contracts": 364.122,
           "placed_utc": "2027-01-01T08:53:34.142904+00:00",
           "closing_bid": 0.39,
-          "closing_seen_utc": "2027-01-01T23:27:44.227443+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124853+00:00"
         },
         {
           "market": "1x2",
@@ -1390,7 +1390,7 @@
           "fill_contracts": 273.2264,
           "placed_utc": "2027-01-01T08:53:34.142912+00:00",
           "closing_bid": 0.51,
-          "closing_seen_utc": "2027-01-01T23:27:44.227446+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124855+00:00"
         },
         {
           "market": "totals",
@@ -1412,7 +1412,7 @@
           "fill_contracts": 265.7333,
           "placed_utc": "2027-01-01T08:53:34.142920+00:00",
           "closing_bid": 0.43,
-          "closing_seen_utc": "2027-01-01T23:27:44.227451+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124858+00:00"
         },
         {
           "market": "1x2",
@@ -1434,7 +1434,7 @@
           "fill_contracts": 264.0263,
           "placed_utc": "2027-01-01T08:53:34.142927+00:00",
           "closing_bid": 0.36,
-          "closing_seen_utc": "2027-01-01T23:27:44.227454+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124861+00:00"
         },
         {
           "market": "1x2",
@@ -1456,7 +1456,7 @@
           "fill_contracts": 239.9545,
           "placed_utc": "2027-01-01T08:53:34.142934+00:00",
           "closing_bid": 0.43,
-          "closing_seen_utc": "2027-01-01T23:27:44.227458+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124863+00:00"
         },
         {
           "market": "totals",
@@ -1478,7 +1478,7 @@
           "fill_contracts": 197.04,
           "placed_utc": "2027-01-01T08:53:34.142942+00:00",
           "closing_bid": 0.49,
-          "closing_seen_utc": "2027-01-01T23:27:44.227462+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124866+00:00"
         },
         {
           "market": "totals",
@@ -1500,7 +1500,7 @@
           "fill_contracts": 185.4565,
           "placed_utc": "2027-01-01T08:53:34.142950+00:00",
           "closing_bid": 0.45,
-          "closing_seen_utc": "2027-01-01T23:27:44.227466+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124869+00:00"
         },
         {
           "market": "totals",
@@ -1516,13 +1516,13 @@
           "kickoff": "2027-01-02T12:30:00Z",
           "model_prob": 0.43911064918713083,
           "fair_prob": 0.43911064918713083,
-          "closing_price": 0.36,
+          "closing_price": 0.37,
           "result": null,
           "quoted_ask": 0.38,
           "fill_contracts": 188.6842,
           "placed_utc": "2027-01-01T08:53:34.142957+00:00",
-          "closing_bid": 0.35,
-          "closing_seen_utc": "2027-01-01T23:27:44.227471+00:00"
+          "closing_bid": 0.36,
+          "closing_seen_utc": "2027-01-02T12:11:05.124872+00:00"
         }
       ],
       "history": [
@@ -9449,9 +9449,9 @@
           "planned_utc": "2026-12-27T02:47:02.296559+00:00",
           "label": "Sunderland vs Hull \u2014 Over 2.5 Goals",
           "posted_utc": "2026-12-27T02:47:02.795027+00:00",
-          "closing_price": 0.39,
-          "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227486+00:00"
+          "closing_price": 0.37,
+          "closing_bid": 0.36,
+          "closing_seen_utc": "2027-01-02T12:11:05.124882+00:00"
         },
         {
           "market": "btts",
@@ -9499,7 +9499,7 @@
           "posted_utc": "2026-12-27T02:47:02.795034+00:00",
           "closing_price": 0.47,
           "closing_bid": 0.46,
-          "closing_seen_utc": "2027-01-01T23:27:44.227492+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124886+00:00"
         },
         {
           "market": "1x2",
@@ -9521,9 +9521,9 @@
           "planned_utc": "2026-12-27T02:47:02.296559+00:00",
           "label": "Sunderland vs Hull \u2014 Moneyline: Sunderland Win",
           "posted_utc": "2026-12-27T02:47:02.795037+00:00",
-          "closing_price": 0.49,
-          "closing_bid": 0.48,
-          "closing_seen_utc": "2027-01-01T23:27:44.227496+00:00"
+          "closing_price": 0.48,
+          "closing_bid": 0.47,
+          "closing_seen_utc": "2027-01-02T12:11:05.124889+00:00"
         },
         {
           "market": "1x2",
@@ -9545,9 +9545,9 @@
           "planned_utc": "2026-12-27T02:47:02.296559+00:00",
           "label": "Real Sociedad vs Osasuna \u2014 Moneyline: Real Sociedad Win",
           "posted_utc": "2026-12-27T02:47:02.795039+00:00",
-          "closing_price": 0.6,
-          "closing_bid": 0.59,
-          "closing_seen_utc": "2027-01-01T23:27:44.227501+00:00"
+          "closing_price": 0.59,
+          "closing_bid": 0.58,
+          "closing_seen_utc": "2027-01-02T12:11:05.124891+00:00"
         },
         {
           "market": "totals",
@@ -9569,9 +9569,9 @@
           "planned_utc": "2026-12-27T02:47:02.296559+00:00",
           "label": "Levante vs Valencia \u2014 Under 2.5 Goals",
           "posted_utc": "2026-12-27T02:47:02.795041+00:00",
-          "closing_price": 0.54,
-          "closing_bid": 0.53,
-          "closing_seen_utc": "2027-01-01T23:27:44.227505+00:00"
+          "closing_price": 0.55,
+          "closing_bid": 0.54,
+          "closing_seen_utc": "2027-01-02T12:11:05.124895+00:00"
         },
         {
           "market": "1x2",
@@ -9593,9 +9593,9 @@
           "planned_utc": "2026-12-27T02:47:02.296559+00:00",
           "label": "Rayo Vallecano vs Atletico Madrid \u2014 Moneyline: Rayo Vallecano Win",
           "posted_utc": "2026-12-27T02:47:02.795043+00:00",
-          "closing_price": 0.19,
-          "closing_bid": 0.18,
-          "closing_seen_utc": "2027-01-01T23:27:44.227509+00:00"
+          "closing_price": 0.18,
+          "closing_bid": 0.17,
+          "closing_seen_utc": "2027-01-02T12:11:05.124898+00:00"
         },
         {
           "market": "1x2",
@@ -9617,9 +9617,9 @@
           "planned_utc": "2026-12-27T02:47:02.296559+00:00",
           "label": "Espanyol vs Barcelona \u2014 Moneyline: Barcelona Win",
           "posted_utc": "2026-12-27T02:47:02.795045+00:00",
-          "closing_price": 0.85,
-          "closing_bid": 0.84,
-          "closing_seen_utc": "2027-01-01T23:27:44.227513+00:00"
+          "closing_price": 0.84,
+          "closing_bid": 0.83,
+          "closing_seen_utc": "2027-01-02T12:11:05.124900+00:00"
         },
         {
           "market": "btts",
@@ -9641,9 +9641,9 @@
           "planned_utc": "2026-12-27T02:47:02.296559+00:00",
           "label": "Rayo Vallecano vs Atletico Madrid \u2014 Both Teams To Score: YES",
           "posted_utc": "2026-12-27T02:47:02.795049+00:00",
-          "closing_price": 0.56,
-          "closing_bid": 0.55,
-          "closing_seen_utc": "2027-01-01T23:27:44.227517+00:00"
+          "closing_price": 0.57,
+          "closing_bid": 0.56,
+          "closing_seen_utc": "2027-01-02T12:11:05.124902+00:00"
         },
         {
           "market": "btts",
@@ -9667,7 +9667,7 @@
           "posted_utc": "2026-12-27T02:47:02.795052+00:00",
           "closing_price": 0.59,
           "closing_bid": 0.58,
-          "closing_seen_utc": "2027-01-01T23:27:44.227520+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124905+00:00"
         },
         {
           "market": "1x2",
@@ -9691,7 +9691,7 @@
           "posted_utc": "2026-12-27T02:47:02.795054+00:00",
           "closing_price": 0.66,
           "closing_bid": 0.65,
-          "closing_seen_utc": "2027-01-01T23:27:44.227524+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124907+00:00"
         },
         {
           "market": "1x2",
@@ -9715,7 +9715,7 @@
           "posted_utc": "2026-12-29T08:46:12.007529+00:00",
           "closing_price": 0.39,
           "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227528+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124910+00:00"
         },
         {
           "market": "1x2",
@@ -9737,9 +9737,9 @@
           "planned_utc": "2026-12-29T08:46:11.445261+00:00",
           "label": "Brighton vs Manchester United \u2014 Moneyline: NOT Manchester United Win",
           "posted_utc": "2026-12-29T08:46:12.007534+00:00",
-          "closing_price": 0.77,
-          "closing_bid": 0.76,
-          "closing_seen_utc": "2027-01-01T23:27:44.227532+00:00"
+          "closing_price": 0.79,
+          "closing_bid": 0.78,
+          "closing_seen_utc": "2027-01-02T12:11:05.124912+00:00"
         },
         {
           "market": "1x2",
@@ -9761,9 +9761,9 @@
           "planned_utc": "2026-12-29T08:46:11.445261+00:00",
           "label": "Bournemouth vs Aston Villa \u2014 Moneyline: Aston Villa Win",
           "posted_utc": "2026-12-29T08:46:12.007537+00:00",
-          "closing_price": 0.32,
-          "closing_bid": 0.31,
-          "closing_seen_utc": "2027-01-01T23:27:44.227535+00:00"
+          "closing_price": 0.3,
+          "closing_bid": 0.29,
+          "closing_seen_utc": "2027-01-02T12:11:05.124915+00:00"
         },
         {
           "market": "1x2",
@@ -9787,7 +9787,7 @@
           "posted_utc": "2026-12-29T08:46:12.007540+00:00",
           "closing_price": 0.11,
           "closing_bid": 0.1,
-          "closing_seen_utc": "2027-01-01T23:27:44.227539+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124917+00:00"
         },
         {
           "market": "totals",
@@ -9809,9 +9809,9 @@
           "planned_utc": "2026-12-29T08:46:11.445261+00:00",
           "label": "Nottingham Forest vs Fulham \u2014 Over 2.5 Goals",
           "posted_utc": "2026-12-29T08:46:12.007543+00:00",
-          "closing_price": 0.48,
-          "closing_bid": 0.47,
-          "closing_seen_utc": "2027-01-01T23:27:44.227543+00:00"
+          "closing_price": 0.46,
+          "closing_bid": 0.45,
+          "closing_seen_utc": "2027-01-02T12:11:05.124920+00:00"
         },
         {
           "market": "1x2",
@@ -9859,7 +9859,7 @@
           "posted_utc": "2026-12-29T08:46:12.007549+00:00",
           "closing_price": 0.78,
           "closing_bid": 0.77,
-          "closing_seen_utc": "2027-01-01T23:27:44.227548+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124922+00:00"
         },
         {
           "market": "1x2",
@@ -9883,7 +9883,7 @@
           "posted_utc": "2026-12-29T08:46:12.007552+00:00",
           "closing_price": 0.28,
           "closing_bid": 0.26,
-          "closing_seen_utc": "2027-01-01T23:27:44.227552+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124925+00:00"
         },
         {
           "market": "btts",
@@ -9907,7 +9907,7 @@
           "posted_utc": "2026-12-29T08:46:12.007555+00:00",
           "closing_price": 0.59,
           "closing_bid": 0.58,
-          "closing_seen_utc": "2027-01-01T23:27:44.227555+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124927+00:00"
         },
         {
           "market": "1x2",
@@ -9931,7 +9931,7 @@
           "posted_utc": "2026-12-29T08:46:12.007558+00:00",
           "closing_price": 0.81,
           "closing_bid": 0.8,
-          "closing_seen_utc": "2027-01-01T23:27:44.227559+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124930+00:00"
         },
         {
           "market": "1x2",
@@ -9954,8 +9954,8 @@
           "label": "Nottingham Forest vs Fulham \u2014 Moneyline: NOT Fulham Win",
           "posted_utc": "2026-12-29T08:46:12.007560+00:00",
           "closing_price": 0.8,
-          "closing_bid": 0.79,
-          "closing_seen_utc": "2027-01-01T23:27:44.227563+00:00"
+          "closing_bid": 0.78,
+          "closing_seen_utc": "2027-01-02T12:11:05.124932+00:00"
         },
         {
           "market": "totals",
@@ -9977,9 +9977,9 @@
           "planned_utc": "2026-12-29T08:46:11.445261+00:00",
           "label": "Liverpool vs Coventry \u2014 Under 3.5 Goals",
           "posted_utc": "2026-12-29T08:46:12.007563+00:00",
-          "closing_price": 0.49,
-          "closing_bid": 0.48,
-          "closing_seen_utc": "2027-01-01T23:27:44.227567+00:00"
+          "closing_price": 0.48,
+          "closing_bid": 0.47,
+          "closing_seen_utc": "2027-01-02T12:11:05.124935+00:00"
         },
         {
           "market": "1x2",
@@ -10003,7 +10003,7 @@
           "posted_utc": "2027-01-01T08:53:34.142965+00:00",
           "closing_price": 0.39,
           "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227571+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124937+00:00"
         },
         {
           "market": "1x2",
@@ -10025,9 +10025,9 @@
           "planned_utc": "2027-01-01T08:53:32.769859+00:00",
           "label": "Villarreal vs Sevilla \u2014 Moneyline: Villarreal Win",
           "posted_utc": "2027-01-01T08:53:34.142972+00:00",
-          "closing_price": 0.51,
+          "closing_price": 0.52,
           "closing_bid": 0.5,
-          "closing_seen_utc": "2027-01-01T23:27:44.227574+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124940+00:00"
         },
         {
           "market": "btts",
@@ -10051,7 +10051,7 @@
           "posted_utc": "2027-01-01T08:53:34.142977+00:00",
           "closing_price": 0.43,
           "closing_bid": 0.42,
-          "closing_seen_utc": "2027-01-01T23:27:44.227578+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124942+00:00"
         },
         {
           "market": "btts",
@@ -10073,9 +10073,9 @@
           "planned_utc": "2027-01-01T08:53:32.769859+00:00",
           "label": "Nottingham Forest vs Fulham \u2014 Both Teams To Score: NO",
           "posted_utc": "2027-01-01T08:53:34.142981+00:00",
-          "closing_price": 0.49,
-          "closing_bid": 0.48,
-          "closing_seen_utc": "2027-01-01T23:27:44.227582+00:00"
+          "closing_price": 0.5,
+          "closing_bid": 0.49,
+          "closing_seen_utc": "2027-01-02T12:11:05.124945+00:00"
         },
         {
           "market": "1x2",
@@ -10099,7 +10099,7 @@
           "posted_utc": "2027-01-01T08:53:34.142985+00:00",
           "closing_price": 0.77,
           "closing_bid": 0.75,
-          "closing_seen_utc": "2027-01-01T23:27:44.227585+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124947+00:00"
         },
         {
           "market": "1x2",
@@ -10121,9 +10121,9 @@
           "planned_utc": "2027-01-01T08:53:32.769859+00:00",
           "label": "Ipswich vs Coventry \u2014 Moneyline: NOT Ipswich Win",
           "posted_utc": "2027-01-01T08:53:34.142988+00:00",
-          "closing_price": 0.56,
-          "closing_bid": 0.55,
-          "closing_seen_utc": "2027-01-01T23:27:44.227589+00:00"
+          "closing_price": 0.58,
+          "closing_bid": 0.57,
+          "closing_seen_utc": "2027-01-02T12:11:05.124950+00:00"
         },
         {
           "market": "1x2",
@@ -10145,9 +10145,9 @@
           "planned_utc": "2027-01-01T08:53:32.769859+00:00",
           "label": "Leeds vs Manchester City \u2014 Moneyline: NOT Manchester City Win",
           "posted_utc": "2027-01-01T08:53:34.142991+00:00",
-          "closing_price": 0.56,
-          "closing_bid": 0.55,
-          "closing_seen_utc": "2027-01-01T23:27:44.227593+00:00"
+          "closing_price": 0.58,
+          "closing_bid": 0.57,
+          "closing_seen_utc": "2027-01-02T12:11:05.124952+00:00"
         },
         {
           "market": "1x2",
@@ -10170,8 +10170,8 @@
           "label": "Celta Vigo vs Deportivo La Coruna \u2014 Moneyline: Deportivo La Coruna Win",
           "posted_utc": "2027-01-01T08:53:34.142994+00:00",
           "closing_price": 0.23,
-          "closing_bid": 0.22,
-          "closing_seen_utc": "2027-01-01T23:27:44.227596+00:00"
+          "closing_bid": 0.21,
+          "closing_seen_utc": "2027-01-02T12:11:05.124955+00:00"
         },
         {
           "market": "1x2",
@@ -10195,7 +10195,7 @@
           "posted_utc": "2027-01-01T08:53:34.142997+00:00",
           "closing_price": 0.85,
           "closing_bid": 0.84,
-          "closing_seen_utc": "2027-01-01T23:27:44.227600+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124957+00:00"
         },
         {
           "market": "btts",
@@ -10217,9 +10217,9 @@
           "planned_utc": "2027-01-01T08:53:32.769859+00:00",
           "label": "Liverpool vs Coventry \u2014 Both Teams To Score: YES",
           "posted_utc": "2027-01-01T08:53:34.143000+00:00",
-          "closing_price": 0.55,
-          "closing_bid": 0.54,
-          "closing_seen_utc": "2027-01-01T23:27:44.227603+00:00"
+          "closing_price": 0.57,
+          "closing_bid": 0.56,
+          "closing_seen_utc": "2027-01-02T12:11:05.124959+00:00"
         },
         {
           "market": "1x2",
@@ -10241,9 +10241,9 @@
           "planned_utc": "2027-01-01T08:53:32.769859+00:00",
           "label": "Liverpool vs Coventry \u2014 Moneyline: Liverpool Win",
           "posted_utc": "2027-01-01T08:53:34.143003+00:00",
-          "closing_price": 0.8,
-          "closing_bid": 0.79,
-          "closing_seen_utc": "2027-01-01T23:27:44.227607+00:00"
+          "closing_price": 0.79,
+          "closing_bid": 0.78,
+          "closing_seen_utc": "2027-01-02T12:11:05.124962+00:00"
         },
         {
           "market": "1x2",
@@ -10267,7 +10267,7 @@
           "posted_utc": "2027-01-01T08:53:34.143006+00:00",
           "closing_price": 0.55,
           "closing_bid": 0.53,
-          "closing_seen_utc": "2027-01-01T23:27:44.227611+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124964+00:00"
         }
       ],
       "order_history": [
@@ -14323,7 +14323,7 @@
           "kickoff": "2027-01-02T12:30:00Z",
           "model_prob": null,
           "fair_prob": 0.7964476550719699,
-          "closing_price": 0.77,
+          "closing_price": 0.79,
           "result": null,
           "quoted_ask": 0.8,
           "fill_contracts": 129.8701,
@@ -14331,8 +14331,8 @@
           "filled_utc": "2026-12-30T21:59:05.120719+00:00",
           "order_type": "maker",
           "order_contracts": 129.8701,
-          "closing_bid": 0.76,
-          "closing_seen_utc": "2027-01-01T23:27:44.227615+00:00",
+          "closing_bid": 0.78,
+          "closing_seen_utc": "2027-01-02T12:11:05.124968+00:00",
           "maker_fee_est": 0.4026
         },
         {
@@ -14349,7 +14349,7 @@
           "kickoff": "2027-01-02T17:30:00Z",
           "model_prob": null,
           "fair_prob": 0.3241173272913301,
-          "closing_price": 0.32,
+          "closing_price": 0.3,
           "result": null,
           "quoted_ask": 0.33,
           "fill_contracts": 333.3333,
@@ -14357,8 +14357,8 @@
           "filled_utc": "2027-01-01T18:36:44.929867+00:00",
           "order_type": "maker",
           "order_contracts": 333.3333,
-          "closing_bid": 0.31,
-          "closing_seen_utc": "2027-01-01T23:27:44.227619+00:00",
+          "closing_bid": 0.29,
+          "closing_seen_utc": "2027-01-02T12:11:05.124970+00:00",
           "maker_fee_est": 1.2333
         }
       ],
@@ -14464,9 +14464,9 @@
           "planned_utc": "2026-12-27T02:47:02.299750+00:00",
           "label": "Sunderland vs Hull \u2014 Over 2.5 Goals",
           "posted_utc": "2026-12-27T02:47:02.795057+00:00",
-          "closing_price": 0.39,
-          "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227626+00:00"
+          "closing_price": 0.37,
+          "closing_bid": 0.36,
+          "closing_seen_utc": "2027-01-02T12:11:05.124974+00:00"
         },
         {
           "market": "btts",
@@ -14504,20 +14504,20 @@
           "kickoff": "2027-01-02T15:15:00Z",
           "ticker": "KXLALIGABTTS-27JAN02LEVVCF-BTTS",
           "stake": 100.0,
-          "limit": 0.43,
-          "contracts": 232.5581,
-          "fair_prob": 0.4743831055189359,
+          "limit": 0.45,
+          "contracts": 222.2222,
+          "fair_prob": 0.4945808215439301,
           "fair_source": "sharp_derived",
-          "net_edge": 0.02908,
+          "net_edge": 0.02918,
           "quoted_bid": 0.46,
           "quoted_ask": 0.47,
           "planned_utc": "2026-12-27T02:47:02.299750+00:00",
           "label": "Levante vs Valencia \u2014 Both Teams To Score: NO",
-          "posted_utc": "2027-01-01T23:28:03.947028+00:00",
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
           "closing_price": 0.47,
           "closing_bid": 0.46,
-          "closing_seen_utc": "2027-01-01T23:27:44.227631+00:00",
-          "reprices": 2,
+          "closing_seen_utc": "2027-01-02T12:11:05.124977+00:00",
+          "reprices": 3,
           "first_posted_utc": "2026-12-27T02:47:02.795061+00:00"
         },
         {
@@ -14634,20 +14634,20 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "ticker": "KXEPLGAME-27JAN02SUNHUL-SUN",
           "stake": 100.0,
-          "limit": 0.46,
-          "contracts": 217.3913,
-          "fair_prob": 0.48846912120202446,
+          "limit": 0.44,
+          "contracts": 227.2727,
+          "fair_prob": 0.47036481311912576,
           "fair_source": "sharp_consensus",
-          "net_edge": 0.02407,
-          "quoted_bid": 0.48,
-          "quoted_ask": 0.49,
+          "net_edge": 0.02596,
+          "quoted_bid": 0.47,
+          "quoted_ask": 0.48,
           "planned_utc": "2026-12-27T02:47:02.299750+00:00",
           "label": "Sunderland vs Hull \u2014 Moneyline: Sunderland Win",
-          "posted_utc": "2027-01-01T23:28:03.947028+00:00",
-          "closing_price": 0.49,
-          "closing_bid": 0.48,
-          "closing_seen_utc": "2027-01-01T23:27:44.227637+00:00",
-          "reprices": 6,
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
+          "closing_price": 0.48,
+          "closing_bid": 0.47,
+          "closing_seen_utc": "2027-01-02T12:11:05.124981+00:00",
+          "reprices": 7,
           "first_posted_utc": "2026-12-27T02:47:02.795072+00:00"
         },
         {
@@ -14670,9 +14670,9 @@
           "planned_utc": "2026-12-27T02:47:02.299750+00:00",
           "label": "Real Sociedad vs Osasuna \u2014 Moneyline: Real Sociedad Win",
           "posted_utc": "2027-01-01T23:28:03.947028+00:00",
-          "closing_price": 0.6,
-          "closing_bid": 0.59,
-          "closing_seen_utc": "2027-01-01T23:27:44.227641+00:00",
+          "closing_price": 0.59,
+          "closing_bid": 0.58,
+          "closing_seen_utc": "2027-01-02T12:11:05.124983+00:00",
           "reprices": 3,
           "first_posted_utc": "2026-12-27T02:47:02.795074+00:00"
         },
@@ -14696,9 +14696,9 @@
           "planned_utc": "2026-12-27T02:47:02.299750+00:00",
           "label": "Levante vs Valencia \u2014 Under 2.5 Goals",
           "posted_utc": "2027-01-01T08:53:31.426143+00:00",
-          "closing_price": 0.54,
-          "closing_bid": 0.53,
-          "closing_seen_utc": "2027-01-01T23:27:44.227645+00:00",
+          "closing_price": 0.55,
+          "closing_bid": 0.54,
+          "closing_seen_utc": "2027-01-02T12:11:05.124986+00:00",
           "reprices": 1,
           "first_posted_utc": "2026-12-27T02:47:02.795076+00:00"
         },
@@ -14722,9 +14722,9 @@
           "planned_utc": "2026-12-27T02:47:02.299750+00:00",
           "label": "Rayo Vallecano vs Atletico Madrid \u2014 Moneyline: Rayo Vallecano Win",
           "posted_utc": "2027-01-01T08:53:31.426143+00:00",
-          "closing_price": 0.19,
-          "closing_bid": 0.18,
-          "closing_seen_utc": "2027-01-01T23:27:44.227649+00:00",
+          "closing_price": 0.18,
+          "closing_bid": 0.17,
+          "closing_seen_utc": "2027-01-02T12:11:05.124989+00:00",
           "reprices": 1,
           "first_posted_utc": "2026-12-27T02:47:02.795078+00:00"
         },
@@ -14738,20 +14738,20 @@
           "kickoff": "2027-01-02T20:00:00Z",
           "ticker": "KXLALIGAGAME-27JAN02ESPBAR-BAR",
           "stake": 100.0,
-          "limit": 0.81,
-          "contracts": 123.4568,
-          "fair_prob": 0.8365615529091142,
+          "limit": 0.79,
+          "contracts": 126.5823,
+          "fair_prob": 0.8209568698269234,
           "fair_source": "sharp_consensus",
-          "net_edge": 0.02386,
-          "quoted_bid": 0.84,
-          "quoted_ask": 0.85,
+          "net_edge": 0.02796,
+          "quoted_bid": 0.83,
+          "quoted_ask": 0.84,
           "planned_utc": "2026-12-27T02:47:02.299750+00:00",
           "label": "Espanyol vs Barcelona \u2014 Moneyline: Barcelona Win",
-          "posted_utc": "2027-01-01T08:53:31.426143+00:00",
-          "closing_price": 0.85,
-          "closing_bid": 0.84,
-          "closing_seen_utc": "2027-01-01T23:27:44.227653+00:00",
-          "reprices": 3,
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
+          "closing_price": 0.84,
+          "closing_bid": 0.83,
+          "closing_seen_utc": "2027-01-02T12:11:05.124991+00:00",
+          "reprices": 4,
           "first_posted_utc": "2026-12-27T02:47:02.795081+00:00"
         },
         {
@@ -14776,7 +14776,7 @@
           "posted_utc": "2026-12-29T08:46:12.007570+00:00",
           "closing_price": 0.42,
           "closing_bid": 0.41,
-          "closing_seen_utc": "2027-01-01T23:27:44.227656+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.124993+00:00"
         },
         {
           "market": "1x2",
@@ -14814,20 +14814,20 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "ticker": "KXEPLGAME-27JAN02BRECRY-BRE",
           "stake": 100.0,
-          "limit": 0.36,
-          "contracts": 277.7778,
-          "fair_prob": 0.3845536182687984,
+          "limit": 0.35,
+          "contracts": 285.7143,
+          "fair_prob": 0.3797095959283956,
           "fair_source": "sharp_consensus",
-          "net_edge": 0.02045,
+          "net_edge": 0.02571,
           "quoted_bid": 0.38,
           "quoted_ask": 0.39,
           "planned_utc": "2026-12-29T08:46:11.450244+00:00",
           "label": "Brentford vs Crystal Palace \u2014 Moneyline: NOT Brentford Win",
-          "posted_utc": "2027-01-01T23:28:03.947028+00:00",
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
           "closing_price": 0.39,
           "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227661+00:00",
-          "reprices": 4,
+          "closing_seen_utc": "2027-01-02T12:11:05.124996+00:00",
+          "reprices": 5,
           "first_posted_utc": "2026-12-29T08:46:12.007575+00:00"
         },
         {
@@ -14852,7 +14852,7 @@
           "posted_utc": "2027-01-01T19:40:48.227300+00:00",
           "closing_price": 0.11,
           "closing_bid": 0.1,
-          "closing_seen_utc": "2027-01-01T23:27:44.227664+00:00",
+          "closing_seen_utc": "2027-01-02T12:11:05.124998+00:00",
           "reprices": 1,
           "first_posted_utc": "2026-12-29T08:46:12.007582+00:00"
         },
@@ -14866,20 +14866,20 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "ticker": "KXEPLTOTAL-27JAN02NFOFUL-3",
           "stake": 100.0,
-          "limit": 0.45,
-          "contracts": 222.2222,
-          "fair_prob": 0.47557840616966585,
+          "limit": 0.43,
+          "contracts": 232.5581,
+          "fair_prob": 0.455470737913486,
           "fair_source": "sharp_consensus",
-          "net_edge": 0.02118,
-          "quoted_bid": 0.47,
-          "quoted_ask": 0.48,
+          "net_edge": 0.02117,
+          "quoted_bid": 0.45,
+          "quoted_ask": 0.46,
           "planned_utc": "2026-12-29T08:46:11.450244+00:00",
           "label": "Nottingham Forest vs Fulham \u2014 Over 2.5 Goals",
-          "posted_utc": "2027-01-01T23:28:03.947028+00:00",
-          "closing_price": 0.48,
-          "closing_bid": 0.47,
-          "closing_seen_utc": "2027-01-01T23:27:44.227668+00:00",
-          "reprices": 2,
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
+          "closing_price": 0.46,
+          "closing_bid": 0.45,
+          "closing_seen_utc": "2027-01-02T12:11:05.125001+00:00",
+          "reprices": 3,
           "first_posted_utc": "2026-12-29T08:46:12.007585+00:00"
         },
         {
@@ -14930,7 +14930,7 @@
           "posted_utc": "2027-01-01T08:53:31.426143+00:00",
           "closing_price": 0.78,
           "closing_bid": 0.77,
-          "closing_seen_utc": "2027-01-01T23:27:44.227673+00:00",
+          "closing_seen_utc": "2027-01-02T12:11:05.125004+00:00",
           "reprices": 1,
           "first_posted_utc": "2026-12-29T08:46:12.007590+00:00"
         },
@@ -14956,7 +14956,7 @@
           "posted_utc": "2027-01-01T08:53:31.426143+00:00",
           "closing_price": 0.28,
           "closing_bid": 0.26,
-          "closing_seen_utc": "2027-01-01T23:27:44.227676+00:00",
+          "closing_seen_utc": "2027-01-02T12:11:05.125006+00:00",
           "reprices": 1,
           "first_posted_utc": "2026-12-29T08:46:12.007592+00:00"
         },
@@ -15008,7 +15008,7 @@
           "posted_utc": "2027-01-01T08:53:34.143011+00:00",
           "closing_price": 0.39,
           "closing_bid": 0.38,
-          "closing_seen_utc": "2027-01-01T23:27:44.227681+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.125009+00:00"
         },
         {
           "market": "1x2",
@@ -15030,9 +15030,9 @@
           "planned_utc": "2027-01-01T08:53:32.775481+00:00",
           "label": "Villarreal vs Sevilla \u2014 Moneyline: Villarreal Win",
           "posted_utc": "2027-01-01T08:53:34.143014+00:00",
-          "closing_price": 0.51,
+          "closing_price": 0.52,
           "closing_bid": 0.5,
-          "closing_seen_utc": "2027-01-01T23:27:44.227684+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.125011+00:00"
         },
         {
           "market": "btts",
@@ -15044,20 +15044,20 @@
           "kickoff": "2027-01-03T16:30:00Z",
           "ticker": "KXEPLBTTS-27JAN03MCITOT-BTTS",
           "stake": 100.0,
-          "limit": 0.37,
-          "contracts": 270.2703,
-          "fair_prob": 0.40714835620784284,
+          "limit": 0.38,
+          "contracts": 263.1579,
+          "fair_prob": 0.4223501763091164,
           "fair_source": "sharp_derived",
-          "net_edge": 0.02205,
+          "net_edge": 0.02715,
           "quoted_bid": 0.41,
           "quoted_ask": 0.42,
           "planned_utc": "2027-01-01T08:53:32.775481+00:00",
           "label": "Manchester City vs Tottenham \u2014 Both Teams To Score: NO",
-          "posted_utc": "2027-01-01T19:40:48.227300+00:00",
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
           "closing_price": 0.42,
           "closing_bid": 0.41,
-          "closing_seen_utc": "2027-01-01T23:27:44.227688+00:00",
-          "reprices": 1,
+          "closing_seen_utc": "2027-01-02T12:11:05.125013+00:00",
+          "reprices": 2,
           "first_posted_utc": "2027-01-01T08:53:34.143017+00:00"
         },
         {
@@ -15070,19 +15070,21 @@
           "kickoff": "2027-01-06T19:30:00Z",
           "ticker": "KXEPLBTTS-27JAN06IPSCOV-BTTS",
           "stake": 100.0,
-          "limit": 0.38,
-          "contracts": 263.1579,
-          "fair_prob": 0.42500061863179783,
+          "limit": 0.39,
+          "contracts": 256.4103,
+          "fair_prob": 0.42659393712832216,
           "fair_source": "sharp_derived",
-          "net_edge": 0.0298,
+          "net_edge": 0.02139,
           "quoted_bid": 0.42,
-          "quoted_ask": 0.44,
+          "quoted_ask": 0.43,
           "planned_utc": "2027-01-01T08:53:32.775481+00:00",
           "label": "Ipswich vs Coventry \u2014 Both Teams To Score: NO",
-          "posted_utc": "2027-01-01T08:53:34.143020+00:00",
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
           "closing_price": 0.43,
           "closing_bid": 0.42,
-          "closing_seen_utc": "2027-01-01T23:27:44.227692+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.125016+00:00",
+          "reprices": 1,
+          "first_posted_utc": "2027-01-01T08:53:34.143020+00:00"
         },
         {
           "market": "btts",
@@ -15094,20 +15096,20 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "ticker": "KXEPLBTTS-27JAN02NFOFUL-BTTS",
           "stake": 100.0,
-          "limit": 0.46,
-          "contracts": 217.3913,
-          "fair_prob": 0.49603356621369044,
+          "limit": 0.47,
+          "contracts": 212.766,
+          "fair_prob": 0.5113910026321011,
           "fair_source": "sharp_derived",
-          "net_edge": 0.02063,
-          "quoted_bid": 0.48,
-          "quoted_ask": 0.49,
+          "net_edge": 0.02599,
+          "quoted_bid": 0.49,
+          "quoted_ask": 0.5,
           "planned_utc": "2027-01-01T08:53:32.775481+00:00",
           "label": "Nottingham Forest vs Fulham \u2014 Both Teams To Score: NO",
-          "posted_utc": "2027-01-01T19:40:48.227300+00:00",
-          "closing_price": 0.49,
-          "closing_bid": 0.48,
-          "closing_seen_utc": "2027-01-01T23:27:44.227695+00:00",
-          "reprices": 1,
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
+          "closing_price": 0.5,
+          "closing_bid": 0.49,
+          "closing_seen_utc": "2027-01-02T12:11:05.125018+00:00",
+          "reprices": 2,
           "first_posted_utc": "2027-01-01T08:53:34.143023+00:00"
         },
         {
@@ -15132,7 +15134,7 @@
           "posted_utc": "2027-01-01T08:53:34.143026+00:00",
           "closing_price": 0.77,
           "closing_bid": 0.75,
-          "closing_seen_utc": "2027-01-01T23:27:44.227699+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.125020+00:00"
         },
         {
           "market": "1x2",
@@ -15144,19 +15146,21 @@
           "kickoff": "2027-01-06T19:30:00Z",
           "ticker": "KXEPLGAME-27JAN06IPSCOV-IPS",
           "stake": 100.0,
-          "limit": 0.52,
-          "contracts": 192.3077,
-          "fair_prob": 0.5537959868992423,
+          "limit": 0.54,
+          "contracts": 185.1852,
+          "fair_prob": 0.5725445776329654,
           "fair_source": "sharp_consensus",
-          "net_edge": 0.0294,
-          "quoted_bid": 0.54,
-          "quoted_ask": 0.56,
+          "net_edge": 0.02814,
+          "quoted_bid": 0.57,
+          "quoted_ask": 0.58,
           "planned_utc": "2027-01-01T08:53:32.775481+00:00",
           "label": "Ipswich vs Coventry \u2014 Moneyline: NOT Ipswich Win",
-          "posted_utc": "2027-01-01T08:53:34.143029+00:00",
-          "closing_price": 0.56,
-          "closing_bid": 0.55,
-          "closing_seen_utc": "2027-01-01T23:27:44.227702+00:00"
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
+          "closing_price": 0.58,
+          "closing_bid": 0.57,
+          "closing_seen_utc": "2027-01-02T12:11:05.125023+00:00",
+          "reprices": 1,
+          "first_posted_utc": "2027-01-01T08:53:34.143029+00:00"
         },
         {
           "market": "1x2",
@@ -15168,19 +15172,21 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "ticker": "KXEPLGAME-27JAN02NFOFUL-TIE",
           "stake": 100.0,
-          "limit": 0.24,
-          "contracts": 416.6667,
-          "fair_prob": 0.27258385038921007,
+          "limit": 0.25,
+          "contracts": 400.0,
+          "fair_prob": 0.2746358156844554,
           "fair_source": "sharp_consensus",
-          "net_edge": 0.02938,
+          "net_edge": 0.02134,
           "quoted_bid": 0.27,
           "quoted_ask": 0.28,
           "planned_utc": "2027-01-01T08:53:32.775481+00:00",
           "label": "Nottingham Forest vs Fulham \u2014 Moneyline: Draw",
-          "posted_utc": "2027-01-01T08:53:34.143032+00:00",
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
           "closing_price": 0.28,
           "closing_bid": 0.27,
-          "closing_seen_utc": "2027-01-01T23:27:44.227706+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.125025+00:00",
+          "reprices": 1,
+          "first_posted_utc": "2027-01-01T08:53:34.143032+00:00"
         },
         {
           "market": "1x2",
@@ -15192,19 +15198,21 @@
           "kickoff": "2027-01-06T20:15:00Z",
           "ticker": "KXEPLGAME-27JAN06LEEMCI-MCI",
           "stake": 100.0,
-          "limit": 0.52,
-          "contracts": 192.3077,
-          "fair_prob": 0.5537818780794626,
+          "limit": 0.54,
+          "contracts": 185.1852,
+          "fair_prob": 0.5686804146736487,
           "fair_source": "sharp_consensus",
-          "net_edge": 0.02938,
-          "quoted_bid": 0.55,
-          "quoted_ask": 0.56,
+          "net_edge": 0.02428,
+          "quoted_bid": 0.57,
+          "quoted_ask": 0.58,
           "planned_utc": "2027-01-01T08:53:32.775481+00:00",
           "label": "Leeds vs Manchester City \u2014 Moneyline: NOT Manchester City Win",
-          "posted_utc": "2027-01-01T08:53:34.143035+00:00",
-          "closing_price": 0.56,
-          "closing_bid": 0.55,
-          "closing_seen_utc": "2027-01-01T23:27:44.227710+00:00"
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
+          "closing_price": 0.58,
+          "closing_bid": 0.57,
+          "closing_seen_utc": "2027-01-02T12:11:05.125027+00:00",
+          "reprices": 1,
+          "first_posted_utc": "2027-01-01T08:53:34.143035+00:00"
         },
         {
           "market": "1x2",
@@ -15227,8 +15235,8 @@
           "label": "Celta Vigo vs Deportivo La Coruna \u2014 Moneyline: Deportivo La Coruna Win",
           "posted_utc": "2027-01-01T08:53:34.143038+00:00",
           "closing_price": 0.23,
-          "closing_bid": 0.22,
-          "closing_seen_utc": "2027-01-01T23:27:44.227713+00:00"
+          "closing_bid": 0.21,
+          "closing_seen_utc": "2027-01-02T12:11:05.125029+00:00"
         },
         {
           "market": "1x2",
@@ -15252,7 +15260,7 @@
           "posted_utc": "2027-01-01T08:53:34.143041+00:00",
           "closing_price": 0.85,
           "closing_bid": 0.84,
-          "closing_seen_utc": "2027-01-01T23:27:44.227717+00:00"
+          "closing_seen_utc": "2027-01-02T12:11:05.125032+00:00"
         },
         {
           "market": "btts",
@@ -15264,19 +15272,21 @@
           "kickoff": "2027-01-02T15:00:00Z",
           "ticker": "KXEPLBTTS-27JAN02LFCCOV-BTTS",
           "stake": 100.0,
-          "limit": 0.5,
-          "contracts": 200.0,
-          "fair_prob": 0.5445738369474563,
+          "limit": 0.52,
+          "contracts": 192.3077,
+          "fair_prob": 0.5640917093043133,
           "fair_source": "sharp_derived",
-          "net_edge": 0.02917,
-          "quoted_bid": 0.54,
-          "quoted_ask": 0.56,
+          "net_edge": 0.02869,
+          "quoted_bid": 0.56,
+          "quoted_ask": 0.57,
           "planned_utc": "2027-01-01T08:53:32.775481+00:00",
           "label": "Liverpool vs Coventry \u2014 Both Teams To Score: YES",
-          "posted_utc": "2027-01-01T08:53:34.143044+00:00",
-          "closing_price": 0.55,
-          "closing_bid": 0.54,
-          "closing_seen_utc": "2027-01-01T23:27:44.227721+00:00"
+          "posted_utc": "2027-01-02T12:11:14.786356+00:00",
+          "closing_price": 0.57,
+          "closing_bid": 0.56,
+          "closing_seen_utc": "2027-01-02T12:11:05.125034+00:00",
+          "reprices": 1,
+          "first_posted_utc": "2027-01-01T08:53:34.143044+00:00"
         }
       ],
       "order_history": [
@@ -17732,6 +17742,332 @@
           "reprices": 1,
           "first_posted_utc": "2026-12-29T08:46:12.007585+00:00",
           "resolved_utc": "2027-01-01T23:28:03.947028+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "btts",
+          "selection": "no",
+          "home": "levante",
+          "away": "valencia",
+          "line": null,
+          "league": "laliga",
+          "kickoff": "2027-01-02T15:15:00Z",
+          "ticker": "KXLALIGABTTS-27JAN02LEVVCF-BTTS",
+          "stake": 100.0,
+          "limit": 0.43,
+          "contracts": 232.5581,
+          "fair_prob": 0.4743831055189359,
+          "fair_source": "sharp_derived",
+          "net_edge": 0.02908,
+          "quoted_bid": 0.46,
+          "quoted_ask": 0.47,
+          "planned_utc": "2026-12-27T02:47:02.299750+00:00",
+          "label": "Levante vs Valencia \u2014 Both Teams To Score: NO",
+          "posted_utc": "2027-01-01T23:28:03.947028+00:00",
+          "closing_price": 0.47,
+          "closing_bid": 0.46,
+          "closing_seen_utc": "2027-01-02T12:11:05.124977+00:00",
+          "reprices": 2,
+          "first_posted_utc": "2026-12-27T02:47:02.795061+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "1x2",
+          "selection": "home",
+          "home": "sunderland",
+          "away": "hull",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-02T15:00:00Z",
+          "ticker": "KXEPLGAME-27JAN02SUNHUL-SUN",
+          "stake": 100.0,
+          "limit": 0.46,
+          "contracts": 217.3913,
+          "fair_prob": 0.48846912120202446,
+          "fair_source": "sharp_consensus",
+          "net_edge": 0.02407,
+          "quoted_bid": 0.48,
+          "quoted_ask": 0.49,
+          "planned_utc": "2026-12-27T02:47:02.299750+00:00",
+          "label": "Sunderland vs Hull \u2014 Moneyline: Sunderland Win",
+          "posted_utc": "2027-01-01T23:28:03.947028+00:00",
+          "closing_price": 0.48,
+          "closing_bid": 0.47,
+          "closing_seen_utc": "2027-01-02T12:11:05.124981+00:00",
+          "reprices": 6,
+          "first_posted_utc": "2026-12-27T02:47:02.795072+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "1x2",
+          "selection": "away",
+          "home": "espanyol",
+          "away": "barcelona",
+          "line": null,
+          "league": "laliga",
+          "kickoff": "2027-01-02T20:00:00Z",
+          "ticker": "KXLALIGAGAME-27JAN02ESPBAR-BAR",
+          "stake": 100.0,
+          "limit": 0.81,
+          "contracts": 123.4568,
+          "fair_prob": 0.8365615529091142,
+          "fair_source": "sharp_consensus",
+          "net_edge": 0.02386,
+          "quoted_bid": 0.84,
+          "quoted_ask": 0.85,
+          "planned_utc": "2026-12-27T02:47:02.299750+00:00",
+          "label": "Espanyol vs Barcelona \u2014 Moneyline: Barcelona Win",
+          "posted_utc": "2027-01-01T08:53:31.426143+00:00",
+          "closing_price": 0.84,
+          "closing_bid": 0.83,
+          "closing_seen_utc": "2027-01-02T12:11:05.124991+00:00",
+          "reprices": 3,
+          "first_posted_utc": "2026-12-27T02:47:02.795081+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "1x2",
+          "selection": "not_home",
+          "home": "brentford",
+          "away": "crystal palace",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-02T15:00:00Z",
+          "ticker": "KXEPLGAME-27JAN02BRECRY-BRE",
+          "stake": 100.0,
+          "limit": 0.36,
+          "contracts": 277.7778,
+          "fair_prob": 0.3845536182687984,
+          "fair_source": "sharp_consensus",
+          "net_edge": 0.02045,
+          "quoted_bid": 0.38,
+          "quoted_ask": 0.39,
+          "planned_utc": "2026-12-29T08:46:11.450244+00:00",
+          "label": "Brentford vs Crystal Palace \u2014 Moneyline: NOT Brentford Win",
+          "posted_utc": "2027-01-01T23:28:03.947028+00:00",
+          "closing_price": 0.39,
+          "closing_bid": 0.38,
+          "closing_seen_utc": "2027-01-02T12:11:05.124996+00:00",
+          "reprices": 4,
+          "first_posted_utc": "2026-12-29T08:46:12.007575+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "totals",
+          "selection": "over",
+          "home": "nottingham forest",
+          "away": "fulham",
+          "line": 2.5,
+          "league": "epl",
+          "kickoff": "2027-01-02T15:00:00Z",
+          "ticker": "KXEPLTOTAL-27JAN02NFOFUL-3",
+          "stake": 100.0,
+          "limit": 0.45,
+          "contracts": 222.2222,
+          "fair_prob": 0.47557840616966585,
+          "fair_source": "sharp_consensus",
+          "net_edge": 0.02118,
+          "quoted_bid": 0.47,
+          "quoted_ask": 0.48,
+          "planned_utc": "2026-12-29T08:46:11.450244+00:00",
+          "label": "Nottingham Forest vs Fulham \u2014 Over 2.5 Goals",
+          "posted_utc": "2027-01-01T23:28:03.947028+00:00",
+          "closing_price": 0.46,
+          "closing_bid": 0.45,
+          "closing_seen_utc": "2027-01-02T12:11:05.125001+00:00",
+          "reprices": 2,
+          "first_posted_utc": "2026-12-29T08:46:12.007585+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "btts",
+          "selection": "no",
+          "home": "manchester city",
+          "away": "tottenham",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-03T16:30:00Z",
+          "ticker": "KXEPLBTTS-27JAN03MCITOT-BTTS",
+          "stake": 100.0,
+          "limit": 0.37,
+          "contracts": 270.2703,
+          "fair_prob": 0.40714835620784284,
+          "fair_source": "sharp_derived",
+          "net_edge": 0.02205,
+          "quoted_bid": 0.41,
+          "quoted_ask": 0.42,
+          "planned_utc": "2027-01-01T08:53:32.775481+00:00",
+          "label": "Manchester City vs Tottenham \u2014 Both Teams To Score: NO",
+          "posted_utc": "2027-01-01T19:40:48.227300+00:00",
+          "closing_price": 0.42,
+          "closing_bid": 0.41,
+          "closing_seen_utc": "2027-01-02T12:11:05.125013+00:00",
+          "reprices": 1,
+          "first_posted_utc": "2027-01-01T08:53:34.143017+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "btts",
+          "selection": "no",
+          "home": "ipswich",
+          "away": "coventry",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-06T19:30:00Z",
+          "ticker": "KXEPLBTTS-27JAN06IPSCOV-BTTS",
+          "stake": 100.0,
+          "limit": 0.38,
+          "contracts": 263.1579,
+          "fair_prob": 0.42500061863179783,
+          "fair_source": "sharp_derived",
+          "net_edge": 0.0298,
+          "quoted_bid": 0.42,
+          "quoted_ask": 0.44,
+          "planned_utc": "2027-01-01T08:53:32.775481+00:00",
+          "label": "Ipswich vs Coventry \u2014 Both Teams To Score: NO",
+          "posted_utc": "2027-01-01T08:53:34.143020+00:00",
+          "closing_price": 0.43,
+          "closing_bid": 0.42,
+          "closing_seen_utc": "2027-01-02T12:11:05.125016+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "btts",
+          "selection": "no",
+          "home": "nottingham forest",
+          "away": "fulham",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-02T15:00:00Z",
+          "ticker": "KXEPLBTTS-27JAN02NFOFUL-BTTS",
+          "stake": 100.0,
+          "limit": 0.46,
+          "contracts": 217.3913,
+          "fair_prob": 0.49603356621369044,
+          "fair_source": "sharp_derived",
+          "net_edge": 0.02063,
+          "quoted_bid": 0.48,
+          "quoted_ask": 0.49,
+          "planned_utc": "2027-01-01T08:53:32.775481+00:00",
+          "label": "Nottingham Forest vs Fulham \u2014 Both Teams To Score: NO",
+          "posted_utc": "2027-01-01T19:40:48.227300+00:00",
+          "closing_price": 0.5,
+          "closing_bid": 0.49,
+          "closing_seen_utc": "2027-01-02T12:11:05.125018+00:00",
+          "reprices": 1,
+          "first_posted_utc": "2027-01-01T08:53:34.143023+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "1x2",
+          "selection": "not_home",
+          "home": "ipswich",
+          "away": "coventry",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-06T19:30:00Z",
+          "ticker": "KXEPLGAME-27JAN06IPSCOV-IPS",
+          "stake": 100.0,
+          "limit": 0.52,
+          "contracts": 192.3077,
+          "fair_prob": 0.5537959868992423,
+          "fair_source": "sharp_consensus",
+          "net_edge": 0.0294,
+          "quoted_bid": 0.54,
+          "quoted_ask": 0.56,
+          "planned_utc": "2027-01-01T08:53:32.775481+00:00",
+          "label": "Ipswich vs Coventry \u2014 Moneyline: NOT Ipswich Win",
+          "posted_utc": "2027-01-01T08:53:34.143029+00:00",
+          "closing_price": 0.58,
+          "closing_bid": 0.57,
+          "closing_seen_utc": "2027-01-02T12:11:05.125023+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "1x2",
+          "selection": "draw",
+          "home": "nottingham forest",
+          "away": "fulham",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-02T15:00:00Z",
+          "ticker": "KXEPLGAME-27JAN02NFOFUL-TIE",
+          "stake": 100.0,
+          "limit": 0.24,
+          "contracts": 416.6667,
+          "fair_prob": 0.27258385038921007,
+          "fair_source": "sharp_consensus",
+          "net_edge": 0.02938,
+          "quoted_bid": 0.27,
+          "quoted_ask": 0.28,
+          "planned_utc": "2027-01-01T08:53:32.775481+00:00",
+          "label": "Nottingham Forest vs Fulham \u2014 Moneyline: Draw",
+          "posted_utc": "2027-01-01T08:53:34.143032+00:00",
+          "closing_price": 0.28,
+          "closing_bid": 0.27,
+          "closing_seen_utc": "2027-01-02T12:11:05.125025+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "1x2",
+          "selection": "not_away",
+          "home": "leeds",
+          "away": "manchester city",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-06T20:15:00Z",
+          "ticker": "KXEPLGAME-27JAN06LEEMCI-MCI",
+          "stake": 100.0,
+          "limit": 0.52,
+          "contracts": 192.3077,
+          "fair_prob": 0.5537818780794626,
+          "fair_source": "sharp_consensus",
+          "net_edge": 0.02938,
+          "quoted_bid": 0.55,
+          "quoted_ask": 0.56,
+          "planned_utc": "2027-01-01T08:53:32.775481+00:00",
+          "label": "Leeds vs Manchester City \u2014 Moneyline: NOT Manchester City Win",
+          "posted_utc": "2027-01-01T08:53:34.143035+00:00",
+          "closing_price": 0.58,
+          "closing_bid": 0.57,
+          "closing_seen_utc": "2027-01-02T12:11:05.125027+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
+          "status": "REPRICED"
+        },
+        {
+          "market": "btts",
+          "selection": "yes",
+          "home": "liverpool",
+          "away": "coventry",
+          "line": null,
+          "league": "epl",
+          "kickoff": "2027-01-02T15:00:00Z",
+          "ticker": "KXEPLBTTS-27JAN02LFCCOV-BTTS",
+          "stake": 100.0,
+          "limit": 0.5,
+          "contracts": 200.0,
+          "fair_prob": 0.5445738369474563,
+          "fair_source": "sharp_derived",
+          "net_edge": 0.02917,
+          "quoted_bid": 0.54,
+          "quoted_ask": 0.56,
+          "planned_utc": "2027-01-01T08:53:32.775481+00:00",
+          "label": "Liverpool vs Coventry \u2014 Both Teams To Score: YES",
+          "posted_utc": "2027-01-01T08:53:34.143044+00:00",
+          "closing_price": 0.57,
+          "closing_bid": 0.56,
+          "closing_seen_utc": "2027-01-02T12:11:05.125034+00:00",
+          "resolved_utc": "2027-01-02T12:11:14.786356+00:00",
           "status": "REPRICED"
         }
       ]

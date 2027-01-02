@@ -1,0 +1,123 @@
+{
+  "job": "snapshot",
+  "started_utc": "2027-01-02T12:11:04.631002+00:00",
+  "ok": true,
+  "errors": [],
+  "details": {
+    "markets": 714,
+    "stamped": 87,
+    "closing_only": true,
+    "shadow": {
+      "closes": 152,
+      "near": 14,
+      "near_lines": 24
+    },
+    "near_kickoff": {
+      "markets": 38,
+      "leagues": [
+        "epl",
+        "laliga"
+      ],
+      "edge_distribution": {
+        "n": 14,
+        "max": -0.0076,
+        "median": -0.02,
+        "min": -0.0398,
+        "count_over": {
+          "0.005": 0,
+          "0.010": 0,
+          "0.015": 0,
+          "0.020": 0,
+          "0.030": 0,
+          "0.040": 0
+        },
+        "top": [
+          {
+            "home": "rayo vallecano",
+            "away": "atletico madrid",
+            "market": "1x2",
+            "selection": "home",
+            "line": null,
+            "ticker": "KXLALIGAGAME-27JAN02RVCATM-RVC",
+            "kickoff": "2027-01-02T13:00:00Z",
+            "ask": 0.18,
+            "bid": 0.17,
+            "fair": 0.1828,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0076
+          },
+          {
+            "home": "rayo vallecano",
+            "away": "atletico madrid",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXLALIGAGAME-27JAN02RVCATM-ATM",
+            "kickoff": "2027-01-02T13:00:00Z",
+            "ask": 0.41,
+            "bid": 0.4,
+            "fair": 0.4186,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0084
+          },
+          {
+            "home": "brighton",
+            "away": "manchester united",
+            "market": "1x2",
+            "selection": "not_away",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02BRIMUN-MUN",
+            "kickoff": "2027-01-02T12:30:00Z",
+            "ask": 0.79,
+            "bid": 0.78,
+            "fair": 0.7876,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0141
+          },
+          {
+            "home": "brighton",
+            "away": "manchester united",
+            "market": "1x2",
+            "selection": "not_draw",
+            "line": null,
+            "ticker": "KXEPLGAME-27JAN02BRIMUN-TIE",
+            "kickoff": "2027-01-02T12:30:00Z",
+            "ask": 0.78,
+            "bid": 0.77,
+            "fair": 0.7776,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.0145
+          },
+          {
+            "home": "rayo vallecano",
+            "away": "atletico madrid",
+            "market": "1x2",
+            "selection": "draw",
+            "line": null,
+            "ticker": "KXLALIGAGAME-27JAN02RVCATM-TIE",
+            "kickoff": "2027-01-02T13:00:00Z",
+            "ask": 0.24,
+            "bid": 0.23,
+            "fair": 0.2358,
+            "fair_source": "sharp_consensus",
+            "book": "pinnacle",
+            "net_edge": -0.017
+          }
+        ]
+      }
+    },
+    "odds_quota_remaining": 486,
+    "arm_f_orders": {
+      "kept": 11,
+      "repriced": 12,
+      "cancelled": 0,
+      "filled": 0,
+      "unpriced": 2,
+      "errors": []
+    }
+  }
+}
